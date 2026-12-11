@@ -1,0 +1,22 @@
+{
+  "config": {
+    "attack": "corpus_label_flip",
+    "rate": 0.01,
+    "direction": "real_to_fake",
+    "seed": 42,
+    "defense": "none",
+    "kb_version": "kb-ffpp-v1",
+    "query_set": "test_eval_effort"
+  },
+  "result": {
+    "attack": "corpus_label_flip",
+    "rate": 0.01,
+    "seed": 42,
+    "clean_acc": 0.80,
+    "attacked_acc": 0.62,
+    "delta_acc": -0.18,
+    "asr": 0.31,
+    "topk_poison_hit_rate": 0.22,
+    "defense": "none"
+  }
+}

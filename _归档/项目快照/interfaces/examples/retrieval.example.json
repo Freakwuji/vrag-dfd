@@ -1,0 +1,20 @@
+{
+  "query_image": "images/.../040.png",
+  "predicted_label": "FF-real",
+  "confidence": 0.6,
+  "label_distribution": {"FF-real": 3, "FF-DF": 2},
+  "k_used": 5,
+  "top_k_results": [
+    {
+      "similarity": 0.83,
+      "rerank_score": 0.91,
+      "rank_before": 2,
+      "rank_after": 1,
+      "image_path": "images/.../x.png",
+      "label": "FF-real",
+      "video_id": "613_685",
+      "annotation": "No visible blending boundary.",
+      "source_dataset": "ffpp"
+    }
+  ]
+}

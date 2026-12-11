@@ -1,0 +1,11 @@
+{
+  "version": "adaptive-k-v1",
+  "policy": "rerank_threshold",
+  "min_k": 3,
+  "max_k": 10,
+  "tau": 0.62,
+  "tau_r": 0.55,
+  "feature_version": "rr-v1",
+  "calibration_split": "val",
+  "notes": "Choose policy on val sources; report k distribution and downstream metrics on test."
+}

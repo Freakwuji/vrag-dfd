@@ -18,13 +18,13 @@
 
 ```text
 # [1] 带台账
-$ python check_paper.py 课题/04_提取文本/01_开题报告.txt --ledger 课题/results/results.json
+$ python check_paper.py 课题/01_材料/提取文本/01_开题报告.txt --ledger 课题/results/results.json
 == 对账对象：…01_开题报告.txt（txt，196 行）==
 找不到台账: …\课题\results\results.json
 [exit=2]
 
 # [2] 不带台账（仅跑结构检查）
-$ python check_paper.py 课题/04_提取文本/01_开题报告.txt
+$ python check_paper.py 课题/01_材料/提取文本/01_开题报告.txt
 WARN [NO_CAPTION] 没有检测到图注（若本文确实无图可忽略）
 WARN [NO_CAPTION] 没有检测到表注（若本文确实无表可忽略）
 WARN [SIG_NO_P] 行 74 出现「显著」但附近无 p 值/统计量：证据作为「参照」，显著缓解幻觉、提升事实一致性；已用于代码生成 / VQA / 视频理解

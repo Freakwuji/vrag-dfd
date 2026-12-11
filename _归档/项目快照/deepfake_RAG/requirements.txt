@@ -1,0 +1,10 @@
+# 云端 SVD 训练 + 建库依赖（AutoDL 的 PyTorch 镜像已自带 torch / torchvision）
+# 安装：bash setup.sh 会自动执行 pip install -r requirements.txt
+#
+# 注意：AutoDL 镜像常见 torch 2.1.x，最新版 transformers 要求 torch>=2.5 会冲突，
+# 故锁定到兼容旧 torch 的版本；numpy 锁 <2 避免与 torch 2.1 的 ABI 不兼容。
+transformers==4.44.2
+pillow>=9.0
+numpy<2
+tqdm
+faiss-cpu>=1.7

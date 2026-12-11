@@ -1,0 +1,10 @@
+{
+  "id": 0,
+  "annotator": "A",
+  "visual_grounding": 4,
+  "rag_citation": 5,
+  "conflict_handling": 4,
+  "verdict_consistency": 5,
+  "hallucination": 5,
+  "notes": "Cites the retrieval report accurately; rejects the noisy reference."
+}

@@ -1,0 +1,2 @@
+{"id":0,"query_image":["images/.../040.png"],"label":"FAKE","verdict":"FAKE","y_label":1,"y_pred":0.87,"model_output":"<verdict>Fake</verdict>","reference":[],"rag_correct":true,"score_type":"continuous"}
+{"id":1,"query_image":["images/.../041.png"],"label":"REAL","verdict":"REAL","y_label":0,"y_pred":0.12,"model_output":"<verdict>Real</verdict>","reference":[],"rag_correct":false,"score_type":"continuous"}

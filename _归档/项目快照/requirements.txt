@@ -1,0 +1,15 @@
+# VRAG&LLM-DFD 精简依赖（CPU 即可，无需 CUDA）
+# 安装建议：
+#   pip install -r requirements.txt
+# 如需 faiss GPU 加速，把 faiss-cpu 换成 faiss-gpu。
+
+torch>=2.0
+torchvision>=0.15
+transformers>=4.40
+faiss-cpu>=1.7
+pillow>=9.0
+numpy
+tqdm
+openai>=1.30
+scikit-learn>=1.3
+python-dotenv>=1.0

@@ -1,0 +1,17 @@
+{
+  "run": "stage2-v3-effort",
+  "n": 480,
+  "frame_auc": 0.84,
+  "video_auc": 0.97,
+  "acc": 0.80,
+  "fake_recall": 0.93,
+  "real_recall": 0.66,
+  "eer": 0.21,
+  "ap": 0.86,
+  "ci": {
+    "video_auc": [0.95, 0.99],
+    "acc": [0.76, 0.83]
+  },
+  "score_type": "continuous",
+  "group_by": "source_dataset"
+}

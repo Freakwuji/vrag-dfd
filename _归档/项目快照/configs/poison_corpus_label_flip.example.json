@@ -1,0 +1,10 @@
+{
+  "attack": "corpus_label_flip",
+  "rate": 0.01,
+  "direction": "real_to_fake",
+  "seed": 42,
+  "defense": "none",
+  "kb_version": "kb-ffpp-v1",
+  "query_set": "test_eval_effort",
+  "notes": "Inject wrong labels/annotations into a copy of the KB; never modify the clean KB."
+}

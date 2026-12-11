@@ -17,7 +17,7 @@ import io, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.abspath(os.path.join(HERE, "..", ".."))
-SRC = os.path.join(PROJ, "04_提取文本", "05_参考文献清单.txt")
+SRC = os.path.join(PROJ, "01_材料", "提取文本", "05_参考文献清单.txt")
 RUN = os.path.join(PROJ, "_agent", "runs", "2026-12-09-G1")
 C_CR = os.path.join(RUN, "crossref_cache.json")
 C_AR = os.path.join(RUN, "arxiv_cache.json")
@@ -26,7 +26,7 @@ OUT = os.path.join(PROJ, "docs", "literature.json")
 THRESH = 0.90
 
 # 清单外补充 8 篇。标题/arXiv id 逐字取自论文自身的 References 段
-# （`04_提取文本/03_arXiv.txt` 的 [7] [9] [13] [25] [50] [52] [58] [60]），
+# （`01_材料/提取文本/03_arXiv.txt` 的 [7] [9] [13] [25] [50] [52] [58] [60]），
 # 不查即用会在 G1 签字页上留下来源不明的 id，所以下面仍走 API 复核（id_list）。
 SUPPLEMENT = [
     ("S4-01", "Orthogonal subspace decomposition for generalizable ai-generated image detection",
@@ -478,7 +478,7 @@ def main():
     doc = {
         "schema": "literature-v1",
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "source": "04_提取文本/05_参考文献清单.txt",
+        "source": "01_材料/提取文本/05_参考文献清单.txt",
         "id_policy": "Crossref DOI 优先，arXiv 补；标题词集合 Jaccard ≥ %.2f 才认" % THRESH,
         "stats": stat,
         "entries": entries,

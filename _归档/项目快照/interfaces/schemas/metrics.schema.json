@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Metrics Result",
+  "type": "object",
+  "required": ["run", "n", "frame_auc", "video_auc", "acc", "fake_recall", "real_recall", "eer", "ap"],
+  "properties": {
+    "run": {"type": "string"},
+    "n": {"type": "integer", "minimum": 1},
+    "frame_auc": {"type": "number", "minimum": 0, "maximum": 1},
+    "video_auc": {"type": "number", "minimum": 0, "maximum": 1},
+    "acc": {"type": "number", "minimum": 0, "maximum": 1},
+    "fake_recall": {"type": "number", "minimum": 0, "maximum": 1},
+    "real_recall": {"type": "number", "minimum": 0, "maximum": 1},
+    "eer": {"type": "number", "minimum": 0, "maximum": 1},
+    "ap": {"type": "number", "minimum": 0, "maximum": 1},
+    "ci": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {"type": "number"},
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "score_type": {"type": "string", "enum": ["continuous", "hard"]},
+    "group_by": {"type": "string"},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,6 @@
+{
+  "include": ["deepfake_RAG", "scripts_run", "poisoning"],
+  "extraPaths": ["deepfake_RAG"],
+  "pythonVersion": "3.10",
+  "typeCheckingMode": "basic"
+}

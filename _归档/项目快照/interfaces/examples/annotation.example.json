@@ -1,0 +1,13 @@
+{
+  "image_path": "frames/df40/FaceSwap/0001/000.png",
+  "label": "DF40-FaceSwap",
+  "video_id": "df40:FaceSwap:0001",
+  "source_id": "df40:FaceSwap:0001",
+  "source_dataset": "df40",
+  "manipulation_type": "FaceSwap",
+  "annotation": "Face boundary blending artifacts around the jaw.",
+  "split": "train",
+  "is_real": false,
+  "annotation_source": "gemini",
+  "guideline": "FS"
+}

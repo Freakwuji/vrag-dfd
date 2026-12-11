@@ -1,14 +1,14 @@
 {
  "schema": "literature-v1",
- "generated_at": "2026-12-09T22:50:14+0800",
- "source": "04_提取文本/05_参考文献清单.txt",
+ "generated_at": "2026-12-11T20:31:25+0800",
+ "source": "01_材料/提取文本/05_参考文献清单.txt",
  "id_policy": "Crossref DOI 优先，arXiv 补；标题词集合 Jaccard ≥ 0.90 才认",
  "stats": {
-  "n": 103,
-  "resolvable": 99,
-  "doi": 95,
-  "arxiv": 4,
-  "unmatched": 4
+  "n": 95,
+  "resolvable": 0,
+  "doi": 0,
+  "arxiv": 0,
+  "unmatched": 95
  },
  "entries": [
   {
@@ -18,14 +18,7 @@
    "title": "Bad Actor, Good Advisor: Exploring the Role of Large Language Models in Fake News Detection",
    "venue_year": "AAAI 2024。",
    "direction": "将 LLM 作为 advisor 辅助 fake news detection。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.1609/aaai.v38i20.30214",
-   "match_score": 1.0,
-   "doi": "10.1609/aaai.v38i20.30214",
-   "matched_title": "Bad Actor, Good Advisor: Exploring the Role of Large Language Models in Fake News Detection",
-   "matched_year": 2024,
-   "matched_venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   "code": ""
   },
   {
    "ref_id": "T1-02",
@@ -34,14 +27,7 @@
    "title": "On Fake News Detection with LLM Enhanced Semantics Mining",
    "venue_year": "EMNLP 2024。",
    "direction": "研究 LLM-enhanced semantics 用于 fake news detection。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.18653/v1/2024.emnlp-main.31",
-   "match_score": 1.0,
-   "doi": "10.18653/v1/2024.emnlp-main.31",
-   "matched_title": "On Fake News Detection with LLM Enhanced Semantics Mining",
-   "matched_year": 2024,
-   "matched_venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing"
+   "code": ""
   },
   {
    "ref_id": "T1-03",
@@ -50,14 +36,7 @@
    "title": "Unified Evidence Enhancement Inference Framework for Fake News Detection",
    "venue_year": "IJCAI 2024。",
    "direction": "evidence-aware / inference 框架。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.24963/ijcai.2024/723",
-   "match_score": 1.0,
-   "doi": "10.24963/ijcai.2024/723",
-   "matched_title": "Unified Evidence Enhancement Inference Framework for Fake News Detection",
-   "matched_year": 2024,
-   "matched_venue": "Proceedings of the Thirty-ThirdInternational Joint Conference on Artificial Intelligence"
+   "code": ""
   },
   {
    "ref_id": "T1-04",
@@ -66,14 +45,7 @@
    "title": "Natural Language-centered Inference Network for Multi-modal Fake News Detection",
    "venue_year": "IJCAI 2024。",
    "direction": "多模态 fake news detection。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.24963/ijcai.2024/281",
-   "match_score": 1.0,
-   "doi": "10.24963/ijcai.2024/281",
-   "matched_title": "Natural Language-centered Inference Network for Multi-modal Fake News Detection",
-   "matched_year": 2024,
-   "matched_venue": "Proceedings of the Thirty-ThirdInternational Joint Conference on Artificial Intelligence"
+   "code": ""
   },
   {
    "ref_id": "T1-05",
@@ -82,14 +54,7 @@
    "title": "Generate First, Then Sample: Enhancing Fake News Detection with LLM-Augmented Reinforced Sampling",
    "venue_year": "ACL 2025。",
    "direction": "先用 LLM 生成，再通过强化采样增强 detector。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.18653/v1/2025.acl-long.1182",
-   "match_score": 1.0,
-   "doi": "10.18653/v1/2025.acl-long.1182",
-   "matched_title": "Generate First, Then Sample: Enhancing Fake News Detection with LLM-Augmented Reinforced Sampling",
-   "matched_year": 2025,
-   "matched_venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+   "code": ""
   },
   {
    "ref_id": "T1-06",
@@ -98,14 +63,7 @@
    "title": "DRES: Fake News Detection by Dynamic Representation and Ensemble Selection",
    "venue_year": "EMNLP 2025。",
    "direction": "动态表示选择 + 动态集成。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.18653/v1/2025.emnlp-main.1013",
-   "match_score": 1.0,
-   "doi": "10.18653/v1/2025.emnlp-main.1013",
-   "matched_title": "DRES: Fake news detection by dynamic representation and ensemble selection",
-   "matched_year": 2025,
-   "matched_venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+   "code": ""
   },
   {
    "ref_id": "T1-07",
@@ -114,11 +72,7 @@
    "title": "Cross-Domain Fake News Detection based on Dual-Granularity Adversarial Training",
    "venue_year": "COLING 2025。",
    "direction": "跨域 fake news detection。",
-   "code": "",
-   "id_kind": null,
-   "resolvable_id": null,
-   "match_score": 0.438,
-   "openalex_score": 0.308
+   "code": ""
   },
   {
    "ref_id": "T1-08",
@@ -127,14 +81,7 @@
    "title": "Robust Misinformation Detection by Visiting Potential Commonsense Conflict",
    "venue_year": "IJCAI 2025。",
    "direction": "用 commonsense conflict 强化 misinformation detection。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.24963/ijcai.2025/863",
-   "match_score": 1.0,
-   "doi": "10.24963/ijcai.2025/863",
-   "matched_title": "Robust Misinformation Detection by Visiting Potential Commonsense Conflict",
-   "matched_year": 2025,
-   "matched_venue": "Proceedings of the Thirty-Fourth International Joint Conference on Artificial Intelligence"
+   "code": ""
   },
   {
    "ref_id": "T1-09",
@@ -143,14 +90,7 @@
    "title": "Reasoning About the Unsaid: Misinformation Detection with Omission-Aware Graph Inference",
    "venue_year": "AAAI 2026。",
    "direction": "关注“省略 / 遗漏型”误导信息。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.1609/aaai.v40i2.37097",
-   "match_score": 1.0,
-   "doi": "10.1609/aaai.v40i2.37097",
-   "matched_title": "Reasoning About the Unsaid: Misinformation Detection with Omission-Aware Graph Inference",
-   "matched_year": 2026,
-   "matched_venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   "code": ""
   },
   {
    "ref_id": "T1-10",
@@ -159,14 +99,7 @@
    "title": "MAGE: Machine-generated Text Detection in the Wild",
    "venue_year": "ACL 2024。",
    "direction": "代表性的 machine-generated text detection 基准 / 测试床论文。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.18653/v1/2024.acl-long.3",
-   "match_score": 1.0,
-   "doi": "10.18653/v1/2024.acl-long.3",
-   "matched_title": "MAGE: Machine-generated Text Detection in the Wild",
-   "matched_year": 2024,
-   "matched_venue": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+   "code": ""
   },
   {
    "ref_id": "T1-11",
@@ -175,16 +108,7 @@
    "title": "M4GT-Bench: Evaluation Benchmark for Black-Box Machine-Generated Text Detection",
    "venue_year": "ACL 2024。",
    "direction": "多语言、多领域、多生成器 benchmark。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.18653/v1/2024.acl-long.218",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.18653/v1/2024.acl-long.218",
-   "matched_title": "M4GT-Bench: Evaluation Benchmark for Black-Box Machine-Generated Text Detection",
-   "matched_year": 2024,
-   "matched_venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
-   "id_source": "openalex"
+   "code": ""
   },
   {
    "ref_id": "T1-12",
@@ -193,16 +117,7 @@
    "title": "BiScope: AI-generated Text Detection by Checking Memorization of Preceding Tokens",
    "venue_year": "NeurIPS 2024。",
    "direction": "双向利用 token 预测 / 记忆信号做 AI-generated text detection。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.52202/079017-3307",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.52202/079017-3307",
-   "matched_title": "BiScope: AI-generated Text Detection by Checking Memorization of Preceding Tokens",
-   "matched_year": 2024,
-   "matched_venue": "neural information processing systems",
-   "id_source": "openalex"
+   "code": ""
   },
   {
    "ref_id": "T1-13",
@@ -211,14 +126,7 @@
    "title": "DetectRL: Benchmarking LLM-Generated Text Detection in Real-World Scenarios",
    "venue_year": "NeurIPS 2024 Datasets & Benchmarks。",
    "direction": "面向真实场景的 LLM-generated text detection benchmark。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.52202/079017-3186",
-   "match_score": 1.0,
-   "doi": "10.52202/079017-3186",
-   "matched_title": "DetectRL: Benchmarking LLM-Generated Text Detection in Real-World Scenarios",
-   "matched_year": 2024,
-   "matched_venue": "Advances in Neural Information Processing Systems 37"
+   "code": ""
   },
   {
    "ref_id": "T1-14",
@@ -227,16 +135,7 @@
    "title": "DPIC: Decoupling Prompt and Intrinsic Characteristics for LLM Generated Text Detection",
    "venue_year": "NeurIPS 2024。",
    "direction": "强调将 prompt 因素和模型内在生成特征解耦。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.52202/079017-0516",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.52202/079017-0516",
-   "matched_title": "DPIC: Decoupling Prompt and Intrinsic Characteristics for LLM Generated Text Detection",
-   "matched_year": 2024,
-   "matched_venue": "neural information processing systems",
-   "id_source": "openalex"
+   "code": ""
   },
   {
    "ref_id": "T1-15",
@@ -245,16 +144,7 @@
    "title": "Who Wrote This? The Key to Zero-Shot LLM-Generated Text Detection Is GECScore",
    "venue_year": "COLING 2025。",
    "direction": "零样本 LLM-generated text detection 代表作之一。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.48550/arxiv.2405.04286",
-   "match_score": 0.353,
-   "openalex_score": 1.0,
-   "doi": "10.48550/arxiv.2405.04286",
-   "matched_title": "Who Wrote This? The Key to Zero-Shot LLM-Generated Text Detection Is GECScore",
-   "matched_year": 2024,
-   "matched_venue": "arXiv",
-   "id_source": "openalex"
+   "code": ""
   },
   {
    "ref_id": "T1-16",
@@ -263,14 +153,7 @@
    "title": "MoSEs: Uncertainty-Aware AI-Generated Text Detection via Mixture of Stylistics Experts with Conditional Thresholds",
    "venue_year": "EMNLP 2025。",
    "direction": "风格专家混合 + 不确定性估计。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.18653/v1/2025.emnlp-main.294",
-   "match_score": 1.0,
-   "doi": "10.18653/v1/2025.emnlp-main.294",
-   "matched_title": "MoSEs: Uncertainty-Aware AI-Generated Text Detection via Mixture of Stylistics Experts with Conditional Thresholds",
-   "matched_year": 2025,
-   "matched_venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+   "code": ""
   },
   {
    "ref_id": "T1-17",
@@ -279,16 +162,7 @@
    "title": "Machine-generated text detection prevents language model collapse",
    "venue_year": "EMNLP 2025。",
    "direction": "将文本生成检测与 model collapse 问题联系起来。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.18653/v1/2025.emnlp-main.1506",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.18653/v1/2025.emnlp-main.1506",
-   "matched_title": "Machine-generated text detection prevents language model collapse",
-   "matched_year": 2025,
-   "matched_venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
-   "id_source": "openalex"
+   "code": ""
   },
   {
    "ref_id": "T1-18",
@@ -297,14 +171,7 @@
    "title": "SpecDetect: Simple, Fast, and Training-Free Detection of LLM-Generated Text via Spectral Analysis",
    "venue_year": "AAAI 2026。",
    "direction": "训练自由、频谱分析路线。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.1609/aaai.v40i38.40510",
-   "match_score": 1.0,
-   "doi": "10.1609/aaai.v40i38.40510",
-   "matched_title": "SpecDetect: Simple, Fast, and Training-Free Detection of LLM-Generated Text via Spectral Analysis",
-   "matched_year": 2026,
-   "matched_venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   "code": ""
   },
   {
    "ref_id": "T1-19",
@@ -313,16 +180,7 @@
    "title": "MGT-Prism: Enhancing Domain Generalization for Machine-Generated Text Detection via Spectral Alignment",
    "venue_year": "AAAI 2026。",
    "direction": "强调 domain generalization。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.1609/aaai.v40i38.40485",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1609/aaai.v40i38.40485",
-   "matched_title": "MGT-Prism: Enhancing Domain Generalization for Machine-Generated Text Detection via Spectral Alignment",
-   "matched_year": 2026,
-   "matched_venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
-   "id_source": "openalex"
+   "code": ""
   },
   {
    "ref_id": "T1-20",
@@ -331,16 +189,7 @@
    "title": "COLD-Attack: Jailbreaking LLMs with Stealthiness and Controllability",
    "venue_year": "ICML 2024。",
    "direction": "代表性的 jailbreak 生成方法，强调 stealthiness 与 controllability。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.48550/arxiv.2402.08679",
-   "match_score": 0.273,
-   "openalex_score": 1.0,
-   "doi": "10.48550/arxiv.2402.08679",
-   "matched_title": "COLD-Attack: Jailbreaking LLMs with Stealthiness and Controllability",
-   "matched_year": 2024,
-   "matched_venue": "International Conference on Machine Learning",
-   "id_source": "openalex"
+   "code": ""
   },
   {
    "ref_id": "T1-21",
@@ -349,16 +198,7 @@
    "title": "JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models",
    "venue_year": "NeurIPS 2024 Datasets & Benchmarks。",
    "direction": "兼顾攻击与防御评测的 jailbreak benchmark。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.52202/079017-1745",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.52202/079017-1745",
-   "matched_title": "JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models",
-   "matched_year": 2024,
-   "matched_venue": "neural information processing systems",
-   "id_source": "openalex"
+   "code": ""
   },
   {
    "ref_id": "T1-22",
@@ -367,14 +207,7 @@
    "title": "Mission Impossible: A Statistical Perspective on Jailbreaking LLMs",
    "venue_year": "NeurIPS 2024。",
    "direction": "从理论 / 统计视角分析 jailbreak。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.52202/079017-1210",
-   "match_score": 1.0,
-   "doi": "10.52202/079017-1210",
-   "matched_title": "Mission Impossible: A Statistical Perspective on Jailbreaking LLMs",
-   "matched_year": 2024,
-   "matched_venue": "Advances in Neural Information Processing Systems 37"
+   "code": ""
   },
   {
    "ref_id": "T1-23",
@@ -383,14 +216,7 @@
    "title": "Fight Back Against Jailbreaking via Prompt Adversarial Tuning",
    "venue_year": "NeurIPS 2024。",
    "direction": "代表性的 prompt adversarial tuning 防御方法。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.52202/079017-2049",
-   "match_score": 1.0,
-   "doi": "10.52202/079017-2049",
-   "matched_title": "Fight Back Against Jailbreaking via Prompt Adversarial Tuning",
-   "matched_year": 2024,
-   "matched_venue": "Advances in Neural Information Processing Systems 37"
+   "code": ""
   },
   {
    "ref_id": "T1-24",
@@ -399,14 +225,7 @@
    "title": "AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases",
    "venue_year": "NeurIPS 2024。",
    "direction": "将对抗从单轮 prompt 扩展到 agent memory / KB poisoning。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.52202/079017-4136",
-   "match_score": 1.0,
-   "doi": "10.52202/079017-4136",
-   "matched_title": "AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases",
-   "matched_year": 2024,
-   "matched_venue": "Advances in Neural Information Processing Systems 37"
+   "code": ""
   },
   {
    "ref_id": "T1-25",
@@ -415,16 +234,7 @@
    "title": "Can Indirect Prompt Injection Attacks Be Detected and Removed?",
    "venue_year": "ACL 2025。",
    "direction": "贴合“检测 + 清除”间接 prompt injection 的方向。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.18653/v1/2025.acl-long.890",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.18653/v1/2025.acl-long.890",
-   "matched_title": "Can Indirect Prompt Injection Attacks Be Detected and Removed?",
-   "matched_year": 2025,
-   "matched_venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
-   "id_source": "openalex"
+   "code": ""
   },
   {
    "ref_id": "T1-26",
@@ -433,16 +243,7 @@
    "title": "Defense Against Prompt Injection Attack by Leveraging Attack Techniques",
    "venue_year": "ACL 2025。",
    "direction": "把 attack 技术反过来用于 defense。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.18653/v1/2025.acl-long.897",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.18653/v1/2025.acl-long.897",
-   "matched_title": "Defense Against Prompt Injection Attack by Leveraging Attack Techniques",
-   "matched_year": 2025,
-   "matched_venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
-   "id_source": "openalex"
+   "code": ""
   },
   {
    "ref_id": "T1-27",
@@ -451,16 +252,7 @@
    "title": "Weak-to-Strong Jailbreaking on Large Language Models",
    "venue_year": "ICML 2025。",
    "direction": "有影响力的 weak-to-strong jailbreak 方法。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.48550/arxiv.2401.17256",
-   "match_score": 0.357,
-   "openalex_score": 1.0,
-   "doi": "10.48550/arxiv.2401.17256",
-   "matched_title": "Weak-to-Strong Jailbreaking on Large Language Models",
-   "matched_year": 2025,
-   "matched_venue": "International Conference on Machine Learning",
-   "id_source": "openalex"
+   "code": ""
   },
   {
    "ref_id": "T1-28",
@@ -469,16 +261,7 @@
    "title": "TopicAttack: An Indirect Prompt Injection Attack via Topic Transition",
    "venue_year": "EMNLP 2025。",
    "direction": "基于 topic transition 的间接 prompt injection 攻击。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.18653/v1/2025.emnlp-main.372",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.18653/v1/2025.emnlp-main.372",
-   "matched_title": "TopicAttack: An Indirect Prompt Injection Attack via Topic Transition",
-   "matched_year": 2025,
-   "matched_venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
-   "id_source": "openalex"
+   "code": ""
   },
   {
    "ref_id": "T1-29",
@@ -487,14 +270,7 @@
    "title": "Attacking Misinformation Detection Using Adversarial Examples Generated by Language Models",
    "venue_year": "EMNLP 2025。",
    "direction": "直接针对 misinformation detector 的对抗攻击，方法名 TREPAT。",
-   "code": "",
-   "id_kind": "doi",
-   "resolvable_id": "10.18653/v1/2025.emnlp-main.1405",
-   "match_score": 1.0,
-   "doi": "10.18653/v1/2025.emnlp-main.1405",
-   "matched_title": "Attacking Misinformation Detection Using Adversarial Examples Generated by Language Models",
-   "matched_year": 2025,
-   "matched_venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+   "code": ""
   },
   {
    "ref_id": "V2-01",
@@ -503,16 +279,7 @@
    "title": "VFace: A Training-Free Approach for Diffusion-Based Video Face Swapping",
    "venue_year": "WACV 2026。",
    "direction": "training-free 视频 face swapping。",
-   "code": "https://github.com/Sanoojan/VFace",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/wacv61042.2026.00420",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/wacv61042.2026.00420",
-   "matched_title": "VFace: A Training-Free Approach for Diffusion-Based Video Face Swapping",
-   "matched_year": 2026,
-   "matched_venue": "IEEE Winter Conference on Applications of Computer Vision",
-   "id_source": "openalex"
+   "code": "https://github.com/Sanoojan/VFace"
   },
   {
    "ref_id": "V2-02",
@@ -521,16 +288,7 @@
    "title": "X-NeMo: Expressive Neural Motion Reenactment via Disentangled Latent Attention",
    "venue_year": "ICLR 2025。",
    "direction": "表情/动作驱动的人脸重演。",
-   "code": "https://github.com/bytedance/x-nemo-inference",
-   "id_kind": "doi",
-   "resolvable_id": "10.48550/arxiv.2507.23143",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.48550/arxiv.2507.23143",
-   "matched_title": "X-NeMo: Expressive Neural Motion Reenactment via Disentangled Latent Attention",
-   "matched_year": 2025,
-   "matched_venue": "International Conference on Learning Representations",
-   "id_source": "openalex"
+   "code": "https://github.com/bytedance/x-nemo-inference"
   },
   {
    "ref_id": "V2-03",
@@ -539,16 +297,7 @@
    "title": "FLOAT: Generative Motion Latent Flow Matching for Audio-driven Talking Portrait",
    "venue_year": "ICCV 2025。",
    "direction": "audio-driven talking portrait，flow matching 路线。",
-   "code": "https://github.com/deepbrainai-research/float",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/iccv51701.2025.01364",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/iccv51701.2025.01364",
-   "matched_title": "FLOAT: Generative Motion Latent Flow Matching for Audio-Driven Talking Portrait",
-   "matched_year": 2025,
-   "matched_venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
-   "id_source": "openalex"
+   "code": "https://github.com/deepbrainai-research/float"
   },
   {
    "ref_id": "V2-04",
@@ -557,16 +306,7 @@
    "title": "InsTaG: Learning Personalized 3D Talking Head from Few-Second Video",
    "venue_year": "CVPR 2025。",
    "direction": "few-shot personalized 3D talking head。",
-   "code": "https://github.com/Fictionarry/InsTaG",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/cvpr52734.2025.00999",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/cvpr52734.2025.00999",
-   "matched_title": "InsTaG: Learning Personalized 3D Talking Head from Few-Second Video",
-   "matched_year": 2025,
-   "matched_venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-   "id_source": "openalex"
+   "code": "https://github.com/Fictionarry/InsTaG"
   },
   {
    "ref_id": "V2-05",
@@ -575,16 +315,7 @@
    "title": "KeyFace: Expressive Audio-Driven Facial Animation for Long Sequences via KeyFrame Interpolation",
    "venue_year": "CVPR 2025。",
    "direction": "长序列表情驱动 talking face。",
-   "code": "https://github.com/antonibigata/keyface_cvpr",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/cvpr52734.2025.00515",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/cvpr52734.2025.00515",
-   "matched_title": "KeyFace: Expressive Audio-Driven Facial Animation for Long Sequences via KeyFrame Interpolation",
-   "matched_year": 2025,
-   "matched_venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-   "id_source": "openalex"
+   "code": "https://github.com/antonibigata/keyface_cvpr"
   },
   {
    "ref_id": "V2-06",
@@ -593,16 +324,7 @@
    "title": "CanonSwap: High-Fidelity and Consistent Video Face Swapping via Canonical Space Modulation",
    "venue_year": "ICCV 2025。",
    "direction": "高保真且时序一致的视频 face swapping。",
-   "code": "https://github.com/Pixel-Talk/CanonSwap",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/iccv51701.2025.00938",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/iccv51701.2025.00938",
-   "matched_title": "Canonswap: High-Fidelity and Consistent Video Face Swapping Via Canonical Space Modulation",
-   "matched_year": 2025,
-   "matched_venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
-   "id_source": "openalex"
+   "code": "https://github.com/Pixel-Talk/CanonSwap"
   },
   {
    "ref_id": "V2-07",
@@ -611,16 +333,7 @@
    "title": "Realistic and Efficient Face Swapping: A Unified Approach with Diffusion Models",
    "venue_year": "WACV 2025。",
    "direction": "基于 diffusion 的高效 face swapping。",
-   "code": "https://github.com/sanoojan/reface",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/wacv61041.2025.00112",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/wacv61041.2025.00112",
-   "matched_title": "Realistic and Efficient Face Swapping: A Unified Approach with Diffusion Models",
-   "matched_year": 2025,
-   "matched_venue": "IEEE Winter Conference on Applications of Computer Vision",
-   "id_source": "openalex"
+   "code": "https://github.com/sanoojan/reface"
   },
   {
    "ref_id": "V2-08",
@@ -629,16 +342,7 @@
    "title": "VividFace: A Diffusion-Based Hybrid Framework for High-Fidelity Video Face Swapping",
    "venue_year": "NeurIPS 2025。",
    "direction": "高保真视频换脸。",
-   "code": "https://github.com/deepcs233/VividFace",
-   "id_kind": "doi",
-   "resolvable_id": "10.48550/arxiv.2412.11279",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.48550/arxiv.2412.11279",
-   "matched_title": "VividFace: A Diffusion-Based Hybrid Framework for High-Fidelity Video Face Swapping",
-   "matched_year": 2024,
-   "matched_venue": "arXiv",
-   "id_source": "openalex"
+   "code": "https://github.com/deepcs233/VividFace"
   },
   {
    "ref_id": "V2-09",
@@ -647,16 +351,7 @@
    "title": "SyncTalk: The Devil is in the Synchronization for Talking Head Synthesis",
    "venue_year": "CVPR 2024: 666-676。",
    "direction": "talking head 合成。",
-   "code": "https://github.com/ZiqiaoPeng/SyncTalk",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/cvpr52733.2024.00070",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/cvpr52733.2024.00070",
-   "matched_title": "SyncTalk: The Devil is in the Synchronization for Talking Head Synthesis",
-   "matched_year": 2024,
-   "matched_venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-   "id_source": "openalex"
+   "code": "https://github.com/ZiqiaoPeng/SyncTalk"
   },
   {
    "ref_id": "V2-10",
@@ -665,16 +360,7 @@
    "title": "The World of Generative AI: Deepfakes and Large Language Models",
    "venue_year": "arXiv preprint arXiv:2402.04373, 2024。",
    "direction": "综述。",
-   "code": "无。",
-   "id_kind": "doi",
-   "resolvable_id": "10.48550/arxiv.2402.04373",
-   "match_score": 0.692,
-   "openalex_score": 1.0,
-   "doi": "10.48550/arxiv.2402.04373",
-   "matched_title": "The World of Generative AI: Deepfakes and Large Language Models",
-   "matched_year": 2024,
-   "matched_venue": "arXiv",
-   "id_source": "openalex"
+   "code": "无。"
   },
   {
    "ref_id": "V2-11",
@@ -683,16 +369,7 @@
    "title": "Real3D-Portrait: One-shot Realistic 3D Talking Portrait Synthesis",
    "venue_year": "ICLR 2024。",
    "direction": "one-shot 3D talking portrait 合成。",
-   "code": "https://github.com/yerfor/Real3DPortrait",
-   "id_kind": "doi",
-   "resolvable_id": "10.48550/arxiv.2401.08503",
-   "match_score": 0.364,
-   "openalex_score": 1.0,
-   "doi": "10.48550/arxiv.2401.08503",
-   "matched_title": "Real3D-Portrait: One-shot Realistic 3D Talking Portrait Synthesis",
-   "matched_year": 2024,
-   "matched_venue": "International Conference on Learning Representations",
-   "id_source": "openalex"
+   "code": "https://github.com/yerfor/Real3DPortrait"
   },
   {
    "ref_id": "V2-12",
@@ -701,16 +378,7 @@
    "title": "MimicTalk: Mimicking a Personalized and Expressive 3D Talking Face in Minutes",
    "venue_year": "NeurIPS 2024。",
    "direction": "个性化 3D talking face 快速建模。",
-   "code": "https://github.com/yerfor/MimicTalk/",
-   "id_kind": "doi",
-   "resolvable_id": "10.52202/079017-0058",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.52202/079017-0058",
-   "matched_title": "MimicTalk: Mimicking a personalized and expressive 3D talking face in minutes",
-   "matched_year": 2024,
-   "matched_venue": "neural information processing systems",
-   "id_source": "openalex"
+   "code": "https://github.com/yerfor/MimicTalk/"
   },
   {
    "ref_id": "V2-13",
@@ -719,16 +387,7 @@
    "title": "Deepfake Detection that Generalizes Across Benchmarks",
    "venue_year": "WACV 2026。",
    "direction": "跨 benchmark 泛化的 deepfake 检测。",
-   "code": "https://github.com/yermandy/GenD",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/wacv61042.2026.00082",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/wacv61042.2026.00082",
-   "matched_title": "Deepfake Detection that Generalizes Across Benchmarks",
-   "matched_year": 2026,
-   "matched_venue": "IEEE Winter Conference on Applications of Computer Vision",
-   "id_source": "openalex"
+   "code": "https://github.com/yermandy/GenD"
   },
   {
    "ref_id": "V2-14",
@@ -737,16 +396,7 @@
    "title": "A Survey on Speech Deepfake Detection",
    "venue_year": "ACM Computing Surveys, 2025。",
    "direction": "综述。",
-   "code": "无。",
-   "id_kind": "doi",
-   "resolvable_id": "10.1145/3714458",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1145/3714458",
-   "matched_title": "A Survey on Speech Deepfake Detection",
-   "matched_year": 2025,
-   "matched_venue": "ACM Computing Surveys",
-   "id_source": "openalex"
+   "code": "无。"
   },
   {
    "ref_id": "V2-15",
@@ -755,14 +405,7 @@
    "title": "DeepFake-Adapter: Dual-Level Adapter for DeepFake Detection",
    "venue_year": "International Journal of Computer Vision (IJCV), 2025。",
    "direction": "adapter-based deepfake detection。",
-   "code": "https://github.com/rshaojimmy/DeepFake-Adapter",
-   "id_kind": "doi",
-   "resolvable_id": "10.1007/s11263-024-02274-6",
-   "match_score": 1.0,
-   "doi": "10.1007/s11263-024-02274-6",
-   "matched_title": "DeepFake-Adapter: Dual-Level Adapter for DeepFake Detection",
-   "matched_year": 2025,
-   "matched_venue": "International Journal of Computer Vision"
+   "code": "https://github.com/rshaojimmy/DeepFake-Adapter"
   },
   {
    "ref_id": "V2-16",
@@ -771,16 +414,7 @@
    "title": "Towards More General Video-based Deepfake Detection through Facial Component Guided Adaptation for Foundation Model",
    "venue_year": "CVPR 2025。",
    "direction": "面向 foundation model 的更通用视频 deepfake 检测。",
-   "code": "https://github.com/aiiu-lab/DFD-FCG",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/cvpr52734.2025.02141",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/cvpr52734.2025.02141",
-   "matched_title": "Towards More General Video-based Deepfake Detection through Facial Component Guided Adaptation for Foundation Model",
-   "matched_year": 2025,
-   "matched_venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-   "id_source": "openalex"
+   "code": "https://github.com/aiiu-lab/DFD-FCG"
   },
   {
    "ref_id": "V2-17",
@@ -789,14 +423,7 @@
    "title": "DeepShield: Fortifying Deepfake Video Detection with Local and Global Forgery Analysis",
    "venue_year": "ICCV 2025。",
    "direction": "结合局部与全局伪造分析的视频 deepfake 检测。",
-   "code": "https://github.com/lijichang/DeepShield",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/iccv51701.2025.01164",
-   "match_score": 1.0,
-   "doi": "10.1109/iccv51701.2025.01164",
-   "matched_title": "DeepShield: Fortifying Deepfake Video Detection with Local and Global Forgery Analysis",
-   "matched_year": 2025,
-   "matched_venue": "2025 IEEE/CVF International Conference on Computer Vision (ICCV)"
+   "code": "https://github.com/lijichang/DeepShield"
   },
   {
    "ref_id": "V2-18",
@@ -805,14 +432,7 @@
    "title": "Deepfakes: Current and Future Trends",
    "venue_year": "Artificial Intelligence Review, 2024, 57(3): 64。",
    "direction": "综述。",
-   "code": "无。",
-   "id_kind": "doi",
-   "resolvable_id": "10.1007/s10462-023-10679-x",
-   "match_score": 1.0,
-   "doi": "10.1007/s10462-023-10679-x",
-   "matched_title": "Deepfakes: current and future trends",
-   "matched_year": 2024,
-   "matched_venue": "Artificial Intelligence Review"
+   "code": "无。"
   },
   {
    "ref_id": "V2-19",
@@ -821,16 +441,7 @@
    "title": "AVFF: Audio-Visual Feature Fusion for Video Deepfake Detection",
    "venue_year": "CVPR 2024: 27102-27112。",
    "direction": "音视频特征融合的视频伪造检测。",
-   "code": "https://github.com/JoeLeelyf/OpenAVFF",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/cvpr52733.2024.02559",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/cvpr52733.2024.02559",
-   "matched_title": "AVFF: Audio-Visual Feature Fusion for Video Deepfake Detection",
-   "matched_year": 2024,
-   "matched_venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-   "id_source": "openalex"
+   "code": "https://github.com/JoeLeelyf/OpenAVFF"
   },
   {
    "ref_id": "V2-20",
@@ -839,16 +450,7 @@
    "title": "Exposing the Deception: Uncovering More Forgery Clues for Deepfake Detection",
    "venue_year": "AAAI 2024, 38(2): 719-728。",
    "direction": "通过更多伪造线索进行 deepfake 检测。",
-   "code": "https://github.com/QingyuLiu/Exposing-the-Deception",
-   "id_kind": "doi",
-   "resolvable_id": "10.1609/aaai.v38i2.27829",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1609/aaai.v38i2.27829",
-   "matched_title": "Exposing the Deception: Uncovering More Forgery Clues for Deepfake Detection",
-   "matched_year": 2024,
-   "matched_venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
-   "id_source": "openalex"
+   "code": "https://github.com/QingyuLiu/Exposing-the-Deception"
   },
   {
    "ref_id": "V2-21",
@@ -857,16 +459,7 @@
    "title": "Where Deepfakes Gaze at? Spatial-Temporal Gaze Inconsistency Analysis for Video Face Forgery Detection",
    "venue_year": "IEEE Transactions on Information Forensics and Security (TIFS), 2024。",
    "direction": "基于 gaze inconsistency 的视频伪造检测。",
-   "code": "https://github.com/ziminMIAO/DFGaze",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/tifs.2024.3381823",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/tifs.2024.3381823",
-   "matched_title": "Where Deepfakes Gaze at? Spatial–Temporal Gaze Inconsistency Analysis for Video Face Forgery Detection",
-   "matched_year": 2024,
-   "matched_venue": "IEEE Transactions on Information Forensics and Security",
-   "id_source": "openalex"
+   "code": "https://github.com/ziminMIAO/DFGaze"
   },
   {
    "ref_id": "V2-22",
@@ -875,16 +468,7 @@
    "title": "LAA-Net: Localized Artifact Attention Network for Quality-Agnostic and Generalizable Deepfake Detection",
    "venue_year": "CVPR 2024。",
    "direction": "localized artifact attention，泛化 deepfake 检测。",
-   "code": "https://github.com/10Ring/LAA-Net",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/cvpr52733.2024.01647",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/cvpr52733.2024.01647",
-   "matched_title": "LAA-Net: Localized Artifact Attention Network for Quality-Agnostic and Generalizable Deepfake Detection",
-   "matched_year": 2024,
-   "matched_venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-   "id_source": "openalex"
+   "code": "https://github.com/10Ring/LAA-Net"
   },
   {
    "ref_id": "V2-23",
@@ -893,16 +477,7 @@
    "title": "Rethinking the Up-Sampling Operations in CNN-based Generative Network for Generalizable Deepfake Detection",
    "venue_year": "CVPR 2024。",
    "direction": "利用生成网络上采样痕迹进行泛化检测。",
-   "code": "https://github.com/chuangchuangtan/NPR-DeepfakeDetection",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/cvpr52733.2024.02657",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/cvpr52733.2024.02657",
-   "matched_title": "Rethinking the Up-Sampling Operations in CNN-Based Generative Network for Generalizable Deepfake Detection",
-   "matched_year": 2024,
-   "matched_venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-   "id_source": "openalex"
+   "code": "https://github.com/chuangchuangtan/NPR-DeepfakeDetection"
   },
   {
    "ref_id": "V2-24",
@@ -911,14 +486,7 @@
    "title": "SpeechForensics: Audio-Visual Speech Representation Learning for Face Forgery Detection",
    "venue_year": "NeurIPS 2024。",
    "direction": "音视频 speech representation learning 用于 face forgery detection。",
-   "code": "https://github.com/Eleven4AI/SpeechForensics",
-   "id_kind": "doi",
-   "resolvable_id": "10.52202/079017-2735",
-   "match_score": 1.0,
-   "doi": "10.52202/079017-2735",
-   "matched_title": "SpeechForensics: Audio-Visual Speech Representation Learning for Face Forgery Detection",
-   "matched_year": 2024,
-   "matched_venue": "Advances in Neural Information Processing Systems 37"
+   "code": "https://github.com/Eleven4AI/SpeechForensics"
   },
   {
    "ref_id": "V2-25",
@@ -927,16 +495,7 @@
    "title": "PPOM-Attack: A Substitute Model-free Perturbation Prediction and Optimization Method for Black-box Adversarial Attack against Face Recognition",
    "venue_year": "IEEE Transactions on Information Forensics and Security, 2026。",
    "direction": "无需替代模型的黑盒人脸识别对抗攻击。",
-   "code": "无。",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/tifs.2026.3666853",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/tifs.2026.3666853",
-   "matched_title": "PPOM-Attack: A Substitute Model-Free Perturbation Prediction and Optimization Method for Black-Box Adversarial Attack Against Face Recognition",
-   "matched_year": 2026,
-   "matched_venue": "IEEE Transactions on Information Forensics and Security",
-   "id_source": "openalex"
+   "code": "无。"
   },
   {
    "ref_id": "V2-26",
@@ -945,16 +504,7 @@
    "title": "AdvDiffusion: Adversarial Patches Generation for Face Recognition with High Transferability in Physical Domain",
    "venue_year": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 2026。",
    "direction": "面向物理场景的人脸识别高迁移性对抗补丁生成。",
-   "code": "无。",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/tpami.2026.3664842",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/tpami.2026.3664842",
-   "matched_title": "AdvDiffusion: Adversarial Patches Generation for Face Recognition With High Transferability in Physical Domain",
-   "matched_year": 2026,
-   "matched_venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
-   "id_source": "openalex"
+   "code": "无。"
   },
   {
    "ref_id": "V2-27",
@@ -963,11 +513,7 @@
    "title": "PSO-based Black-box Adversarial Patch Attack against Face Recognition",
    "venue_year": "IEEE Transactions on Circuits and Systems for Video Technology, 2026。",
    "direction": "基于粒子群优化的黑盒人脸识别对抗补丁攻击。",
-   "code": "无。",
-   "id_kind": null,
-   "resolvable_id": null,
-   "match_score": 0.818,
-   "openalex_score": 0.818
+   "code": "无。"
   },
   {
    "ref_id": "V2-28",
@@ -976,16 +522,7 @@
    "title": "Face3DAdv: Exploiting Robust Adversarial 3D Patches on Physical Face Recognition",
    "venue_year": "International Journal of Computer Vision, 2025, 133(1): 353-371。",
    "direction": "面向物理人脸识别的鲁棒 3D 对抗补丁攻击。",
-   "code": "无。",
-   "id_kind": "doi",
-   "resolvable_id": "10.1007/s11263-024-02177-6",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1007/s11263-024-02177-6",
-   "matched_title": "Face3DAdv: Exploiting Robust Adversarial 3D Patches on Physical Face Recognition",
-   "matched_year": 2024,
-   "matched_venue": "International Journal of Computer Vision",
-   "id_source": "openalex"
+   "code": "无。"
   },
   {
    "ref_id": "V2-29",
@@ -994,16 +531,7 @@
    "title": "ProjAttacker: A Configurable Physical Adversarial Attack for Face Recognition via Projector",
    "venue_year": "CVPR 2025: 21248-21257。",
    "direction": "基于投影仪的可配置物理人脸识别对抗攻击。",
-   "code": "无。",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/cvpr52734.2025.01979",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/cvpr52734.2025.01979",
-   "matched_title": "ProjAttacker: A Configurable Physical Adversarial Attack for Face Recognition via Projector",
-   "matched_year": 2025,
-   "matched_venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-   "id_source": "openalex"
+   "code": "无。"
   },
   {
    "ref_id": "V2-30",
@@ -1012,16 +540,7 @@
    "title": "Improving the Transferability of Adversarial Attacks on Face Recognition with Diverse Parameters Augmentation",
    "venue_year": "CVPR 2025。",
    "direction": "通过多样参数增强提升人脸识别对抗攻击迁移性。",
-   "code": "https://github.com/fengfanzhou/DPA",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/cvpr52734.2025.00333",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/cvpr52734.2025.00333",
-   "matched_title": "Improving the Transferability of Adversarial Attacks on Face Recognition with Diverse Parameters Augmentation",
-   "matched_year": 2025,
-   "matched_venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-   "id_source": "openalex"
+   "code": "https://github.com/fengfanzhou/DPA"
   },
   {
    "ref_id": "V2-31",
@@ -1030,14 +549,7 @@
    "title": "Artificial Immune System of Secure Face Recognition Against Adversarial Attacks",
    "venue_year": "International Journal of Computer Vision, 2024, 132(12): 5718-5740。",
    "direction": "面向开放集人脸识别的对抗防御方法。",
-   "code": "https://github.com/RenMin1991/SIDE",
-   "id_kind": "doi",
-   "resolvable_id": "10.1007/s11263-024-02153-0",
-   "match_score": 1.0,
-   "doi": "10.1007/s11263-024-02153-0",
-   "matched_title": "Artificial Immune System of Secure Face Recognition Against Adversarial Attacks",
-   "matched_year": 2024,
-   "matched_venue": "International Journal of Computer Vision"
+   "code": "https://github.com/RenMin1991/SIDE"
   },
   {
    "ref_id": "V2-32",
@@ -1046,14 +558,7 @@
    "title": "Adv-Diffusion: Imperceptible Adversarial Face Identity Attack via Latent Diffusion Model",
    "venue_year": "AAAI 2024, 38(4): 3585-3593。",
    "direction": "基于潜空间扩散模型的不可感知人脸身份对抗攻击。",
-   "code": "https://github.com/kopperx/Adv-Diffusion",
-   "id_kind": "doi",
-   "resolvable_id": "10.1609/aaai.v38i4.28147",
-   "match_score": 1.0,
-   "doi": "10.1609/aaai.v38i4.28147",
-   "matched_title": "Adv-Diffusion: Imperceptible Adversarial Face Identity Attack via Latent Diffusion Model",
-   "matched_year": 2024,
-   "matched_venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   "code": "https://github.com/kopperx/Adv-Diffusion"
   },
   {
    "ref_id": "V2-33",
@@ -1062,14 +567,7 @@
    "title": "Adversarial Relighting Against Face Recognition",
    "venue_year": "IEEE Transactions on Information Forensics and Security, 2024, 19: 9145-9157。",
    "direction": "通过对抗性光照变化攻击人脸识别。",
-   "code": "无。",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/tifs.2024.3380848",
-   "match_score": 1.0,
-   "doi": "10.1109/tifs.2024.3380848",
-   "matched_title": "Adversarial Relighting Against Face Recognition",
-   "matched_year": 2024,
-   "matched_venue": "IEEE Transactions on Information Forensics and Security"
+   "code": "无。"
   },
   {
    "ref_id": "V2-34",
@@ -1078,14 +576,7 @@
    "title": "Toward Transferable Attack via Adversarial Diffusion in Face Recognition",
    "venue_year": "IEEE Transactions on Information Forensics and Security, 2024。",
    "direction": "基于扩散模型的人脸识别可迁移对抗攻击。",
-   "code": "无。",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/tifs.2024.3402167",
-   "match_score": 1.0,
-   "doi": "10.1109/tifs.2024.3402167",
-   "matched_title": "Toward Transferable Attack via Adversarial Diffusion in Face Recognition",
-   "matched_year": 2024,
-   "matched_venue": "IEEE Transactions on Information Forensics and Security"
+   "code": "无。"
   },
   {
    "ref_id": "V2-35",
@@ -1094,16 +585,7 @@
    "title": "UniID: Spoofing Face Authentication System by Universal Identity",
    "venue_year": "NDSS 2024。",
    "direction": "通过通用身份实现的人脸认证欺骗攻击。",
-   "code": "无。",
-   "id_kind": "doi",
-   "resolvable_id": "10.14722/ndss.2024.241036",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.14722/ndss.2024.241036",
-   "matched_title": "UniID: Spoofing Face Authentication System by Universal Identity",
-   "matched_year": 2024,
-   "matched_venue": "Network and Distributed System Security Symposium",
-   "id_source": "openalex"
+   "code": "无。"
   },
   {
    "ref_id": "V2-36",
@@ -1112,16 +594,7 @@
    "title": "Transferable Adversarial Facial Images for Privacy Protection",
    "venue_year": "ACM Multimedia 2024: 10649-10658。",
    "direction": "用于隐私保护的可迁移人脸对抗样本生成。",
-   "code": "无。",
-   "id_kind": "doi",
-   "resolvable_id": "10.1145/3664647.3681344",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1145/3664647.3681344",
-   "matched_title": "Transferable Adversarial Facial Images for Privacy Protection",
-   "matched_year": 2024,
-   "matched_venue": "ACM International Conference on Multimedia (ACM MM)",
-   "id_source": "openalex"
+   "code": "无。"
   },
   {
    "ref_id": "A3-01",
@@ -1130,16 +603,7 @@
    "title": "PromptEVC: Controllable Emotional Voice Conversion with Natural Language Prompts",
    "venue_year": "Interspeech 2025: 4588-4592。",
    "direction": "语音转换。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-948",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.21437/interspeech.2025-948",
-   "matched_title": "PromptEVC: Controllable Emotional Voice Conversion with Natural Language Prompts",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech (USB)",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-02",
@@ -1148,14 +612,7 @@
    "title": "StarVC: A Unified Auto-Regressive Framework for Joint Text and Speech Generation in Voice Conversion",
    "venue_year": "Interspeech 2025: 4593-4597。",
    "direction": "语音转换。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-1538",
-   "match_score": 1.0,
-   "doi": "10.21437/interspeech.2025-1538",
-   "matched_title": "StarVC: A Unified Auto-Regressive Framework for Joint Text and Speech Generation in Voice Conversion",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech 2025"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-03",
@@ -1164,16 +621,7 @@
    "title": "FasterVoiceGrad: Faster One-step Diffusion-Based Voice Conversion with Adversarial Diffusion Conversion Distillation",
    "venue_year": "Interspeech 2025: 4598-4602。",
    "direction": "语音转换。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-1747",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.21437/interspeech.2025-1747",
-   "matched_title": "FasterVoiceGrad: Faster One-step Diffusion-Based Voice Conversion with Adversarial Diffusion Conversion Distillation",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech (USB)",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-04",
@@ -1182,16 +630,7 @@
    "title": "Training-Free Voice Conversion with Factorized Optimal Transport",
    "venue_year": "Interspeech 2025: 1373-1377。",
    "direction": "语音转换。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-2043",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.21437/interspeech.2025-2043",
-   "matched_title": "Training-Free Voice Conversion with Factorized Optimal Transport",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech (USB)",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-05",
@@ -1200,16 +639,7 @@
    "title": "Discl-VC: Disentangled Discrete Tokens and In-Context Learning for Controllable Zero-Shot Voice Conversion",
    "venue_year": "Interspeech 2025: 1383-1387。",
    "direction": "语音转换。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-2684",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.21437/interspeech.2025-2684",
-   "matched_title": "Discl-VC: Disentangled Discrete Tokens and In-Context Learning for Controllable Zero-Shot Voice Conversion",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech (USB)",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-06",
@@ -1218,11 +648,7 @@
    "title": "ReFlow-VC: Zero-shot Voice Conversion Based on Rectified Flow and Speaker Feature Optimization",
    "venue_year": "Interspeech 2025: 1388-1392。",
    "direction": "语音转换。",
-   "code": "未标注。",
-   "id_kind": null,
-   "resolvable_id": null,
-   "match_score": 0.0,
-   "openalex_score": 0.0
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-07",
@@ -1231,14 +657,7 @@
    "title": "In This Environment, As That Speaker: A Text-Driven Framework for Multi-Attribute Speech Conversion",
    "venue_year": "Interspeech 2025: 1393-1397。",
    "direction": "语音转换。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-2697",
-   "match_score": 1.0,
-   "doi": "10.21437/interspeech.2025-2697",
-   "matched_title": "In This Environment, As That Speaker: A Text-Driven Framework for Multi-Attribute Speech Conversion",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech 2025"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-08",
@@ -1247,14 +666,7 @@
    "title": "EATS-Speech: Emotion-Adaptive Transformation and Priority Synthesis for Zero-Shot Text-to-Speech",
    "venue_year": "Interspeech 2025: 4358-4362。",
    "direction": "语音合成。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-1638",
-   "match_score": 1.0,
-   "doi": "10.21437/interspeech.2025-1638",
-   "matched_title": "EATS-Speech: Emotion-Adaptive Transformation and Priority Synthesis for Zero-Shot Text-to-Speech",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech 2025"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-09",
@@ -1263,16 +675,7 @@
    "title": "DiEmo-TTS: Disentangled Emotion Representations via Self-Supervised Distillation for Cross-Speaker Emotion Transfer in Text-to-Speech",
    "venue_year": "Interspeech 2025: 4373-4377。",
    "direction": "语音合成。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-1394",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.21437/interspeech.2025-1394",
-   "matched_title": "DiEmo-TTS: Disentangled Emotion Representations via Self-Supervised Distillation for Cross-Speaker Emotion Transfer in Text-to-Speech",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech (USB)",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-10",
@@ -1281,16 +684,7 @@
    "title": "SA-RAS: Speaker-Aware Style Retrieval Augmented Generation for Expressive Zero-Shot Text-to-Speech Synthesis",
    "venue_year": "Interspeech 2025: 4388-4392。",
    "direction": "语音合成。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-1684",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.21437/interspeech.2025-1684",
-   "matched_title": "SA-RAS: Speaker-Aware Style Retrieval Augmented Generation for Expressive Zero-Shot Text-to-Speech Synthesis",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech (USB)",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-11",
@@ -1299,16 +693,7 @@
    "title": "VoiceWukong: Benchmarking Deepfake Voice Detection",
    "venue_year": "USENIX Security Symposium 2025。",
    "direction": "语音伪造检测。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.48550/arxiv.2409.06348",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.48550/arxiv.2409.06348",
-   "matched_title": "VoiceWukong: Benchmarking Deepfake Voice Detection",
-   "matched_year": 2025,
-   "matched_venue": "USENIX Security Symposium",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-12",
@@ -1317,16 +702,7 @@
    "title": "Rethinking Fake Speech Detection: A Generalized Framework Leveraging Spectrogram Magnitude",
    "venue_year": "NDSS Symposium 2026。",
    "direction": "语音伪造检测。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.14722/ndss.2026.231024",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.14722/ndss.2026.231024",
-   "matched_title": "Rethinking Fake Speech Detection: A Generalized Framework Leveraging Spectrogram Magnitude",
-   "matched_year": 2026,
-   "matched_venue": "Network and Distributed System Security Symposium",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-13",
@@ -1335,16 +711,7 @@
    "title": "VoiceRadar: Voice Deepfake Detection using Micro-Frequency and Compositional Analysis",
    "venue_year": "NDSS Symposium 2026。",
    "direction": "语音伪造检测。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.14722/ndss.2025.243389",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.14722/ndss.2025.243389",
-   "matched_title": "VoiceRadar: Voice Deepfake Detection using Micro-Frequency and Compositional Analysis",
-   "matched_year": 2025,
-   "matched_venue": "Network and Distributed System Security Symposium",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-14",
@@ -1353,14 +720,7 @@
    "title": "Bona fide Cross Testing Reveals Weak Spot in Audio Deepfake Detection Systems",
    "venue_year": "Interspeech 2025: 2230-2234。",
    "direction": "语音伪造检测。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-172",
-   "match_score": 1.0,
-   "doi": "10.21437/interspeech.2025-172",
-   "matched_title": "Bona fide Cross Testing Reveals Weak Spot in Audio Deepfake Detection Systems",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech 2025"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-15",
@@ -1369,16 +729,7 @@
    "title": "BiCrossMamba-ST: Speech Deepfake Detection with Bidirectional Mamba Spectro-Temporal Cross-Attention",
    "venue_year": "Interspeech 2025: 2235-2239。",
    "direction": "语音伪造检测。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-527",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.21437/interspeech.2025-527",
-   "matched_title": "BiCrossMamba-ST: Speech Deepfake Detection with Bidirectional Mamba Spectro-Temporal Cross-Attention",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech (USB)",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-16",
@@ -1387,16 +738,7 @@
    "title": "Few-Shot Speech Deepfake Detection Adaptation with Gaussian Processes",
    "venue_year": "Interspeech 2025: 2240-2244。",
    "direction": "语音伪造检测。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-1442",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.21437/interspeech.2025-1442",
-   "matched_title": "Few-Shot Speech Deepfake Detection Adaptation with Gaussian Processes",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech (USB)",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-17",
@@ -1405,16 +747,7 @@
    "title": "Replay Attacks Against Audio Deepfake Detection",
    "venue_year": "Interspeech 2025: 2245-2249。",
    "direction": "语音伪造检测。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-20",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.21437/interspeech.2025-20",
-   "matched_title": "Replay Attacks Against Audio Deepfake Detection",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech (USB)",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-18",
@@ -1423,16 +756,7 @@
    "title": "Enhancing Audio Deepfake Detection by Improving Representation Similarity of Bonafide Speech",
    "venue_year": "Interspeech 2025: 2250-2254。",
    "direction": "语音伪造检测。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-422",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.21437/interspeech.2025-422",
-   "matched_title": "Enhancing Audio Deepfake Detection by Improving Representation Similarity of Bonafide Speech",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech (USB)",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-19",
@@ -1441,16 +765,7 @@
    "title": "Generalizable Audio Deepfake Detection via Hierarchical Structure Learning and Feature Whitening in Poincaré sphere",
    "venue_year": "Interspeech 2025: 2255-2259。",
    "direction": "语音伪造检测。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-1594",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.21437/interspeech.2025-1594",
-   "matched_title": "Generalizable Audio Deepfake Detection via Hierarchical Structure Learning and Feature Whitening in Poincaré sphere",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech (USB)",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-20",
@@ -1459,14 +774,7 @@
    "title": "Generalizable Audio Spoofing Detection using Non-Semantic Representations",
    "venue_year": "Interspeech 2025: 4553-4557。",
    "direction": "语音伪造检测。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-1555",
-   "match_score": 1.0,
-   "doi": "10.21437/interspeech.2025-1555",
-   "matched_title": "Generalizable Audio Spoofing Detection using Non-Semantic Representations",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech 2025"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-21",
@@ -1475,16 +783,7 @@
    "title": "Hijacking Large Audio-Language Models via Context-Agnostic and Imperceptible Auditory Prompt Injection",
    "venue_year": "IEEE Symposium on Security and Privacy 2026。",
    "direction": "语音对抗样本 / 音频提示注入。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/sp63933.2026.00214",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.1109/sp63933.2026.00214",
-   "matched_title": "Hijacking Large Audio-Language Models via Context-Agnostic and Imperceptible Auditory Prompt Injection",
-   "matched_year": 2026,
-   "matched_venue": "IEEE Symposium on Security and Privacy (S&P)",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-22",
@@ -1493,16 +792,7 @@
    "title": "SafeSpeech: Robust and Universal Voice Protection Against Malicious Speech Synthesis",
    "venue_year": "USENIX Security Symposium 2025。",
    "direction": "语音对抗防御 / 语音保护。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.48550/arxiv.2504.09839",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.48550/arxiv.2504.09839",
-   "matched_title": "SafeSpeech: Robust and Universal Voice Protection Against Malicious Speech Synthesis",
-   "matched_year": 2025,
-   "matched_venue": "USENIX Security Symposium",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-23",
@@ -1511,16 +801,7 @@
    "title": "Whispering Under the Eaves: Protecting User Privacy Against Commercial and LLM-powered Automatic Speech Recognition Systems",
    "venue_year": "USENIX Security Symposium 2025。",
    "direction": "语音对抗样本 / ASR 隐私保护。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.48550/arxiv.2504.00858",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.48550/arxiv.2504.00858",
-   "matched_title": "Whispering Under the Eaves: Protecting User Privacy Against Commercial and LLM-powered Automatic Speech Recognition Systems",
-   "matched_year": 2025,
-   "matched_venue": "arXiv",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-24",
@@ -1529,16 +810,7 @@
    "title": "Sirens’ Whisper: Inaudible Near-Ultrasonic Jailbreaks of Speech-Driven LLMs",
    "venue_year": "USENIX Security Symposium 2026。",
    "direction": "语音对抗攻击 / 音频 jailbreak。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.48550/arxiv.2603.13847",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.48550/arxiv.2603.13847",
-   "matched_title": "Sirens' Whisper: Inaudible Near-Ultrasonic Jailbreaks of Speech-Driven LLMs",
-   "matched_year": 2026,
-   "matched_venue": "USENIX Security Symposium",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-25",
@@ -1547,16 +819,7 @@
    "title": "E2E-VGuard: Adversarial Prevention for Production LLM-based End-To-End Speech Synthesis",
    "venue_year": "NeurIPS 2025。",
    "direction": "语音对抗防御 / 语音合成保护。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.52202/085713-0935",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.52202/085713-0935",
-   "matched_title": "E2E-VGuard: Adversarial Prevention for Production LLM-based End-To-End Speech Synthesis",
-   "matched_year": 2025,
-   "matched_venue": "neural information processing systems",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-26",
@@ -1565,14 +828,7 @@
    "title": "Jailbreak-AudioBench: In-Depth Evaluation and Analysis of Jailbreak Threats for Large Audio Language Models",
    "venue_year": "NeurIPS 2025 Datasets and Benchmarks Track。",
    "direction": "语音对抗检测 / 音频 jailbreak 评测。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.52202/085713-0361",
-   "match_score": 1.0,
-   "doi": "10.52202/085713-0361",
-   "matched_title": "Jailbreak-AudioBench: In-Depth Evaluation and Analysis of Jailbreak Threats for Large Audio Language Models",
-   "matched_year": 2025,
-   "matched_venue": "Advances in Neural Information Processing Systems 38"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-27",
@@ -1581,16 +837,7 @@
    "title": "Adversarial Attacks on Text-dependent Speaker Verification System",
    "venue_year": "Interspeech 2025: 4558-4562。",
    "direction": "语音对抗攻击 / 说话人验证。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-1560",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.21437/interspeech.2025-1560",
-   "matched_title": "Adversarial Attacks on Text-dependent Speaker Verification System",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech (USB)",
-   "id_source": "openalex"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-28",
@@ -1599,14 +846,7 @@
    "title": "Mimic Blocker: Self-Supervised Adversarial Training for Voice Conversion Defense with Pretrained Feature Extractors",
    "venue_year": "Interspeech 2025: 1663-1667。",
    "direction": "语音对抗防御 / 语音转换防护。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-1625",
-   "match_score": 1.0,
-   "doi": "10.21437/interspeech.2025-1625",
-   "matched_title": "Mimic Blocker: Self-Supervised Adversarial Training for Voice Conversion Defense with Pretrained Feature Extractors",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech 2025"
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-29",
@@ -1615,11 +855,7 @@
    "title": "Defending Speech-enabled LLMs Against Adversarial Jailbreak Threats",
    "venue_year": "Interspeech 2025: 2048-2052。",
    "direction": "语音对抗检测 / 音频 jailbreak 防御。",
-   "code": "未标注。",
-   "id_kind": null,
-   "resolvable_id": null,
-   "match_score": 0.0,
-   "openalex_score": 0.0
+   "code": "未标注。"
   },
   {
    "ref_id": "A3-30",
@@ -1628,156 +864,7 @@
    "title": "Novel Loss-Enhanced Universal Adversarial Patches for Sustainable Speaker Privacy",
    "venue_year": "Interspeech 2025: 1513-1517。",
    "direction": "语音对抗样本 / 说话人隐私保护。",
-   "code": "未标注。",
-   "id_kind": "doi",
-   "resolvable_id": "10.21437/interspeech.2025-2290",
-   "match_score": 0.0,
-   "openalex_score": 1.0,
-   "doi": "10.21437/interspeech.2025-2290",
-   "matched_title": "Novel Loss-Enhanced Universal Adversarial Patches for Sustainable Speaker Privacy",
-   "matched_year": 2025,
-   "matched_venue": "Interspeech (USB)",
-   "id_source": "openalex"
-  },
-  {
-   "ref_id": "S4-01",
-   "group": "S4",
-   "authors": "",
-   "title": "Orthogonal subspace decomposition for generalizable ai-generated image detection",
-   "venue_year": "arXiv 2411.15633（2024）",
-   "direction": "Effort：论文的默认检索骨干（SVD 正交子空间分解）",
-   "code": "未标注",
-   "id_kind": "arxiv",
-   "resolvable_id": "2411.15633",
-   "supplement": true,
-   "arxiv_id": "2411.15633",
-   "matched_title": "Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection",
-   "matched_year": "2024",
-   "matched_venue": "arXiv",
-   "match_score": 1.0
-  },
-  {
-   "ref_id": "S4-02",
-   "group": "S4",
-   "authors": "",
-   "title": "Unlocking the capabilities of large vision-language models for generalizable and explainable deepfake detection",
-   "venue_year": "arXiv 2503.14853（2025）",
-   "direction": "KFD：通用伪造知识注入 LVLM",
-   "code": "未标注",
-   "id_kind": "arxiv",
-   "resolvable_id": "2503.14853",
-   "supplement": true,
-   "arxiv_id": "2503.14853",
-   "matched_title": "Unlocking the Capabilities of Large Vision-Language Models for Generalizable and Explainable Deepfake Detection",
-   "matched_year": "2025",
-   "matched_venue": "arXiv",
-   "match_score": 1.0
-  },
-  {
-   "ref_id": "S4-03",
-   "group": "S4",
-   "authors": "",
-   "title": "Rethinking vision-language model in face forensics: Multi-modal interpretable forged face detector",
-   "venue_year": "",
-   "direction": "M2F2-Det：多模态可解释伪造检测（CVPR 2025）",
-   "code": "未标注",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/cvpr52734.2025.00019",
-   "supplement": true,
-   "doi": "10.1109/cvpr52734.2025.00019",
-   "matched_title": "Rethinking Vision-Language Model in Face Forensics: Multi-Modal Interpretable Forged Face Detector",
-   "matched_year": 2025,
-   "matched_venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-   "id_source": "openalex",
-   "match_score": 1.0
-  },
-  {
-   "ref_id": "S4-04",
-   "group": "S4",
-   "authors": "",
-   "title": "X2-DFD: A framework for explainable and extendable deepfake detection",
-   "venue_year": "arXiv 2410.06126（2024）",
-   "direction": "χ²-DFD：MLLM + 外部检测器互补",
-   "code": "未标注",
-   "id_kind": "arxiv",
-   "resolvable_id": "2410.06126",
-   "supplement": true,
-   "arxiv_id": "2410.06126",
-   "matched_title": "X2-DFD: A framework for eXplainable and eXtendable Deepfake Detection",
-   "matched_year": "2024",
-   "matched_venue": "arXiv",
-   "match_score": 1.0
-  },
-  {
-   "ref_id": "S4-05",
-   "group": "S4",
-   "authors": "",
-   "title": "Celeb-df: A large-scale challenging dataset for deepfake forensics",
-   "venue_year": "",
-   "direction": "CDF-v1/v2：论文的跨库评测主集",
-   "code": "未标注",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/cvpr42600.2020.00327",
-   "supplement": true,
-   "doi": "10.1109/cvpr42600.2020.00327",
-   "matched_title": "Celeb-DF: A Large-Scale Challenging Dataset for DeepFake Forensics",
-   "matched_year": 2020,
-   "matched_venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-   "id_source": "openalex",
-   "match_score": 1.0
-  },
-  {
-   "ref_id": "S4-06",
-   "group": "S4",
-   "authors": "",
-   "title": "Face forensics in the wild",
-   "venue_year": "",
-   "direction": "FFIW：跨库兜底候选",
-   "code": "未标注",
-   "id_kind": "doi",
-   "resolvable_id": "10.1109/cvpr46437.2021.00572",
-   "supplement": true,
-   "doi": "10.1109/cvpr46437.2021.00572",
-   "matched_title": "Face Forensics in the Wild",
-   "matched_year": 2021,
-   "matched_venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-   "id_source": "openalex",
-   "match_score": 1.0
-  },
-  {
-   "ref_id": "S4-07",
-   "group": "S4",
-   "authors": "",
-   "title": "Wilddeepfake: A challenging real-world dataset for deepfake detection",
-   "venue_year": "",
-   "direction": "WDF：跨库兜底候选",
-   "code": "未标注",
-   "id_kind": "doi",
-   "resolvable_id": "10.1145/3394171.3413769",
-   "supplement": true,
-   "doi": "10.1145/3394171.3413769",
-   "matched_title": "WildDeepfake: A Challenging Real-World Dataset for Deepfake Detection",
-   "matched_year": 2020,
-   "matched_venue": "ACM International Conference on Multimedia (ACM MM)",
-   "id_source": "openalex",
-   "match_score": 1.0
-  },
-  {
-   "ref_id": "S4-08",
-   "group": "S4",
-   "authors": "",
-   "title": "The deepfake detection challenge (dfdc) dataset",
-   "venue_year": "arXiv 2006.07397（2020）",
-   "direction": "DFDC：论文跨库评测集之一",
-   "code": "未标注",
-   "id_kind": "arxiv",
-   "resolvable_id": "2006.07397",
-   "supplement": true,
-   "arxiv_id": "2006.07397",
-   "matched_title": "The DeepFake Detection Challenge (DFDC) Dataset",
-   "matched_year": "2020",
-   "matched_venue": "arXiv",
-   "match_score": 1.0
+   "code": "未标注。"
   }
  ]
 }

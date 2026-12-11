@@ -46,7 +46,7 @@ python render_g2_signoff.py verify # 冻结产物哈希 vs 盘上
 | 仪器 | `build_demo_fixture.py` | `374081cb8422c577` | `selftest` | B8 demo 输入包：引用 id 必须可解析 / Type-3 必须点名干扰项 / 缺先验自陈句拒绝交付 / 图像缺失拒绝 |
 | 仪器 | `build_fcot.py` | `b66135518f604a33` | `selftest` | FKD → F-CoT 三类（k=5/外键/无同源泄漏/T3≥20%/对付假Type-3） |
 | 仪器 | `build_fkd.py` | `785a1a0ca168c927` | `selftest` | 索引+像素 → FKD 骨架（真实存在性/1:1/id 唯一/契约兼容） |
-| 仪器 | `build_fkd_manifest.py` | `80d0a0d0e029da53` | `selftest` | FKD 交接清单：条目/标签/源/注解/路径风格/索引哈希全部从盘上现算，幂等 + 与盘上清单逐字段比对 + 翻一比特哈希必变 + 与测试集重叠必须为 0 |
+| 仪器 | `build_fkd_manifest.py` | `8ea22010b689f582` | `selftest` | FKD 交接清单：条目/标签/源/注解/路径风格/索引哈希全部从盘上现算，幂等 + 与盘上清单逐字段比对 + 翻一比特哈希必变 + 与测试集重叠必须为 0 |
 | 仪器 | `build_hd4_supply.py` | `cb6b408010a76d5f` | `selftest` | H-D4 供料单现算：0.2/0.4 臂按实测 Type-3 占比+整臂带链选文件；全空链的臂拒绝出单 |
 | 仪器 | `build_progress_card.py` | `ddc68f1829f138dc` | `selftest` | 每日进度卡：一行字贴群，六个字段全部现算；改实测值卡片必须跟着变 |
 | 仪器 | `build_report_docx.py` | `a137b30c8ba2d0c3` | `selftest` | 报告数据侧章节 docx：数字只能按 variant 从台账取 / 正文每个小数反核台账 / 手打数字必拒 / 缺失 variant 必拒 |
@@ -57,7 +57,7 @@ python render_g2_signoff.py verify # 冻结产物哈希 vs 盘上
 | 仪器 | `build_split_identity.py` | `bfc146b801488ad3` | `selftest` | 配对集 identity 划分 + source 通道量化 |
 | 仪器 | `build_status_views.py` | `7f6945ea4c7b4ca0` | `selftest` | 三张表生成器：从四份 roles/*/STATUS.md + 台账现算 TASKS/STATUS/BLOCKERS/ISSUES；非法状态与缺角色都抛 |
 | 仪器 | `check_b13_kits.py` | `699be41a1ae9c2ce` | `selftest` | B13 复核包能不能真拿去做：三批 20 图/20 行/kit_hash 内嵌/导出名/localStorage，三包并集=batch_map 60 行；负对照四类改坏必须报 |
-| 仪器 | `check_handoff_ready.py` | `1ebf87599ffab528` | `selftest` | 交接就绪：P3 侧按 manifest 解析库（条目/元数据/单位向量/提取器字节与哈希）、A 侧冻结件 sha16 与台账逐条一致且供料单参数名在源码里真有；负对照三连：改坏条目数/dim/塞假参数都必须报出来 |
+| 仪器 | `check_handoff_ready.py` | `7b9d9603be041aab` | `selftest` | 交接就绪：P3 侧按 manifest 解析库（条目/元数据/单位向量/提取器字节与哈希）、A 侧冻结件 sha16 与台账逐条一致且供料单参数名在源码里真有；负对照三连：改坏条目数/dim/塞假参数都必须报出来 |
 | 仪器 | `check_limits_claims.py` | `162532415e5efa6e` | `selftest` | §六 局限段 12 条声称 vs 盘上：覆盖率/接地率/图数/库规模/交集；改坏数值、删段、模式漂移都必须响 |
 | 仪器 | `check_open_items.py` | `96fe560974057c99` | `selftest` | 复核处置表不留空：B1..B13 齐 / 状态标准或带括注 / 有人认领 / 卡点命令的脚本真在盘 / 已处置的证据文件可核；四类改坏必须报 |
 | 仪器 | `check_package_runnable.py` | `5499bcafdc7dedf5` | `selftest` | 源码包可跑性：解压到空目录跑 compileall + 冒烟脚本；负对照塞一个语法错必须被抓 |
@@ -91,8 +91,8 @@ python render_g2_signoff.py verify # 冻结产物哈希 vs 盘上
 | 辅助 | `b13_branch.py` | `4fd0c95f214233e4` | `（辅助件，无 selftest）` | B13 结账器：按 11:50 预注册阈值机械判「通道有效 / 该样本量下目视证据不足」，给 Wilson 区间、与 12 张试点的 Fisher 单侧 p、该抄哪段预写结论；判分支不许人眼看表 |
 | 辅助 | `build_b13_kit.py` | `5a874ec97e30e179` | `（辅助件，无 selftest）` | B13 盲判包出页器：60 张固定种子打散后生成页面 + key.csv + 复核指南，并断言顺序不泄漏标签（runs≥20、最长同标签段≤8、fake/real 各 30）；原按源数据顺序摆，前 30 假后 30 真 |
 | 辅助 | `build_evidence_index.py` | `5935b7c0b317e88b` | `（辅助件，无 selftest）` | 证据定位索引：从 F-CoT 链生成 results/evidence_index.json（sample_id → evidence_id/prompt_hash/evidence_ids/kb_version），并核验每条引用在 FKD 里真实存在（悬空引用计数可证伪） |
-| 辅助 | `build_gaps.py` | `8fcb9e608d97408b` | `（辅助件，无 selftest）` | 文献缺口表渲染：『清单里没有 X』必须真的是没有（现算计数） |
-| 辅助 | `build_literature.py` | `e47afc2bba2e2ee0` | `（辅助件，无 selftest）` | 文献库构建与 id 解析率现算（Crossref 主 + arXiv 补） |
+| 辅助 | `build_gaps.py` | `a10a91c6fda98893` | `（辅助件，无 selftest）` | 文献缺口表渲染：『清单里没有 X』必须真的是没有（现算计数） |
+| 辅助 | `build_literature.py` | `0000e5e8908ffcf6` | `（辅助件，无 selftest）` | 文献库构建与 id 解析率现算（Crossref 主 + arXiv 补） |
 | 辅助 | `fetch_resume.py` | `c671d940c8ed62fd` | `（辅助件，无 selftest）` | 断点续传下载器（官方源不通时的分片续传，幂等 skip） |
 | 辅助 | `fig_h_d3.py` | `de6c05de535d17cf` | `（辅助件，无 selftest）` | 图 1 渲染：柱高/零假设上界全部从 feats JSON 现读，不手标 |
 | 辅助 | `freeze_ledger.py` | `1d51965dde856915` | `（辅助件，无 selftest）` | 冻结清单写入台账 frozen（项目根相对路径 + 现算 sha256_16） |

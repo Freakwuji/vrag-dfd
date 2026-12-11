@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vrag://schemas/annotation.schema.json",
+  "title": "FKD Annotation Record",
+  "type": "object",
+  "required": [
+    "image_path",
+    "label",
+    "video_id",
+    "source_dataset",
+    "split"
+  ],
+  "properties": {
+    "image_path": {
+      "type": "string",
+      "description": "相对 image_root 的路径"
+    },
+    "label": {
+      "type": "string",
+      "description": "原始标签，如 FF-real / DF40-FaceSwap"
+    },
+    "video_id": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string",
+      "description": "跨数据集唯一的源 ID；为空时由 video_id 推导"
+    },
+    "source_dataset": {
+      "type": "string",
+      "enum": [
+        "ffpp",
+        "df40",
+        "cdf",
+        "ffiw",
+        "dfdc",
+        "wdf",
+        "other"
+      ]
+    },
+    "manipulation_type": {
+      "type": "string"
+    },
+    "annotation": {
+      "type": "string",
+      "description": "取证描述，可空"
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "train",
+        "val",
+        "test"
+      ]
+    },
+    "is_real": {
+      "type": "boolean",
+      "description": "可选显式真伪；缺省用 labels.py 映射"
+    },
+    "annotation_source": {
+      "type": "string",
+      "enum": [
+        "gemini",
+        "qwen",
+        "human",
+        "none"
+      ]
+    },
+    "guideline": {
+      "type": "string",
+      "enum": [
+        "DF",
+        "FS",
+        "F2F",
+        "NT"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

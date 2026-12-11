@@ -1,0 +1,20 @@
+{
+  "version": "rr-v1",
+  "feature_version": "rr-v1",
+  "features": [
+    "similarity",
+    "rank",
+    "top1_gap",
+    "similarity_entropy",
+    "candidate_is_real",
+    "candidate_effort_prob",
+    "annotation_cosine",
+    "source_distance"
+  ],
+  "model": "hist_gradient_boosting",
+  "target": "candidate_label == query_label",
+  "candidate_top_n": 50,
+  "output_top_k": 5,
+  "split": "by_source",
+  "seed": 42
+}

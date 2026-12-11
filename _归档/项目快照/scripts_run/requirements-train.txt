@@ -1,0 +1,23 @@
+# 论文三段训练 pinned 依赖（来自原仓库 requirements.txt）
+# 建议 AutoDL 镜像：pytorch:2.7.1-py310-cuda12.1
+# 注意：torch/torchvision 与镜像的 CUDA 版本需匹配，如镜像已内置可跳过这两行。
+
+torch==2.7.1
+torchvision==0.22.1
+
+transformers==4.56.2
+tokenizers==0.22.1
+trl==0.20.0
+peft==0.17.1
+# 单卡脚本不使用 DeepSpeed；如需多卡 zero2 再单独安装
+# deepspeed==0.15.4
+vllm==0.10.1.1
+qwen-vl-utils==0.0.11
+
+accelerate
+datasets>=3.0,<4.0
+scikit-learn==1.7.2
+safetensors
+einops
+pillow
+wandb==0.22.2

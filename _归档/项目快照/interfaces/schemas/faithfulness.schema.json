@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Faithfulness Rating",
+  "type": "object",
+  "required": ["id", "annotator", "visual_grounding", "rag_citation", "conflict_handling", "verdict_consistency", "hallucination"],
+  "properties": {
+    "id": {"type": ["string", "integer"]},
+    "annotator": {"type": "string"},
+    "visual_grounding": {"type": "integer", "minimum": 1, "maximum": 5},
+    "rag_citation": {"type": "integer", "minimum": 1, "maximum": 5},
+    "conflict_handling": {"type": "integer", "minimum": 1, "maximum": 5},
+    "verdict_consistency": {"type": "integer", "minimum": 1, "maximum": 5},
+    "hallucination": {"type": "integer", "minimum": 1, "maximum": 5},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": true
+}

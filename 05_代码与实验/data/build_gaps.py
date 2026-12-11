@@ -122,7 +122,7 @@ def main():
     L.append("")
     L.append("## 4 清单外补充 %d 篇（本课题直接依赖，课程清单未含）" % len(supp))
     L.append("")
-    L.append("标题与出处逐字取自论文自身的 References 段（`04_提取文本/03_arXiv.txt` 的 [7] [9] [13] "
+    L.append("标题与出处逐字取自论文自身的 References 段（`01_材料/提取文本/03_arXiv.txt` 的 [7] [9] [13] "
              "[25] [50] [52] [58] [60]），再经 Crossref / OpenAlex / arXiv `id_list` 复核取回 id。")
     L.append("")
     L.append("| ref_id | 标题 | id | 为什么必须补 |")

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poison Experiment Config",
+  "type": "object",
+  "required": ["attack", "rate", "seed", "defense", "kb_version", "query_set"],
+  "properties": {
+    "attack": {"type": "string", "enum": ["corpus_label_flip", "query_perturb", "evidence_flip"]},
+    "rate": {"type": "number", "minimum": 0, "maximum": 1},
+    "direction": {"type": "string", "enum": ["real_to_fake", "fake_to_real"]},
+    "seed": {"type": "integer"},
+    "defense": {"type": "string"},
+    "kb_version": {"type": "string"},
+    "query_set": {"type": "string"},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": true
+}

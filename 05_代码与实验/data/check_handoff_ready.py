@@ -171,7 +171,7 @@ def readme_checks(text=None):
     # ① 路径：只认带目录分隔符且带已知后缀的 token（避免把 `k=1` 之类当路径）
     paths = sorted({t for t in _re.findall(r"[\w./\-]+\.(?:py|json|bin|pth|md|safetensors)", text)
                     if "/" in t})
-    ASSET = ("knowledge_base/knowledge_base/", "models_clip/", "data/images/", "data_test_frames/")
+    ASSET = ("knowledge_base/knowledge_base/", "../模型/", "data/images/", "data_test_frames/")
     miss = [p for p in paths
             if not (os.path.exists(os.path.join(ROOT, p)) or os.path.exists(os.path.join(DATA, p)))]
     miss_code = [p for p in miss if not p.startswith(ASSET)]

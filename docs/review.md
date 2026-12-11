@@ -1,7 +1,7 @@
 # S7 独立评审（聚合）· VRAG-DFD 课程课题
 
 - 评审日期：2026-12-09
-- 评审对象（**声明**）：本项目**尚无论文草稿与 `results/`**，因此本次评审对象是「当前可交付物」= `02_开题/开题报告_VRAG-DFD.pptx`（文本版 `04_提取文本/01_开题报告.txt`）+ `03_计划/01-topic.md` + `03_计划/03-experiments.md` + `03_计划/开题报告核对清单.md`。
+- 评审对象（**声明**）：本项目**尚无论文草稿与 `results/`**，因此本次评审对象是「当前可交付物」= `01_材料/开题/开题报告_VRAG-DFD.pptx`（文本版 `01_材料/提取文本/01_开题报告.txt`）+ `03_计划/01-topic.md` + `03_计划/03-experiments.md` + `03_计划/开题报告核对清单.md`。
 - 评审方式：**两份独立上下文评审**（neg 专挑拒稿点 / pos 专找成立处），按 `paper-pipeline/references/review-rubric.md` 执行；Decision 二值，平票取保守。
 - 评审依据：`references/constraints.md` 18 条硬约束 + `references/review-rubric.md` 七维评分卡。
 
