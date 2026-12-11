@@ -1,0 +1,44 @@
+{
+  "features": {
+    "file": "clip_l14_test480.npz",
+    "shape": [
+      480,
+      1024
+    ],
+    "seconds": 183.5
+  },
+  "metrics": [
+    {
+      "lib": "ffpp_clip",
+      "n_q": 480,
+      "n_lib": 16751,
+      "top1_acc": 0.5625,
+      "top1_recall_fake": 0.6416666666666667,
+      "top1_recall_real": 0.48333333333333334,
+      "top5_acc": 0.58125,
+      "top5_recall_fake": 0.6166666666666667,
+      "top5_recall_real": 0.5458333333333333,
+      "top10_acc": 0.5875,
+      "top10_recall_fake": 0.4875,
+      "top10_recall_real": 0.6875,
+      "auc_fake_vs_real": 0.6205555555555555,
+      "warmax_mean": 0.7176140546798706
+    },
+    {
+      "lib": "ffpp_effort",
+      "n_q": 480,
+      "n_lib": 16751,
+      "top1_acc": 0.5979166666666667,
+      "top1_recall_fake": 0.4125,
+      "top1_recall_real": 0.7833333333333333,
+      "top5_acc": 0.6041666666666666,
+      "top5_recall_fake": 0.3416666666666667,
+      "top5_recall_real": 0.8666666666666667,
+      "top10_acc": 0.5958333333333333,
+      "top10_recall_fake": 0.22916666666666666,
+      "top10_recall_real": 0.9625,
+      "auc_fake_vs_real": 0.6250694444444445,
+      "warmax_mean": 0.7021274566650391
+    }
+  ]
+}

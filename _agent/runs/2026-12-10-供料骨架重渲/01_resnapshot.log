@@ -1,0 +1,14 @@
+exit=0
+$ # 供料骨架重渲：生成物停在 234 行，台账已 259 行；同时把「即时重算值 vs 入账快照值」的差异写进页脚
+$ python render_ledger_snapshot.py selftest
+== render_ledger_snapshot 自检 ==
+  [PASS] 正对照：抽样 5 行都能在渲染结果里找到
+  [PASS] 正对照：三个角色齐 + p15 小字在位 + 每个 exp 都有代表行 + 交接覆盖率 0.6988
+  [PASS] 反向对照：空台账直接拒绝渲染（空骨架会让别人以为没数字）
+  [PASS] 反向对照：归属表里写了不存在的 exp → 拒绝渲染（防笔误漏整组）
+  自检全部通过
+$ python render_ledger_snapshot.py run
+07_交付/台账快照.md 已渲染：259 行入账 / 冻结 18
+$ python render_ledger_snapshot.py handoff
+07_交付/他人章节供料骨架.md 已渲染：交接覆盖率 0.6988（259 行入账）
+骨架实测：181/259 = 0.6988；A 供料单指向在位；页脚写明「即时重算 vs 入账快照」差异

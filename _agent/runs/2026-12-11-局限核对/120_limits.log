@@ -1,0 +1,24 @@
+exit=0
+# §六 局限段 声称 vs 盘上（12 条）
+## check_limits_claims.py selftest  exit=0
+== check_limits_claims 自检 ==
+  [PASS] 正对照：§六 抽到 12 条可核声称，全部与盘上一致
+  [PASS] 反向对照：正文覆盖率改成 0.9000 → 当场点名不一致
+  [PASS] 反向对照：没有「六、局限」→ 拒绝出结果（不静默当 0 条）
+  [PASS] 反向对照：正文改词导致模式抽不到 → 抛错（判据漂移必须响）
+  自检全部通过
+## check_limits_claims.py run  exit=0
+== §六 局限段：声称 vs 盘上 ==
+  [OK] 条目1｜覆盖率 1.0000  ↔  现算 1.0000（fkd 800 条 region+artifact_desc 非空）
+  [OK] 条目1｜目视 2 条  ↔  现算 2 条（visual_audit_raw_12 里确认）（docs 抽检记录）
+  [OK] 条目1｜抬升比例 0.0025  ↔  现算 0.0025（2 / 800）
+  [OK] 条目1｜4.4% of 18k  ↔  现算 4.4444%（800 / 18000）
+  [OK] 条目2｜接地率 1.0000  ↔  现算 1.0000（4000/4000 处引用逐字命中 FKD 原文）
+  [OK] 条目3｜一 张图  ↔  现算 1 张（正文「图 N」标题计数）（paper/main.md 标题行）
+  [OK] 条目5｜real 165 帧  ↔  现算 165（跨库子集）（split_v1_celebdf.json）
+  [OK] 条目7｜各 16751×1024  ↔  现算 16751×1024（knowledge_base/manifest.json libs[].entries）
+  [OK] 条目7｜manifest 480 行  ↔  现算 480 行（manifest.json test_set.frames）
+  [OK] 条目7｜annotation 16751 条  ↔  现算 16751 条（manifest libs[].labels 合计）
+  [OK] 条目7｜交集都为 0  ↔  现算 path 0 / source 0（manifest.overlap）
+  [OK] 条目7｜real 8376 条不同  ↔  现算 8376 条（manifest libs[].real）
+  —— 12 条声称，不一致 0 条

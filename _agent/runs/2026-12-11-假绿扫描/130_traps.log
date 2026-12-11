@@ -1,0 +1,12 @@
+exit=0
+# 自检假绿扫描：A 自证断言 / B 空负对照
+## audit_selftest_traps.py selftest  exit=0
+== audit_selftest_traps 自检 ==
+  [PASS] 反向对照：`raise AssertionError("…覆盖率…")` + `assert "覆盖率" in str(e)` → 命中 A
+  [PASS] 正对照：改用 SystemExit 且断言的是别人的坏行 → 不误报
+  [PASS] 反向对照：`except AssertionError: pass` → 命中 B
+  [PASS] 正对照：扫本目录 79 个文件，命中 0 处
+  自检全部通过
+## audit_selftest_traps.py run  exit=0
+== 自检假绿扫描（79 个文件）==
+  —— 命中 0 处（A 自证断言 / B 空负对照），白名单 0 条

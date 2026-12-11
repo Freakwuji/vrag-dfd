@@ -1,0 +1,1018 @@
+
+===== p1 =====
+VRAG-DFD 全文逐段对照翻译
+来源：arXiv:2604.13660v3《VRAG-DFD: Verifiable Retrieval-Augmentation for MLLM-based
+Deepfake Detection》 作者：Hui Han（上海交通大学 / 腾讯优图）、Shunli Wang、Yandan
+Zhao、Taiping Yao、Shouhong Ding（腾讯优图实验室） 说明：以下按段落「英文原文 → 中文
+译文」对照；表格数字、公式、代码/标签原样保留。参考文献条目与图片/表格排版未译（引用文献
+按惯例保留原文）。
+摘要（Abstract）
+原文 (EN)： In Deepfake Detection (DFD) tasks, researchers proposed two types of MLLM-based
+methods: complementary combination with small DFD detectors, or static forgery knowledge
+injection. The lack of professional forgery knowledge hinders the performance of these DFD-
+MLLMs. To solve this, we deeply considered two insightful issues: How to provide high-quality
+associated forgery knowledge for MLLMs? AND How to endow MLLMs with critical reasoning
+abilities given noisy reference information? Notably, we attempted to address above two
+questions with preliminary answers by leveraging the combination of Retrieval-Augmented
+Generation (RAG) and Reinforcement Learning (RL). Through RAG and RL techniques, we
+propose the VRAG-DFD framework with accurate dynamic forgery knowledge retrieval and
+powerful critical reasoning capabilities. Specifically, in terms of data, we constructed two
+datasets with RAG: Forensic Knowledge Database (FKD) for DFD knowledge annotation, and
+Forensic Chain-of-Thought Dataset (F-CoT), for critical CoT construction. In terms of model
+training, we adopt a three-stage training method (Alignment→SFT→GRPO) to gradually
+cultivate the critical reasoning ability of the MLLM. In terms of performance, VRAG-DFD
+achieved SOTA and competitive performance on DFD generalization testing.
+译文 (中文)： 在深度伪造检测（DFD）任务中，研究者提出了两类基于 MLLM 的方法：与小型 DFD 检
+测器互补组合，或注入静态伪造知识。专业伪造知识的缺乏制约了这些 DFD-MLLM 的性能。为此，我
+们深入思考了两个深刻的问题：如何为 MLLM 提供高质量、相关联的伪造知识？以及如何在参考信息存
+在噪声的情况下赋予 MLLM 批判性推理能力？值得注意的是，我们借助检索增强生成（RAG）与强化学
+习（RL）的结合，对上述两个问题给出了初步回答。通过 RAG 与 RL 技术，我们提出了 VRAG-DFD 框
+架，兼具精准的动态伪造知识检索与强大的批判性推理能力。具体而言：在数据层面，我们构建了两个
+带 RAG 的数据集——用于 DFD 知识标注的取证知识库（FKD），以及用于批判性思维链构建的取证思
+维链数据集（F-CoT）；在训练层面，我们采用三段式训练方法（对齐→SFT→GRPO）逐步培养 MLLM
+的批判性推理能力；在性能层面，VRAG-DFD 在 DFD 泛化测试上取得了 SOTA 与有竞争力的表现。
+1. 引言（Introduction）
+原文 (EN)： With the rapid advancement of Artificial Intelligence Generated Content (AIGC)
+technology, Deepfake techniques [23, 46, 47, 55] (e.g., face swapping and facial reenactment)
+
+
+===== p2 =====
+and image generation methods [12, 16, 39] have already acquired the ability to produce high-
+fidelity forged images. While such technologies demonstrate promising applications in
+entertainment media, film production, and other fields, they also pose severe security risks,
+including privacy infringement, financial fraud, and disinformation dissemination. As a core
+defensive measure, Deepfake Detection (DFD) technology has grown increasingly critical for
+ensuring the credibility of visual content in the era of AIGC-driven forgery.
+译文 (中文)： 随着人工智能生成内容（AIGC）技术的快速发展，Deepfake 技术（如换脸与面部重现）
+以及图像生成方法已经能够生成高保真的伪造图像。虽然这些技术在娱乐媒体、影视制作等领域展现出
+广阔的应用前景，但它们也带来了严重的安全风险，包括侵犯隐私、金融欺诈与虚假信息传播。作为核
+心防御手段，深度伪造检测（DFD）技术在 AIGC 驱动的伪造时代对于保障视觉内容的可信度变得愈发
+关键。
+原文 (EN)： Traditional deepfake detectors [6, 11, 19, 21, 24, 41, 50, 59] rely on fine-tuning
+visual backbone networks (e.g., CNNs or ViTs) and enhance generalizability through delicate
+network designs. These face forgery detectors typically aim to mine discriminative fake patterns
+(e.g., inconsistent facial textures, abnormal lighting) and thereby distinguish fake images [50].
+As simple binary classifiers, these detectors can only output probabilistic results and cannot
+generate interpretable text, thus failing to meet users' interactive needs, such as the demand
+for detailed analysis on Why an image is classified as fake?
+译文 (中文)： 传统深度伪造检测器依赖微调视觉主干网络（如 CNN 或 ViT），并通过精巧的网络设计
+来增强泛化能力。这些人脸伪造检测器通常旨在挖掘具有判别力的伪造模式（如不一致的面部纹理、异
+常光照），从而区分伪造图像。作为简单的二分类器，这些检测器只能输出概率结果，无法生成可解释
+的文本，因此无法满足用户的交互需求，例如「为什么这张图像被判定为伪造」这类详细分析需求。
+原文 (EN)： The emergence of Multimodal Large Models (MLLMs) [4] has offered new
+prospects for addressing the aforementioned challenges. Some existing research [7, 13, 20, 34,
+52] has already integrated MLLMs into Deepfake detection tasks, enabling these detectors to
+generate textual explanations and thus enhancing model interpretability. Some models [7, 20,
+34] adopt a hybrid framework combining MLLM and small DFD detectors, enabling a clear
+division of labor between High-level semantic analysis and Low-level artifacts extraction. Other
+models [13, 52] injected DFD expertise through sparse static external knowledge such as
+isolated keyword or attribute lists. We argue that the combination strategy and static
+knowledge injection approach cannot enable MLLM to have true understanding, criticism, and
+thinking abilities in DFD task, which means that the Knowledge Gap problem still exists. To
+solve this, we need to address two unavoidable issues: Q1: How to provide high-quality
+detailed associated DFD knowledge for MLLM? Q2: How to endow MLLM with both critical
+reasoning abilities and the capacity to recognize the associated knowledge?
+译文 (中文)： 多模态大模型（MLLM）的出现为解决上述挑战提供了新的前景。一些已有研究已将
+MLLM 引入深度伪造检测任务，使检测器能够生成文本解释，从而增强模型的可解释性。部分模型采用
+MLLM 与小型 DFD 检测器结合的混合框架，在高层次语义分析与低层次伪影提取之间形成明确分工；
+另一些模型则通过孤立的静态外部知识（如关键词或属性列表）注入 DFD 专业知识。我们认为，「组合
+策略」与「静态知识注入」方式都无法让 MLLM 在 DFD 任务中具备真正的理解、批判与思考能力，这
+意味着「知识鸿沟」问题依然存在。要解决这一问题，我们必须回答两个无法回避的问题：Q1：如何为
+
+
+===== p3 =====
+MLLM 提供高质量、详细且相关联的 DFD 知识？Q2：如何赋予 MLLM 批判性推理能力，并使其能够
+识别这些关联知识？
+原文 (EN)： For Q1, we adopt Retrieval-Augmented Generation (RAG) to solve the detailed
+associated DFD knowledge issue. The existing annotation methods [13, 52] usually start with
+designing a detailed annotation prompt, and then use closed or open source LLMs to annotate
+individual fake images. Assuming this process is denoted as P(T|M, I), where M denotes the
+annotator, I denotes the single target image, T denotes the annotation text. We believe that a
+feasible solution to achieve better deepfake knowledge is to provide a series of K highly
+relevant cases for auxiliary annotation. The annotation process becomes P(T|M, I, {Ik}K₁, {Tk}K₁).
+Specifically, we constructed Forensic Knowledge Database (FKD) and Forensic Chain-of-Thought
+(F-CoT) Datasets to obtain more reliable associated DFD annotations.
+译文 (中文)： 针对 Q1，我们采用检索增强生成（RAG）来解决「详细且相关联的 DFD 知识」问题。现
+有标注方法通常先设计一个详细的标注提示词，再用闭源或开源 LLM 对单张伪造图像进行标注。假设这
+一过程记为 P(T|M, I)，其中 M 表示标注器，I 表示单张目标图像，T 表示标注文本。我们认为，要获得
+更好的深度伪造知识，一个可行的方案是提供 K 个高度相关的案例进行辅助标注，标注过程变为 P(T|M,
+I, {Ik}K₁, {Tk}K₁)。具体地，我们构建了取证知识库（FKD）与取证思维链（F-CoT）数据集，以获得更可
+靠的关联 DFD 标注。
+原文 (EN)： For Q2, we propose VRAG-DFD, an interpretable Deepfake detection framework
+based on RAG and critical thinking training, as shown in Figure 1. Specifically, based on the
+above reliable annotations, we designed a three-stage training strategy to gradually inject
+critical reasoning abilities into MLLMs. (1) Firstly, we equip the MLLM with basic visual
+perception capabilities through alignment learning on large-scale dataset. (2) Secondly, we
+adopted a high-quality forensic Chain-of-Thought (F-CoT) dataset to fine tune the model's
+instructions, with the goal of equipping the model with critical thinking ability. The model is
+able to cross validate External Retrieval Evidence with its own Internal Visual Analysis. (3) Finally,
+this complex evidence balancing and reasoning ability is further refined through reinforcement
+learning [26]. Our main contributions are threefold.
+译文 (中文)： 针对 Q2，我们提出了 VRAG-DFD——一个基于 RAG 与批判性思维训练的可解释深度伪
+造检测框架，如图 1 所示。具体地，基于上述可靠标注，我们设计了三段式训练策略，将批判性推理能
+力逐步注入 MLLM：（1）首先，通过大规模数据集上的对齐学习，赋予 MLLM 基础的视觉感知能力；
+（2）其次，采用高质量的取证思维链（F-CoT）数据集对模型做指令微调，目标是让模型具备批判性思
+维能力，使其能够将「外部检索证据」与「自身内部视觉分析」进行交叉验证；（3）最后，通过强化学
+习进一步精炼这种复杂的证据权衡与推理能力。我们的主要贡献有三点：
+原文 (EN)： • We proposed high-quality annotation method with retrieval strategy and
+construct a detailed Forensic Knowledge Database (FKD) and a innovative critical thinking
+instruction datasets (F-CoT). • By combining RAG and RL techniques, we designed a MLLM-
+based critical thinking framework named VRAG-DFD. We have explored an effective training
+strategy to cultivate critical reasoning skills: Alignment→SFT→GRPO. • The proposed framework
+achieves SOTA & competitive generalization performance on multiple deepfake detection
+benchmarks with excellent interpretation fidelity.
+译文 (中文)： • 我们提出了基于检索策略的高质量标注方法，构建了细粒度的取证知识库（FKD）和一
+个创新的批判性思维指令数据集（F-CoT）。 • 通过结合 RAG 与 RL 技术，我们设计了一个基于 MLLM
+
+
+===== p4 =====
+的批判性思维框架 VRAG-DFD，并探索了一条培养批判性推理能力的有效训练路线：对齐
+→SFT→GRPO。 • 所提框架在多个深度伪造检测基准上取得了 SOTA 且有竞争力的泛化性能，同时具备
+出色的解释保真度。
+2. 相关工作（Related Work）
+2.1 传统深度伪造检测（Traditional Deepfake Detection）
+原文 (EN)： Traditional Deepfake detectors typically adopt CNNs and ViTs as basic frameworks,
+and employ various data processing and transformation methods for forgery detection, such as
+frequency transformation [22, 27, 30], blending operations [11, 24, 41], reconstruction methods
+[6, 59], and learning real distribution with anomaly detection [19, 21]. Although these strategies
+have achieved some performance improvements, there are still serious generalization issues.
+Recently, some methods achieved high generalization by retaining high-quality visual-language
+pre-trained knowledge. Effort [50] employs singular value decomposition to decompose the
+original CLIP features into semantic and artifacts space, thus preserving the pre-trained
+knowledge while learning fake patterns. Despite their intricate structural design, the essence of
+these detectors is still a "black box" for direct binary classification, and the output results lack
+interpretability. Therefore, combining dedicated Deepfake detectors and MLLM is a very
+intuitive way to improve the interpretability.
+译文 (中文)： 传统深度伪造检测器通常以 CNN 与 ViT 作为基础框架，并采用各种数据处理与变换方法
+进行伪造检测，例如频域变换、混合（blending）操作、重建方法，以及基于异常检测学习真实分布。
+尽管这些策略取得了一定的性能提升，但仍存在严重的泛化问题。近年来，一些方法通过保留高质量的
+视觉-语言预训练知识实现了高泛化性：Effort 采用奇异值分解（SVD）将原始 CLIP 特征分解为语义空
+间与伪影空间，从而在学习伪造模式的同时保留预训练知识。尽管这些检测器结构设计精巧，其本质仍
+是直接二分类的「黑盒」，输出结果缺乏可解释性。因此，将专用深度伪造检测器与 MLLM 相结合，是
+提升可解释性的一种非常直观的途径。
+2.2 面向深度伪造检测的 MLLM（MLLMs for Deepfake Detection）
+原文 (EN)： In the Deepfake detection task, the introduction of multimodal large models
+(MLLMs) provides the possibility for determining generalization and interpretability [7, 20, 34].
+These models are capable of analyzing and inferring image content through language, thereby
+identifying forgery content. Although MLLM excels in semantic understanding, it requires
+professional low-level information guidance in such heavy trace DFD detection tasks. To achieve
+this goal, VLF-FFD [34], χ2-DFD [7], TruthLens [20] adopted small deepfake models for
+information complementarity. They compensate the main MLLM by supplementing with
+external detectors. But this approach is redundant in architecture, and knowledge remains static
+after training. On the other hand, KFD [52] and M2F2-Det [13] inject a general forgery
+knowledge into LLM through prompt learning methods, but the information content injected
+by their knowledge is also isolated and low-quality. Unlike these methods, this research
+abandons the static generic forgery trace list and instead uses the RAG strategy for dynamic
+
+
+===== p5 =====
+retrieval and annotation. This method provides more flexible, precise, and targeted external
+knowledge.
+译文 (中文)： 在深度伪造检测任务中，多模态大模型（MLLM）的引入为同时实现泛化性与可解释性提
+供了可能。这些模型能够通过语言分析与推理图像内容，从而识别伪造内容。尽管 MLLM 在语义理解上
+表现出色，但在这种「痕迹细微」的 DFD 检测任务中，它仍需要专业的低层次信息引导。为此，VLF-
+FFD、χ²-DFD、TruthLens 采用小型深度伪造模型进行信息互补，通过外部检测器来补充主 MLLM。但
+这种方式在架构上冗余，且训练后知识保持静态。另一方面，KFD 与 M2F2-Det 通过提示学习向 LLM
+注入通用伪造知识，但其注入的知识信息同样是孤立且低质量的。与这些方法不同，本研究摒弃了静态
+的通用伪造痕迹清单，转而采用 RAG 策略进行动态检索与标注，从而提供更灵活、更精准、更有针对性
+的外部知识。
+2.3 检索增强生成（Retrieval-Augmented Generation）
+原文 (EN)： Retrieval-Augmented Generation (RAG) is a pivotal technology designed to
+facilitate external knowledge expansion for existing Large Language Models (LLMs) [14]. By
+leveraging relevant information retrieved from external knowledge repositories (e.g., academic
+databases, structured knowledge graphs), RAG can significantly mitigate the occurrence of
+hallucinations during the model's generation process [18, 38]. This capability enables LLMs to
+produce more accurate, factually consistent, and reliable responses. At present, RAG has been
+widely applied in fields such as code generation [57], Visual Question Answering (VQA) [8, 35],
+and video understanding [3, 45]. This paper firstly introduce RAG technology into Deepfake
+detection tasks. Experimental results confirm that the integration of RAG significantly reduces
+the hallucination during the annotation phase, ultimately contributing to the construction of a
+more accurate and trustworthy DFD detector.
+译文 (中文)： 检索增强生成（RAG）是一项关键的技术，旨在为现有大语言模型（LLM）提供外部知识
+扩展。通过利用从外部知识库（如学术数据库、结构化知识图谱）中检索到的相关信息，RAG 能够显著
+缓解模型生成过程中的幻觉现象。这一能力使 LLM 能够产出更准确、事实一致且更可靠的响应。目前，
+RAG 已被广泛应用于代码生成、视觉问答（VQA）与视频理解等领域。本文首次将 RAG 技术引入深度
+伪造检测任务。实验结果证实，RAG 的引入显著降低了标注阶段的幻觉，最终有助于构建更准确、更可
+信的 DFD 检测器。
+3. 方法（Method）
+3.1 概览（Overview）
+原文 (EN)： Our VRAG-DFD approach consists of three key components. First, we build two
+datasets: a Forensic Knowledge Dataset (FKD) with fine-grained artifact annotations and a
+Critical Reasoning Dataset with structured F-CoT annotations. Second, the framework integrates
+a Dynamic Forensic Retriever and a Critical Reasoning MLLM to retrieve relevant evidence and
+perform multi-step forensic reasoning. Finally, a three-stage training pipeline — foundational
+visual alignment training, F-CoT supervised fine-tuning, and RL-GRPO autonomous reasoning
+reinforcement — progressively equips the model with forensic perception, critical reasoning,
+and autonomous decision-making capabilities.
+
+
+===== p6 =====
+译文 (中文)： 我们的 VRAG-DFD 方法由三个关键部分组成。第一，构建两个数据集：带有细粒度伪影
+标注的取证知识库（FKD），以及带结构化 F-CoT 标注的批判性推理数据集。第二，框架集成了「动态
+取证检索器」与「批判性推理 MLLM」，用于检索相关证据并进行多步取证推理。第三，三段式训练管
+线——基础视觉对齐训练、F-CoT 监督微调、RL-GRPO 自主推理强化——逐步赋予模型取证感知、批
+判性推理与自主决策的能力。
+3.2 数据集（Datasets）
+原文 (EN)： The foundation of our method lies in two hierarchically complementary datasets:
+an external knowledge base for RAG retrieval, and an instruction dataset for training critical
+reasoning. Two annotation phases are demonstrate in Figure 2.
+译文 (中文)： 我们方法的基础在于两个层次互补的数据集：一个用于 RAG 检索的外部知识库，以及一
+个用于训练批判性推理的指令数据集。两个标注阶段如图 2 所示。
+3.2.1 取证知识库（Forensic Knowledge Database）
+原文 (EN)： The forensic reasoning capability of VRAG-DFD heavily depends on the quality of
+evidence stored in its external knowledge base. To support reliable retrieval, we construct a
+high-quality, fine-grained Forensic Knowledge Database (FKD) with detailed expert-level
+annotations. We use the FaceForensics++ (FF++) dataset [40] as the source data for building
+FKD. The database contains approximately 18k entries, with a nearly balanced ratio of forged
+and real samples (1:1). Each entry is formatted as [forged region]: "description of forgery
+artifacts...", enabling structured knowledge retrieval and reasoning.
+译文 (中文)： VRAG-DFD 的取证推理能力在很大程度上取决于其外部知识库中所存证据的质量。为了
+支持可靠的检索，我们构建了一个高质量、细粒度的取证知识库（FKD），其中包含详细的专家级标
+注。我们使用 FaceForensics++（FF++）数据集作为构建 FKD 的源数据。该数据库包含约 1.8 万条条
+目，伪造与真实样本比例接近均衡（1:1）。每条条目格式为「[伪造区域]：伪影描述……」，从而支持结
+构化的知识检索与推理。
+原文 (EN)： To ensure annotation precision and forensic reliability, we employ a guide-driven
+contrastive annotation strategy: • Forgery Guides: Based on a comprehensive literature review,
+we design detailed Forgery Guides for the four manipulation techniques in FF++ [40]
+(DeepFakes [1], Face2Face [46], FaceSwap [2], and NeuralTextures [47]). Each guide defines the
+characteristic manipulation patterns of its corresponding method and describes its typical visual
+artifact, such as boundary blurring, texture inconsistency, and illumination anomalies using
+precise forensic terminology. • Contrastive Annotation: We employ Gemini 2.5 Pro as the
+annotation assistant. During annotation, both forged and pristine frames are presented
+simultaneously, allowing direct comparison. This contrastive setup facilitates accurate
+localization of manipulated regions and ensures that artifact descriptions strictly follow the
+Forgery Guides.
+译文 (中文)： 为确保标注精度与取证可靠性，我们采用「指南驱动的对比标注」策略： • 伪造指南
+（Forgery Guides）：基于全面的文献调研，我们为 FF++ 中的四种篡改技术（DeepFakes、
+Face2Face、FaceSwap、NeuralTextures）分别设计了详细的伪造指南。每份指南定义了相应方法的典
+型篡改模式，并用精确的取证术语描述其典型视觉伪影，如边界模糊、纹理不一致与光照异常。 • 对比
+
+
+===== p7 =====
+标注（Contrastive Annotation）：我们采用 Gemini 2.5 Pro 作为标注助手。标注时同时呈现伪造帧与
+原始帧，以便直接对比。这种对比式设置有助于精确定位篡改区域，并确保伪影描述严格遵循伪造指
+南。
+3.2.2 批判性推理数据集（Critical Reasoning Dataset）
+原文 (EN)： To enable the MLLM to critically utilize RAG-retrieved evidence, we construct an
+instruction-tuning dataset specifically designed to teach forensic critical reasoning. Data
+Source. We sample 9,000 image instances from FF++ [40] as the visual inputs. For each image,
+we additionally retrieve k textual evidence entries from the Forensic Knowledge Database (FKD),
+which together form the input pairs used for this fine-tuning stage. Forensic Chain-of-Thought
+(F-CoT) Generation. For each sample, we first obtain an initial judgment from the Stage-1
+trained model and simultaneously retrieve the top-k external evidence entries from the
+Forensic Knowledge Database (FKD). Based on the correctness of the model's initial judgment
+and the validity of the retrieved RAG evidence, we categorize all samples into three types. Each
+type is then annotated with a Forensic Chain-of-Thought (F-CoT) generated by Gemini 2.5 Pro,
+serving as the gold-standard reasoning supervision:
+译文 (中文)： 为了让 MLLM 能够批判性地利用 RAG 检索到的证据，我们构建了一个专门用于教授取证
+批判性推理的指令微调数据集。 数据来源。我们从 FF++ 中采样 9,000 个图像实例作为视觉输入。对每
+张图像，再从取证知识库（FKD）中检索 k 条文本证据，二者共同构成该微调阶段使用的输入对。 取证
+思维链（F-CoT）生成。对每个样本，我们首先获得 Stage-1 训练模型的初始判断，同时从取证知识库
+（FKD）检索 top-k 条外部证据。根据「模型初始判断的正确性」与「检索到的 RAG 证据的有效性」，
+我们将所有样本分为三类。每一类样本都用 Gemini 2.5 Pro 生成的取证思维链（F-CoT）进行标注，作
+为金标准推理监督：
+原文 (EN)： • Type 1 (Concurrence / Cross-Verification): [Correct initial judgment, mixed RAG
+evidence]. F-CoT annotations in this category teach the model how to perform cross-
+verification among mixed-quality evidence. The model learns to identify and adopt evidence
+that supports its correct reasoning while rejecting misleading counter-evidence, ultimately
+reinforcing its initial conclusion.
+译文 (中文)： • 类型 1（一致 / 交叉验证）：[初始判断正确，RAG 证据混杂]。此类 F-CoT 标注教会模
+型如何在质量混杂的证据中进行交叉验证。模型学会识别并采纳支持其正确推理的证据，同时拒绝具有
+误导性的反面证据，最终强化其初始结论。
+原文 (EN)： • Type 2 (RAG-Corrective / Evidence-Guided Correction): [Incorrect initial judgment,
+valid RAG evidence]. These samples train the model to recognize when its initial judgment is
+incorrect and to leverage valid RAG evidence for correction. The model is guided to analyze
+specific artifact-level cues provided by RAG (e.g., [mouth region]: abnormal blending) to verify
+them against the image and revise its final decision accordingly.
+译文 (中文)： • 类型 2（RAG 纠错 / 证据引导修正）：[初始判断错误，RAG 证据有效]。这些样本训练
+模型识别出「初始判断错了」的情形，并利用有效的 RAG 证据进行修正。模型被引导去分析 RAG 提供
+的具体伪影级线索（如「[嘴部区域]：异常融合」），将其与图像核对，并据此修改最终决策。
+原文 (EN)： • Type 3 (Adversarial / Resilient Rejection): [Incorrect initial judgment, misleading
+RAG evidence]. This type provides the most challenging and adversarial cases. The F-CoT
+
+
+===== p8 =====
+annotations guide the model to exercise critical reasoning: first identifying that the retrieved
+evidence is invalid or misleading (e.g., the retrieved "similar" samples are only semantically
+similar), then overriding such evidence and reverting to high-confidence internal forensic priors
+(e.g., "the philtrum structure is intact and biologically consistent, hence the face is authentic")
+to arrive at a correct final judgment.
+译文 (中文)： • 类型 3（对抗 / 抗噪拒绝）：[初始判断错误，RAG 证据误导]。此类型提供了最具挑战
+性与对抗性的样本。F-CoT 标注引导模型进行批判性推理：首先识别出检索到的证据是无效或具有误导
+性的（例如检索到的「相似」样本只是语义上相似），然后推翻这些证据，回退到高置信度的内部取证
+先验（例如「人中结构完好且在生物学上一致，因此该人脸是真实的」），从而得出正确的最终判断。
+原文 (EN)： F-CoT Response Structure. All F-CoT annotations adhere to a unified and structured
+response format that explicitly separates visual observation, evidence analysis, and final
+decision-making. This structure guides the model to produce interpretable and logically
+consistent forensic reasoning: • Preliminary Visual Analysis describes the model's independent
+examination of visual cues (e.g., texture consistency, artifacts, anomalies). • RAG Reference
+Information Analysis summarizes supportive and opposing evidence retrieved from FKD, along
+with critical verification of their reliability. • Fusion, Reasoning, and Decision integrates both
+internal observations and external evidence to reach the final forensic conclusion. • The Ground
+Truth Label denotes the verified authenticity of the sample (e.g., "Real" or "Fake").
+译文 (中文)： F-CoT 响应结构。所有 F-CoT 标注都遵循统一且结构化的响应格式，明确区分视觉观
+察、证据分析与最终决策。这一结构引导模型产出可解释且逻辑一致的取证推理： • 初步视觉分析
+（Preliminary Visual Analysis）描述模型对视觉线索（如纹理一致性、伪影、异常）的独立检查。 •
+RAG 参考信息分析（RAG Reference Information Analysis）总结从 FKD 检索到的支持性证据与反对
+性证据，并对其可靠性进行批判性核验。 • 融合、推理与决策（Fusion, Reasoning, and Decision）整
+合内部观察与外部证据，得出最终取证结论。 • 真值标签（Ground Truth Label）表示样本经核验的真
+实性（如「Real」或「Fake」）。
+3.3 VRAG-DFD 框架架构（Framework Architecture）
+原文 (EN)： Our reasoning framework consists of two core components: a Dynamic Forensic
+Retriever and a Critical Reasoning MLLM. The former retrieves relevant forensic evidence from
+an external knowledge base, while the latter performs high-level reasoning and decision-
+making based on both the visual input and retrieved evidence.
+译文 (中文)： 我们的推理框架由两个核心组件构成：动态取证检索器（Dynamic Forensic Retriever）
+与批判性推理 MLLM（Critical Reasoning MLLM）。前者从外部知识库检索相关取证证据，后者基于
+视觉输入与检索到的证据进行高层次推理与决策。
+3.3.1 动态取证检索器（Dynamic Forensic Retriever）
+原文 (EN)： The goal of this retriever is to dynamically retrieve cases from an external
+knowledge base Forensic Knowledge Database (FKD) that are highly similar to the query image.
+Considering that general pre-trained models (e.g., CLIP-ViT [37], ResNet [15]) cannot effectively
+distinguish deepfake images, we adopted traditional DFD detector [50] as the embedding
+model to achieve this retrieval function. The detailed retrieval process is shown in Figure 3.
+
+
+===== p9 =====
+译文 (中文)： 该检索器的目标是从外部知识库——取证知识库（FKD）中动态检索出与查询图像高度相
+似的案例。考虑到通用预训练模型（如 CLIP-ViT、ResNet）无法有效区分深度伪造图像，我们采用传统
+DFD 检测器作为嵌入模型来实现这一检索功能。详细检索流程如图 3 所示。
+3.3.2 批判性推理 MLLM（Critical Reasoning MLLM）
+原文 (EN)： We employ a pretrained multimodal large language model (MLLM) as the core
+reasoning module. During inference, the model takes as input a query image and prompts.
+More importantly, it also receives the Top-k external evidence retrieved by the Forensic
+Retriever. Notably, the retrieved evidence is not the similar images themselves but the high-
+quality F-CoT textual annotations associated with them.
+译文 (中文)： 我们采用一个预训练的多模态大语言模型（MLLM）作为核心推理模块。推理时，模型接
+收查询图像与提示词作为输入；更重要的是，它同时接收取证检索器检索到的 Top-k 外部证据。值得注
+意的是，检索到的证据并非相似图像本身，而是与这些图像相关联的高质量 F-CoT 文本标注。
+原文 (EN)： We deliberately choose to use textual evidence rather than raw image inputs for
+two reasons: (1) it prevents redundant visual noise and reduces computational overhead during
+multimodal reasoning, and (2) F-CoT annotations explicitly encode expert-level forensic
+interpretations (e.g., manipulation regions and their corresponding manipulation artifacts),
+which are more informative and interpretable for reasoning than pixel-level similarity alone. The
+key idea of our approach is to leverage image similarity retrieval to dynamically obtain textual
+evidence that is visually relevant to the query case. The MLLM then critically compares and
+integrates these retrieved F-CoT evidences with the visual content of the query image to
+perform forensic reasoning and make the final authenticity judgment.
+译文 (中文)： 我们刻意选择使用文本证据而非原始图像输入，原因有二：(1) 它避免了冗余的视觉噪
+声，并降低了多模态推理期间的计算开销；(2) F-CoT 标注显式地编码了专家级的取证解释（如篡改区域
+及其对应的篡改伪影），相比仅靠像素级相似度，对推理而言信息更丰富、更可解释。我们方法的核心
+思想是：利用图像相似度检索，动态获取与查询案例视觉相关的文本证据；随后 MLLM 将这些检索到的
+F-CoT 证据与查询图像的视觉内容进行批判性比对与整合，从而完成取证推理并给出最终真伪判断。
+3.4 三段式训练管线（Three-Stage Training Pipeline）
+原文 (EN)： To progressively unlock the model's forensic reasoning capabilities, we design the
+three-stage training pipeline illustrated in Figure 3.
+译文 (中文)： 为了逐步释放模型的取证推理能力，我们设计了如图 3 所示的三段式训练管线。
+3.4.1 Stage-1：基础视觉对齐（Foundational Visual Alignment）
+原文 (EN)： Goal. This stage aims to establish the model's foundational visual perception
+abilities. Unlike Stage-2, which relies on fine-grained annotations, Stage-1 leverages large-scale,
+relatively simple labeled data for coarse-tuning, thereby laying a solid visual foundation for
+subsequent complex forensic reasoning tasks. Data. We use all frames from 2,500 videos in
+FF++, totaling approximately 80k images. No RAG knowledge base (Sec. 3.2.1) or F-CoT
+annotations (Sec. 3.2.2) are employed at this stage. Task. The model is fine-tuned on a standard
+Visual Question Answering (VQA) task with only the basic classification labels. Experiments
+
+
+===== p10 =====
+demonstrate that large-scale VQA pre-training significantly enhances the model's visual
+representation capability, which is essential for Stage-2 when aligning visual features with fine-
+grained forensic artifacts.
+译文 (中文)： 目标。本阶段旨在建立模型的基础视觉感知能力。与依赖细粒度标注的 Stage-2 不同，
+Stage-1 利用大规模、相对简单的标注数据进行粗调，从而为后续复杂的取证推理任务打下坚实的视觉
+基础。 数据。我们使用 FF++ 中 2,500 个视频的全部帧，总计约 8 万张图像。本阶段不使用 RAG 知识
+库（§3.2.1）或 F-CoT 标注（§3.2.2）。 任务。模型在一个标准的视觉问答（VQA）任务上微调，仅使
+用基本的分类标签。实验表明，大规模 VQA 预训练能显著增强模型的视觉表征能力，这对于 Stage-2
+将视觉特征与细粒度取证伪影对齐至关重要。
+3.4.2 Stage-2：批判性推理 SFT（Critical Reasoning SFT）
+原文 (EN)： Goal. Through imitation learning, this stage teaches the model to execute the three
+complex Forensic Chain-of-Thought (F-CoT) reasoning patterns defined in Sec. 3.2.2. Data. We
+use the Critical Reasoning Dataset constructed in Sec. 3.2.2. Task. This stage forms the core of
+training the model's critical reasoning skills. Building on the visual capabilities from Stage-1, the
+model is supervised with gold-standard F-CoT annotations. The model is trained to emulate a
+structured forensic reasoning procedure. Specifically, the output is formatted as: 1. :
+Independently analyze the query image based on Stage-1 visual capabilities and provide an
+initial judgment. 2. : Analyze the Top-k textual evidence retrieved from the Forensic Retriever
+(Sec. 3.3.1), clearly distinguishing between supportive and opposing evidence. 3. : Perform the
+core critical reasoning step: cross-verify the validity of the RAG evidence against the image,
+weigh the initial judgment and external evidence, and produce an integrated final reasoning
+process. 4. : Output the final label: Real or Fake. By imitating the three data types defined in Sec.
+3.2.2, the model learns to handle conflicting evidence and to master the "forensic-verification"
+F-CoT reasoning structure.
+译文 (中文)： 目标。通过模仿学习，本阶段教会模型执行 §3.2.2 中定义的三种复杂取证思维链（F-
+CoT）推理模式。 数据。我们使用 §3.2.2 中构建的批判性推理数据集。 任务。本阶段是训练模型批判性
+推理能力的核心。在 Stage-1 视觉能力的基础上，模型以金标准 F-CoT 标注作为监督进行训练，学习模
+仿结构化的取证推理流程。具体地，输出格式如下： 1. <初步视觉分析>：基于 Stage-1 的视觉能力独
+立分析查询图像，给出初始判断。 2. ：分析从取证检索器（§3.3.1）检索到的 Top-k 文本证据，明确区
+分支持性证据与反对性证据。 3. <融合、推理与决策>：执行核心的批判性推理步骤——对照图像交叉
+验证 RAG 证据的有效性，权衡初始判断与外部证据，产出整合后的最终推理过程。 4. <答案>：输出最
+终标签：Real 或 Fake。 通过模仿 §3.2.2 中定义的三种数据类型，模型学会了处理相互矛盾的证据，并
+掌握了「取证验证」式的 F-CoT 推理结构。
+3.4.3 Stage-3：自主推理强化（RL-GRPO）
+原文 (EN)： Goal. The goal of Stage-3 is to elevate the imitation capabilities learned in Stage-2
+to true Autonomous Decision-Making and Critical Thinking. Specifically, we aim to encourage
+the model to actively explore reasoning strategies when encountering conflicting evidence,
+rather than merely reproducing the SFT demonstration paths. Data. To mitigate potential
+overfitting from SFT (e.g., Advantage ≈0), Stage-3 is conducted on data unseen during Stage-1
+and Stage-2. This ensures sufficient optimization space for exploring new data distributions. We
+
+
+===== p11 =====
+use previously unobserved frames from FF++ [40] as the training set. Process-Aware Reward
+Function. The Process-Aware Reward Function is the sum of two components: Format Reward
+and Conflict Reward. Format Reward mandates the model to follow the F-CoT structure.
+Conflict Reward dynamically evaluates the reasoning paths generated by the policy model
+relying on two key signals: 1. The model's preliminary visual analysis, which reveals its inherent
+preference and initial prediction (s1_pred). 2. The validity of the retrieved RAG evidence (e.g.,
+assessed via majority voting or annotation consistency), which reflects the reliability of external
+knowledge.
+译文 (中文)： 目标。Stage-3 的目标是将 Stage-2 学到的模仿能力提升为真正的自主决策与批判性思
+维。具体而言，我们希望鼓励模型在遇到相互矛盾的证据时主动探索推理策略，而不是仅仅复现 SFT 的
+示范路径。 数据。为缓解 SFT 可能带来的过拟合（例如 Advantage ≈0），Stage-3 在 Stage-1 与
+Stage-2 未见过的数据上进行。这确保了探索新数据分布所需的充足优化空间。我们使用 FF++ 中此前
+未用过的帧作为训练集。 过程感知奖励函数（Process-Aware Reward Function）。该奖励函数为两部
+分之和：格式奖励（Format Reward）与冲突奖励（Conflict Reward）。格式奖励强制模型遵循 F-
+CoT 结构。冲突奖励依赖两个关键信号，动态评估策略模型生成的推理路径： 1. 模型的初步视觉分析，
+它揭示了模型的固有偏好与初始预测（s1_pred）； 2. 检索到的 RAG 证据的有效性（例如通过多数投票
+或标注一致性评估），它反映了外部知识的可靠性。
+原文 (EN)： By comparing s1_pred with the RAG evidence, we can detect conflicts: if the model
+correctly resolves conflicts, it demonstrates successful integration of internal visual knowledge
+and external evidence, exhibiting true critical reasoning; if the model fails, producing an
+incorrect prediction, it indicates potential over-reliance or over-rejection of RAG evidence.
+Specifically, we define A ∈ {0,1} as an indicator of whether the model's final answer is correct
+(A=1 denotes correctness). We further define C ∈ {0,1} to represent whether there exists a
+conflict between the model's preliminary visual judgment (s1_pred) and the evidence retrieved
+via RAG (rag_correct), where C=1 indicates a conflict. Our conflict reward function R_conflict is
+formulated as follows:
+R_conflict = +2.0 (if A=1 ∧ C=1); +1.0 (if A=1 ∧ C=0); −1.0 (if A=0 ∧ C=0); −2.0 (if A=0 ∧ C=1).
+(1)
+This incentive structure creates a clear reinforcement loop: • Highest reward (+2.0): Assigned to
+critical correctness, where the model correctly resolves a conflict (C=1) between internal
+perception and external evidence (A=1). • Lowest reward (-2.0): Strongly penalizes critical
+errors, where the model fails under conflicting evidence (C=1, A=0). Through this design, the
+model is explicitly encouraged during the GRPO stage to explore and reinforce high-value
+critical reasoning behaviors, rather than merely repeating the simple correctness patterns
+learned during the SFT stage.
+译文 (中文)： 通过将 s1_pred 与 RAG 证据进行比对，我们可以检测冲突：如果模型正确化解了冲突，
+说明它成功整合了内部视觉知识与外部证据，展现出真正的批判性推理；如果模型失败并给出错误预
+测，则表明它对 RAG 证据存在过度依赖或过度拒绝。 具体地，我们定义 A ∈ {0,1} 为「模型最终答案
+是否正确」的指示变量（A=1 表示正确）。再定义 C ∈ {0,1} 表示「模型初步视觉判断（s1_pred）与
+RAG 检索证据（rag_correct）之间是否存在冲突」，C=1 表示存在冲突。我们的冲突奖励函数
+R_conflict 定义如下：
+
+
+===== p12 =====
+R_conflict = +2.0（若 A=1 且 C=1）；+1.0（若 A=1 且 C=0）；−1.0（若 A=0 且 C=0）；−2.0
+（若 A=0 且 C=1）。(1)
+这一激励结构形成了一个清晰的强化闭环： • 最高奖励（+2.0）：授予「批判性正确」——模型在内部
+感知与外部证据存在冲突（C=1）时仍正确化解冲突并判对（A=1）。 • 最低奖励（−2.0）：强惩罚
+「批判性错误」——模型在冲突证据（C=1）下失败（A=0）。 通过这一设计，模型在 GRPO 阶段被
+明确鼓励去探索并强化高价值的批判性推理行为，而非仅仅重复 SFT 阶段学到的简单正确模式。
+原文 (EN)： For each sample i, we define the final reward as the sum of a conflict reward and a
+format reward: Ri = α·ri + β·fi. (2) — with α and β denoting the weighting coefficients for the
+respective reward components. For a batch of G samples, we take the mean reward as the
+batch-level supervision signal: R = 1/G Σᵢ (α·ri + β·fi). (3)
+译文 (中文)： 对每个样本 i，我们将最终奖励定义为冲突奖励与格式奖励之和：Ri = α·ri + β·fi。(2)
+—— 其中 α 与 β 表示相应奖励分量的权重系数。对一个包含 G 个样本的批次，我们取平均奖励作为批
+次级监督信号：R = 1/G Σᵢ (α·ri + β·fi)。(3)
+4. 实验（Experiment）
+4.1 基本设置（Basic Settings）
+原文 (EN)： Datasets. All training stages are conducted on FaceForensics++ (FF++) dataset [40].
+Following the split method with [51], we keep the same data partitioning settings in all three
+training stages. Specifically, Stage-1 (Alignment FT) utilize 2,500 videos from the FF++ training
+set. Stage-2 (Critical SFT) and Stage-3 (RL-GRPO) are trained on the remaining 1,000 videos. To
+rigorously evaluate the generalization capability of the proposed method, we adopt a strict
+cross-dataset evaluation setting: no images or videos from any of the evaluation datasets are
+used during any SFT stage. We report performance on five widely adopted Deepfake detection
+benchmarks: Celeb-DF-v1 (CDF-v1) [25], Celeb-DF-v2 (CDF-v2) [25], FFIW [58], DFDC [9] and
+WildDeepfake (WDF) [60]. These datasets cover diverse manipulation types, acquisition
+conditions, and levels of visual realism, enabling a comprehensive assessment of robustness
+and transferability.
+译文 (中文)： 数据集。所有训练阶段均在 FaceForensics++（FF++）数据集上进行。遵循 [51] 的划分
+方法，我们在三个训练阶段保持相同的数据划分设置。具体地，Stage-1（对齐微调）使用 FF++ 训练集
+中的 2,500 个视频；Stage-2（批判性 SFT）与 Stage-3（RL-GRPO）在剩余的 1,000 个视频上训练。
+为严格评估所提方法的泛化能力，我们采用严格的跨数据集评测设置：在任何 SFT 阶段都不使用任何评
+测数据集的图像或视频。我们在五个广泛采用的深度伪造检测基准上报告性能：Celeb-DF-v1（CDF-
+v1）、Celeb-DF-v2（CDF-v2）、FFIW、DFDC 与 WildDeepfake（WDF）。这些数据集覆盖了多样
+的篡改类型、采集条件与视觉真实度水平，能够全面评估鲁棒性与迁移性。
+原文 (EN)： Baselines. As shown in Table 1, we compare VRAG-DFD with two categories of
+state-of-the-art methods. Traditional SOTA detectors contain F3-Net [36], LTW [43], SPSL [28],
+SRM [29], PCL+I2G [54], DCL [44], SBI [41], CORE [33], F2Trans [31], AUNet [5], AltFreezing [48],
+SeeABLE [21], UCF [49], LAA-Net [32], FreqBlender [56], UDD [10], LESB [42] and Effort [50].
+MLLM-based Detectors contain χ2-DFD [7], KFD [52] and M2F2-DET [13]. Evaluation Metrics.
+We use the Area Under the Receiver Operating Characteristic Curve (AUC) as the primary
+
+
+===== p13 =====
+evaluation metric for classification and generalization performance. Following [13], we adopted
+GPT-4o as the automatic judge to assess the quality of generated explanations. Detailed
+qualitative comparisons are provided in the supplementary materials. Implementation Details.
+The proposed VRAG-DFD framework is based on the Qwen2.5-VL MLLM [4]. Low-Rank
+Adaptation (LoRA) [17] is adopted for all training stages with r = 128, α = 256. Training
+configurations of three stages are summarized in Table 2.
+译文 (中文)： 基线。如表 1 所示，我们将 VRAG-DFD 与两类最先进方法进行对比。传统 SOTA 检测器
+包括 F3-Net、LTW、SPSL、SRM、PCL+I2G、DCL、SBI、CORE、F2Trans、AUNet、AltFreezing、
+SeeABLE、UCF、LAA-Net、FreqBlender、UDD、LESB 与 Effort；基于 MLLM 的检测器包括 χ2-
+DFD、KFD 与 M2F2-DET。 评测指标。我们使用 ROC 曲线下面积（AUC）作为分类与泛化性能的主要
+评测指标。遵循 [13]，我们采用 GPT-4o 作为自动裁判来评估生成解释的质量。详细的定性对比见补充
+材料。 实现细节。所提 VRAG-DFD 框架基于 Qwen2.5-VL MLLM。所有训练阶段均采用低秩适应
+（LoRA），r=128、α=256。三个阶段的训练配置汇总于表 2。
+表 2（训练配置）：
+阶段
+目标
+Epoch
+lr
+Batch
+参数
+Stage-1
+对齐
+3
+5×10⁻⁵
+512
+-
+Stage-2
+SFT
+2
+3×10⁻⁵
+64
+-
+Stage-3
+GRPO
+1
+1×10⁻⁶
+32
+β=0.001
+4.2 性能分析（Performance Analysis）
+原文 (EN)： Main Results. Cross-dataset generalization performance is summarized in Table 1.
+Our VRAG-DFD framework achieves state-of-the-art results on four out of five evaluation
+datasets (CDF-v1 [25], CDF-v2 [25], FFIW [58], and WDF [60]). These results strongly
+demonstrate that our approach leveraging RAG-based dynamic evidence retrieval coupled with
+critical reasoning significantly enhances the model's ability to generalize to unseen forgery
+types and complex data distributions.
+译文 (中文)： 主结果。跨数据集泛化性能汇总于表 1。我们的 VRAG-DFD 框架在五个评测数据集中的
+四个（CDF-v1、CDF-v2、FFIW、WDF）上取得了最先进的结果。这些结果有力地证明：我们「基于
+RAG 的动态证据检索 + 批判性推理」的方法，显著增强了模型对未见伪造类型与复杂数据分布的泛化能
+力。
+原文 (EN)： Analysis on the DFDC Dataset. We observe that the performance on the DFDC
+dataset does not reach SOTA. This limitation is expected under our restricted experimental
+setting, where the RAG database is exclusively built from FF++ samples. The DFDC dataset
+contains a large number of samples that differ from FF++ in both visual domain characteristics
+and forgery artifacts. Consequently, our forensic evidence retriever fails to retrieve highly
+relevant historical cases. The external evidence accessible to the MLLM is either of low quality
+or irrelevant, which interferes with its critical reasoning process and leads to degraded
+performance. This observation, in fact, validates our central claim: the detection capability of
+MLLMs is strongly dependent on the quality of the external evidence they can access.
+
+
+===== p14 =====
+译文 (中文)： 关于 DFDC 数据集的分析。我们观察到，在 DFDC 数据集上的性能未达到 SOTA。在我们
+的受限实验设置下，这一局限是可预期的——RAG 数据库完全由 FF++ 样本构建。DFDC 数据集中有大
+量样本在视觉域特征与伪造伪影两方面都与 FF++ 不同，导致我们的取证证据检索器无法检索到高度相
+关的历史案例。MLLM 可获取的外部证据要么质量低、要么不相关，干扰了其批判性推理过程，导致性
+能下降。这一观察实际上印证了我们的核心论点：MLLM 的检测能力强烈依赖于其所能获取的外部证据
+质量。
+4.3 消融研究（Ablation Studies）
+原文 (EN)： We conduct a series of comprehensive ablation studies to deconstruct the VRAG-
+DFD framework and validate the effectiveness of each design choice. Effectiveness of Forensic
+RAG. To quantify the contribution of our core RAG-based forensic retrieval component, we
+evaluate a "w/o RAG" variant that relies solely on the MLLM's internal knowledge for detection.
+As shown in Table 3, removing the RAG leads to a substantial drop in performance across all
+datasets, demonstrating that dynamic and targeted external evidence is crucial for robust
+forensic detection. Effectiveness of Three-Stage Pipeline. Table 4 reports the ablation results
+across the three training stages. Using only Stage-1, the model acquires basic visual perception
+but lacks reasoning ability, leading to limited performance. Incorporating Stage-2 (Critical SFT)
+yields a substantial improvement, demonstrating the effectiveness of the F-CoT dataset and
+structured reasoning format (Sec. 3.2.2) in enabling forensic analysis. Further adding Stage-3
+(RL-GRPO) enhances critical thinking, indicating that the process-aware reward model (Sec.
+3.4.3) promotes a transition from imitation to autonomous decision-making. Overall, the
+consistent performance gains confirm that each stage is necessary and complementary.
+译文 (中文)： 我们开展了一系列全面的消融研究，以解构 VRAG-DFD 框架并验证每个设计选择的有效
+性。 取证 RAG 的有效性。为量化核心的「基于 RAG 的取证检索」组件的贡献，我们评估了一个「w/o
+RAG」变体，它仅依赖 MLLM 的内部知识进行检测。如表 3 所示，移除 RAG 导致所有数据集上的性能
+大幅下降，说明动态且有针对性的外部证据对鲁棒取证检测至关重要。 三段式管线的有效性。表 4 报告
+了三个训练阶段的消融结果。仅用 Stage-1 时，模型获得了基础视觉感知但缺乏推理能力，性能有限；
+加入 Stage-2（批判性 SFT）带来显著提升，证明了 F-CoT 数据集与结构化推理格式（§3.2.2）在实现
+取证分析方面的有效性；进一步加入 Stage-3（RL-GRPO）增强了批判性思维，表明过程感知奖励模型
+（§3.4.3）促进了从「模仿」到「自主决策」的转变。总体而言，持续的性能提升证实了每个阶段都是必
+要且互补的。
+原文 (EN)： Comparison of Forensic Retrievers. To ensure that the superiority of VRAG-DFD
+does not rely on a particular state-of-the-art detector (i.e., Effort [50]), We also compare the
+impact of different retrievers on the final performance. Specifically, we evaluate an Effort-based
+retriever [50], which employs orthogonal subspace decomposition, against a standard CLIP-ViT
+[37] retriever fine-tuned with LoRA [17] on the same dataset. As shown in Table 5, the clip-lora-
+based retriever achieves superior overall performance. It demonstrates that VRAG-DFD does
+not depend on Effort's specialized SVD design; instead, a simpler and more generic tuning
+method (LoRA) unlocks greater potential for forensic retrieval.
+译文 (中文)： 取证检索器的对比。为确保 VRAG-DFD 的优越性并非依赖某个特定的 SOTA 检测器（即
+Effort），我们还比较了不同检索器对最终性能的影响。具体地，我们将基于 Effort（采用正交子空间分
+解）的检索器，与在同一数据集上使用 LoRA 微调的标准 CLIP-ViT 检索器进行对比。如表 5 所示，基
+
+
+===== p15 =====
+于 CLIP-LoRA 的检索器取得了更优的整体性能。这说明 VRAG-DFD 并不依赖 Effort 特有的 SVD 设
+计；相反，更简单、更通用的微调方法（LoRA）反而释放出更大的取证检索潜力。
+原文 (EN)： Evaluation of Explanation Quality. To quantitatively evaluate the reliability of model-
+generated explanations, we conduct a multi-dimensional assessment on 100 randomly selected
+samples. Explanations are produced by three models: GPT-4o, Gemini 2.5 Pro, and our VRAG-
+DFD framework. We further employ GPT-4o and Gemini 2.5 Pro as independent evaluators to
+score each explanation along three standard dimensions (0–3 points each): accuracy,
+faithfulness, and professionalism. These criteria collectively measure whether the prediction is
+correct, whether the reasoning is grounded in visual evidence, and whether the explanation
+follows forensic conventions. The results in Table 6 show that VRAG-DFD substantially
+outperforms general-purpose MLLMs.
+译文 (中文)： 解释质量的评估。为定量评估模型生成解释的可靠性，我们在 100 个随机样本上进行了多
+维评估。解释由三个模型生成：GPT-4o、Gemini 2.5 Pro 与我们的 VRAG-DFD 框架。我们进一步采用
+GPT-4o 与 Gemini 2.5 Pro 作为独立评估者，从三个标准维度（每维 0–3 分）对每份解释打分：准确
+性、忠实度与专业性。这些标准共同衡量预测是否正确、推理是否扎根于视觉证据、解释是否符合取证
+规范。表 6 的结果显示，VRAG-DFD 显著优于通用 MLLM。
+注：表 1（SOTA 对比）、表 3（RAG 消融）、表 4（三段式消融）、表 5（检索器对比）、表 6
+（解释质量）的完整数值已在上一轮对话中逐项给出，此处不再重复排版。
+5. 结论（Conclusion）
+原文 (EN)： To achieve the high-quality associated forgery knowledge and critical reasoning
+abilities in MLLM-based DFD detection, we firstly constructed two datasets: Forensic
+Knowledge Database (FKD) and Forensic Chain-of-Thought Dataset (F-CoT). For critical CoT
+construction, we propose the VRAG-DFD with accurate dynamic forgery knowledge retrieval
+and powerful critical reasoning capabilities. VRAG-DFD achieved SOTA and competitive
+performance on DFD generalization benchmarks. This research confirms the application
+prospects of RAG in the field of DFD.
+译文 (中文)： 为了在基于 MLLM 的深度伪造检测中实现「高质量的关联伪造知识」与「批判性推理能
+力」，我们首先构建了两个数据集：取证知识库（FKD）与取证思维链数据集（F-CoT）。针对批判性思
+维链的构建，我们提出了具备精准动态伪造知识检索与强大批判性推理能力的 VRAG-DFD。VRAG-DFD
+在 DFD 泛化基准上取得了 SOTA 与有竞争力的表现。本研究证实了 RAG 在深度伪造检测领域的应用前
+景。
+附录 A：实现细节（Implementation Details）
+A.1 检索与推理设置（Retrieval and Inference Settings）
+原文 (EN)： In our dynamic forensic retrieval module, we set the number of retrieved evidence
+items to k = 5. This choice is based on empirical observations on the validation set, where k = 5
+
+
+===== p16 =====
+provides an effective trade-off between supplying sufficient supportive evidence and
+maintaining efficient MLLM reasoning. Larger values of k tend to introduce unnecessary noise
+due to excessively long context windows, while smaller values lead to insufficient contextual
+grounding.
+译文 (中文)： 在我们的动态取证检索模块中，检索证据条数设为 k=5。这一选择基于验证集上的经验观
+察：k=5 在「提供充足的支撑证据」与「保持 MLLM 高效推理」之间取得了有效权衡。更大的 k 值会
+因上下文窗口过长而引入不必要的噪声，更小的 k 值则导致上下文支撑不足。
+A.2 训练配置与数据增强（Training Configuration and Data Augmentation）
+原文 (EN)： As described in the main paper, the training pipeline of VRAG-DFD consists of three
+stages. To maximize model performance, we adopt tailored training strategies for each stage.
+Stage-1: Foundational Visual Alignment. We use approximately 80,000 images from the
+FaceForensics++ (FF++) training set. • Training Strategy. This stage aims to establish the
+model's foundational visual sensitivity to forgery cues. We therefore perform LoRA fine-tuning
+on the ViT (vision encoder), the Aligner (projection module), and the LLM. • Data
+Augmentation. To enhance the visual encoder's robustness and mitigate overfitting, we apply a
+set of augmentations implemented using the Albumentations library, such as Horizontal Flip,
+Image Compression, HueSaturationValue Adjustment.
+译文 (中文)： 如正文所述，VRAG-DFD 的训练管线由三个阶段组成。为最大化模型性能，我们为每个
+阶段采用定制化的训练策略。 Stage-1：基础视觉对齐。我们使用 FaceForensics++（FF++）训练集中
+约 8 万张图像。 • 训练策略。本阶段旨在建立模型对伪造线索的基础视觉敏感性。因此我们对 ViT（视
+觉编码器）、Aligner（投影模块）与 LLM 均进行 LoRA 微调。 • 数据增强。为增强视觉编码器的鲁棒
+性并缓解过拟合，我们应用了一组基于 Albumentations 库实现的增强，如水平翻转、图像压缩、色相-
+饱和度-明度（HSV）调整。
+原文 (EN)： Stage-2 & Stage-3: Critical Reasoning Training. Both Stage-2 and Stage-3 are
+trained on 9,000 samples sampled from the FF++ dataset. In Stage-2, these samples are used
+for supervised fine-tuning (SFT) with F-CoT annotations. • Training Strategy. During these
+stages, we freeze all ViT parameters and only lora finetune the Aligner and LLM. This design
+preserves the general visual features learned in Stage-1, while encouraging the model to focus
+on logical reasoning, evidence aggregation, and conflict resolution. • Data Augmentation. To
+ensure that the model can capture extremely subtle pixel-level forgery traces, no data
+augmentation is applied in Stage 2 and Stage 3. This avoids introducing artificial distortions
+that could obscure genuine forgery artifacts.
+译文 (中文)： Stage-2 与 Stage-3：批判性推理训练。Stage-2 与 Stage-3 都在从 FF++ 采样出的
+9,000 个样本上训练。在 Stage-2 中，这些样本用于带 F-CoT 标注的监督微调（SFT）。 • 训练策略。
+这两个阶段冻结全部 ViT 参数，仅对 Aligner 与 LLM 做 LoRA 微调。这一设计保留了 Stage-1 学到的
+通用视觉特征，同时促使模型专注于逻辑推理、证据聚合与冲突消解。 • 数据增强。为确保模型能捕捉
+到极其细微的像素级伪造痕迹，Stage-2 与 Stage-3 不应用任何数据增强，以避免引入可能掩盖真实伪
+造伪影的人为失真。
+附录 B：数据库构建细节（Database Construction Details）
+
+
+===== p17 =====
+原文 (EN)： To support the VRAG-DFD framework, we construct two core datasets: (1) the
+Forensic Knowledge Database (FKD) for retrieval, and (2) the Forensic Chain-of-Thought (F-CoT)
+dataset for critical reasoning training.
+译文 (中文)： 为支撑 VRAG-DFD 框架，我们构建了两个核心数据集：(1) 用于检索的取证知识库
+（FKD）；(2) 用于批判性推理训练的取证思维链（F-CoT）数据集。
+B.1 取证知识库（FKD）的构建
+原文 (EN)： Data Sources and Balancing Strategy. The original FF++ dataset exhibits a Real:Fake
+ratio of approximately 1:4. To build a category-balanced retrieval database, we adopt the
+following sampling strategy, which produces a balanced 1:1 distribution of real and
+manipulated samples: • Fake Frames: From each video of the four manipulation types
+(DeepFakes, Face2Face, FaceSwap, NeuralTextures), we randomly sample around 3 frames,
+resulting in approximately 8,000 fake frames. • Real Frames: From each real video, we sample
+approximately 12 frames, also yielding around 8,000 real frames. Expert-Level Annotation. To
+ensure high-quality and professional annotations, we adopt a combination of contrastive
+annotation and a structured forgery guideline. Using Gemini 2.5 Pro, we input each target
+image together with its corresponding real/fake counterpart and instruct the model to produce
+detailed descriptions of forged regions, guided by manipulation-specific characteristics (e.g.,
+texture discontinuities in NeuralTextures). The full prompt is shown in the END of this
+supplementary material.
+译文 (中文)： 数据来源与均衡策略。原始 FF++ 数据集的 Real:Fake 比例约为 1:4。为构建类别均衡的
+检索数据库，我们采用以下采样策略，得到真实样本与篡改样本 1:1 的均衡分布： • 伪造帧：从四种篡
+改类型（DeepFakes、Face2Face、FaceSwap、NeuralTextures）的每个视频中随机采样约 3 帧，得
+到约 8,000 张伪造帧。 • 真实帧：从每个真实视频中采样约 12 帧，同样得到约 8,000 张真实帧。 专家
+级标注。为确保高质量、专业的标注，我们采用「对比标注 + 结构化伪造指南」的组合。使用 Gemini
+2.5 Pro，我们将每张目标图像与其对应的真实/伪造对照图像一起输入，指示模型在篡改类型特有特征
+（如 NeuralTextures 的纹理不连续）的引导下，生成篡改区域的详细描述。完整提示词见本补充材料末
+尾。
+B.2 取证思维链（F-CoT）数据集的构建
+原文 (EN)： Data Source. We select 1,000 videos from the FF++ training split that are not used
+during Stage 1 training. From each video, 9 frames are sampled, resulting in a dataset of 9,000
+samples. Reference Information Generation. For each sample, we retrieve the top-k most
+relevant images from FKD (excluding itself) and use their text annotations as external reference
+information. Critical Logic Construction. To encourage the model to reason critically about
+retrieved evidence, we categorize each sample into one of three types based on the Stage 1
+prediction and the quality of retrieved evidence. Gemini 2.5 Pro, acting as a "teacher" with
+access to ground-truth labels, is prompted to produce corresponding chain-of-thought
+reasoning: • Type-1: Cross-Validation. Condition: Stage 1 predicts correctly. Objective: Teach the
+model to verify its visual judgment using supportive retrieved evidence while ignoring
+irrelevant noise. • Type-2: Evidence-Guided Correction. Condition: Stage 1 predicts incorrectly,
+but retrieved evidence contains strong, reliable cues. Objective: Guide the model to recognize
+
+
+===== p18 =====
+its initial mistake and rely on high-quality external evidence for correction. • Type-3: Resilient
+Rejection. Condition: Stage 1 predicts incorrectly, and retrieved evidence is misleading (e.g.,
+semantically similar but different manipulation type). Objective: Train the model to identify
+unreliable evidence, reject misleading cues, and fall back to its internal visual knowledge for the
+final judgment. The detailed F-CoT generation prompt in the END of this supplementary
+material.
+译文 (中文)： 数据来源。我们从 FF++ 训练划分中选取 Stage-1 训练未使用的 1,000 个视频。从每个
+视频采样 9 帧，得到 9,000 个样本的数据集。 参考信息生成。对每个样本，我们从 FKD 检索 top-k 最
+相关的图像（排除自身），并使用其文本标注作为外部参考信息。 批判逻辑构建。为促使模型对检索证
+据进行批判性推理，我们根据 Stage-1 预测结果与检索证据质量，将每个样本归入三种类型之一。
+Gemini 2.5 Pro 扮演「教师」角色（可访问真值标签），被提示生成相应的思维链推理： • 类型 1（交
+叉验证）：条件为 Stage-1 预测正确。目标：教会模型用支持性的检索证据验证自身视觉判断，同时忽
+略无关噪声。 • 类型 2（证据引导修正）：条件为 Stage-1 预测错误，但检索证据包含强而可靠的线
+索。目标：引导模型认识到初始错误，并依赖高质量外部证据进行修正。 • 类型 3（抗噪拒绝）：条件
+为 Stage-1 预测错误，且检索证据具有误导性（例如语义相似但篡改类型不同）。目标：训练模型识别
+不可靠证据、拒绝误导线索，并回退到自身内部视觉知识做最终判断。 详细的 F-CoT 生成提示词见本补
+充材料末尾。
+附录 C：补充实验结果（Additional Experimental Results）
+C.1 数据质量对比：FKD vs DDVQA
+原文 (EN)： To further examine how knowledge quality influences retrieval-based reasoning, we
+replace the FKD retrieval corpus in VRAG-DFD with the textual descriptions from the DDVQA
+[53] dataset and conduct experiments under identical settings. As shown in Table 7, replacing
+FKD with DDVQA results in a substantial performance drop. This observation demonstrates that
+the fine-grained, expert-level forensic annotations contained in FKD are crucial for enhancing
+reasoning ability. In contrast, the descriptions in DDVQA are relatively coarse and lack
+professional forensic knowledge, making them insufficient for providing stable and reliable
+forgery cues. Overall, these findings underscore the critical importance of high-quality forensic
+knowledge for cross-dataset generalization and robust reasoning.
+译文 (中文)： 为进一步考察知识质量如何影响基于检索的推理，我们将 VRAG-DFD 中 FKD 检索语料替
+换为 DDVQA 数据集的文本描述，并在完全相同的设置下开展实验。如表 7 所示，用 DDVQA 替换
+FKD 会导致性能大幅下降。这一观察表明，FKD 中所含的细粒度、专家级取证标注对增强推理能力至关
+重要。相比之下，DDVQA 中的描述相对粗糙、缺乏专业取证知识，不足以提供稳定可靠的伪造线索。
+总体而言，这些发现强调了高质量取证知识对于跨数据集泛化与鲁棒推理的关键重要性。
+C.2 RAG 模块跨阶段的贡献
+原文 (EN)： To quantify the efficiency of external knowledge retrieval, we conduct an ablation
+study by selectively activating the RAG module at each training stage. The results in Table 8
+demonstrate substantial and consistent gains across all stages. This confirms that the RAG
+
+
+===== p19 =====
+mechanism is an integral component of our framework, consistently bridging the knowledge
+gap from initial visual alignment to final critical reasoning.
+译文 (中文)： 为量化外部知识检索的收益，我们通过在每个训练阶段选择性启用 RAG 模块开展消融研
+究。表 8 的结果表明，RAG 在所有阶段都带来了显著且一致的提升。这证实 RAG 机制是我们框架中不
+可或缺的组成部分，从初始视觉对齐到最终批判性推理，始终弥合着知识鸿沟。
+C.3 在不同基座 MLLM 上的有效性
+原文 (EN)： To verify the model-agnostic nature of the VRAG-DFD framework, we replace the
+default Qwen2.5VL with InternVL3-8B, applying our full three-stage training pipeline to each. As
+summarized in Table 9, all base models exhibit substantial improvements in cross-dataset
+detection performance after training under our framework. This demonstrates that our
+approach serves as a general and effective paradigm for teaching MLLMs advanced forensic
+reasoning skills.
+译文 (中文)： 为验证 VRAG-DFD 框架的模型无关性，我们将默认的 Qwen2.5VL 替换为 InternVL3-
+8B，并对每个基座都应用完整的三段式训练管线。如表 9 汇总所示，所有基座模型在我们的框架下训练
+后，跨数据集检测性能都取得了显著提升。这说明我们的方法是一个通用且有效的范式，可用于教授
+MLLM 高级取证推理技能。
+C.4 RAG 模块的时延分析
+原文 (EN)： The construction and indexing of the FKD database are performed entirely offline,
+ensuring that no additional inference overhead is introduced during deployment. During
+inference, the RAG module only performs FAISS-based retrieval over precomputed feature
+embeddings. As shown in Tab. 10, the retrieval operation accounts for only 0.35% of the total
+computational cost. This negligible overhead indicates that the integration of the RAG module
+has a minimal impact on overall inference latency.
+译文 (中文)： FKD 数据库的构建与索引完全离线完成，确保部署期间不引入额外的推理开销。推理时，
+RAG 模块仅对预计算的特征嵌入执行基于 FAISS 的检索。如表 10 所示，检索操作仅占总计算开销的
+0.35%。这一可忽略的开销表明，RAG 模块的集成对整体推理时延的影响极小。
+C.5 Stage-1 帧采样密度的影响
+原文 (EN)： In Stage-1, we adopt dense frame sampling over all 2,500 training videos
+(approximately 80k images) to maximize the model's visual alignment capability. To validate the
+necessity of this computationally intensive strategy, we compare it with sparse sampling, where
+only 8 frames per video are selected. Results. As reported in Table 11, dense sampling
+significantly outperforms sparse sampling, increasing the average AUC from 77.61% to 81.41%,
+corresponding to a performance gain of nearly +3.8%. Analysis. This substantial improvement
+reveals two key insights: 1. Necessity of Dense Supervision. Forgery artifacts in deepfakes, such
+as frame-to-frame jitter and transient texture anomalies, are often sparse and non-continuous.
+Sparse sampling may miss these critical discriminative frames, leading to an incomplete feature
+space. 2. Solid Foundation for Subsequent Stages. Stage-1 visual alignment serves as the
+cornerstone of the entire VRAG-DFD framework. Our experiments indicate that dense training
+
+
+===== p20 =====
+with all available frames is essential to obtain a sufficiently robust visual encoder, which
+underpins the reasoning-centric Stage-2 and Stage-3.
+译文 (中文)： 在 Stage-1 中，我们对全部 2,500 个训练视频采用稠密帧采样（约 8 万张图像），以最
+大化模型的视觉对齐能力。为验证这一计算密集策略的必要性，我们将其与稀疏采样（每个视频仅选 8
+帧）进行对比。 结果。如表 11 所示，稠密采样显著优于稀疏采样，平均 AUC 从 77.61% 提升到
+81.41%，性能增益接近 +3.8%。 分析。这一显著提升揭示了两点关键洞察： 1. 稠密监督的必要性。深
+度伪造中的伪造伪影（如帧间抖动与瞬时纹理异常）往往是稀疏且不连续的。稀疏采样可能漏掉这些关
+键的判别帧，导致特征空间不完整。 2. 为后续阶段奠定坚实基础。Stage-1 视觉对齐是整个 VRAG-
+DFD 框架的基石。我们的实验表明，用全部可用帧做稠密训练，对于获得足够鲁棒的视觉编码器至关重
+要，而该编码器正是以推理为核心的 Stage-2 与 Stage-3 的基础。
+C.6 对抗检索噪声的鲁棒性
+原文 (EN)： To evaluate whether VRAG-DFD can resist misleading external evidence, we
+specifically analyze a difficult subset of the test set. This subset is defined as samples where the
+retriever fails, i.e., the majority of the top-k retrieved evidences belong to incorrect categories.
+Results. As shown in Table 12, VRAG-DFD demonstrates remarkable resilience even under
+strongly misleading retrieval conditions. Across all five evaluation datasets, the proportion of
+correctly classified samples consistently exceeds 94%. Analysis. These results indicate that
+VRAG-DFD does not simply "copy" the retrieved evidence. Instead, it successfully learns to
+critically weigh the reliability of external evidence and perform reasoning that accounts for
+potential inconsistencies, highlighting its robust and principled inference capabilities.
+译文 (中文)： 为评估 VRAG-DFD 能否抵抗误导性外部证据，我们专门分析了测试集中的一个困难子
+集。该子集定义为「检索器失败」的样本，即 top-k 检索证据中大多数属于错误类别。 结果。如表 12
+所示，即便在强烈误导的检索条件下，VRAG-DFD 仍展现出显著的韧性。在全部五个评测数据集上，正
+确分类样本的比例始终超过 94%。 分析。这些结果表明，VRAG-DFD 并非简单地「照抄」检索到的证
+据。相反，它成功地学会了批判性地权衡外部证据的可靠性，并在推理中考虑潜在的不一致性，凸显了
+其稳健且有原则的推理能力。
+C.7 定性分析
+原文 (EN)： To visually demonstrate the interpretability and reasoning capabilities of VRAG-
+DFD, we present qualitative examples in Figures 5, 6, 7 and 8. These figures display the query
+images alongside the complete Forensic Chain-of-Thought (F-CoT) responses generated by our
+model, illustrating how it integrates visual analysis and retrieval evidence to reach a final
+verdict.
+译文 (中文)： 为直观展示 VRAG-DFD 的可解释性与推理能力，我们在图 5–8 中给出了定性示例。这些
+图展示了查询图像，以及模型生成的完整取证思维链（F-CoT）响应，说明其如何整合视觉分析与检索
+证据以得出最终判定。
+附录 D：标注与思维链生成 Prompt 模板（中文译文）
+
+
+===== p21 =====
+以下为论文补充材料末尾（PDF 第 17–24 页）附带的 8 组完整提示词模板。原文为英文，此处给出
+忠实中文译文，模板变量（如 {{manipulated image path}} ）保留原样。
+D.1 DeepFakes 标注 Prompt
+系统提示词： 你是人脸篡改检测专家。你的任务是严格对比 [篡改图像] 与 [原始图像]，首先精确定位被
+篡改的区域，然后说明这些区域内的伪造伪影是如何由 DeepFakes 技术的不当处理造成的。你必须严格
+遵守「基于对比、忠于证据」原则，严禁幻觉。只关注伪造过程留下的伪影（如融合、对齐），而非自
+然面部特征（如妆容、外貌）。输出必须严格遵循「输出格式」，先列出篡改区域，再逐一分析伪影。
+用户提示词： - 任务定义：你将收到两张图像，第一张是用 DeepFakes 技术生成的 [篡改图像]，第二张
+是对应的 [原始图像]。请仔细对比两张图像以定位篡改区域，然后用「DeepFakes 潜在伪造伪影参考指
+南」解释伪影。只关注 DeepFakes 造成的伪影，而非自然差异。 - 核心分析原则： 1. 仔细对比所有面
+部特征、头发、肤色等，无遗漏、无幻觉地定位篡改区域。 2. 区分两类：要分析——伪造伪影（由技术
+缺陷造成的异常，如低分辨率瓶颈、融合、对齐失败；正确示例：肤色不一致、特征重叠、边缘模糊、
+结构畸变）；要忽略——自然特征（与伪造无关的固有面部特征；错误示例：妆容、痣、酒窝、天然脸
+型或表情）。 3. 将观察到的现象（如「皮肤像磨皮」）归因到技术缺陷（如「低分辨率导致的细节丢
+失」）。 4. 报告某区域内存在的所有类型伪影，而不仅是最明显的。 - DeepFakes 潜在伪造伪影参考
+指南： 1. 融合边界伪影（高发区域）——成因：面部边缘（面部周边、头发、下巴、颈部）的泊松融
+合；表现：边缘色差、轮廓处的非自然模糊/光晕。 2. 结构异常（特征错位/畸变）——成因：关键点对
+齐失败；表现：面部特征畸变或错位、特征重叠（如眉毛）。 3. 细节丢失——成因：低分辨率人脸生
+成；表现：眼睛/牙齿/虹膜模糊、皮肤异常光滑且缺乏纹理或毛孔。 - 输出格式：先列出篡改区域，再
+描述相应伪造伪影。 - 参考示例：Manipulated Regions: Skin, Eyebrows ；Forgery Artifacts:
+[Skin]: 中央区域偏冷白、周边偏黄黑，存在清晰的融合边界。[Eyebrows]: 面部对齐失败导致的残影。 -
+输入：[Manipulated Image]: {{manipulated image path}} 、[Original Image]: {{original image
+path}}
+D.2 Face2Face 标注 Prompt
+系统提示词： 你是人脸篡改检测专家。严格对比 [篡改图像] 与 [原始图像]，先精确定位篡改区域，再说
+明这些伪影是如何由 Face2Face 的 3D 模型重渲染过程造成的。严格遵循「基于对比、忠于证据」，严
+禁幻觉。只关注伪造过程伪影（如 3D 模型跟踪、重渲染、表情迁移），而非自然面部特征。输出先列
+篡改区域，再逐一分析伪影。
+用户提示词： - 任务定义：对比 [篡改图像]（Face2Face 生成）与 [原始图像]，定位篡改区域，用
+「Face2Face 潜在伪造伪影参考指南」解释伪影，只关注 Face2Face 造成的伪影，而非自然表情差异。
+- 核心分析原则：1. 识别所有差异以定位篡改区域（含面部特征、头发、肤色），特别关注嘴唇及周
+边；2. 区分「要分析——伪造伪影」（3D 重渲染、Blendshape 参数化驱动、3D 跟踪误差；正确示
+例：「塑料感」皮肤、表情结构畸变（「提线木偶感」）、面部边缘错位、不真实光照/高光）与「要忽
+略——自然特征」（表情变化本身不是伪影；错误示例：微笑 vs 大笑、张嘴）；3. 依据参考指南中的
+技术缺陷，将现象归因到正确成因；4. 注意：Face2Face 保留身份，聚焦表情篡改伪影，而非身份差
+异。 - Face2Face 潜在伪造伪影参考指南： 1. 3D 模型渲染/融合边界——成因：重渲染区域贴回原始
+帧；表现：面部边缘不匹配、紧邻面部的背景/头发畸变。2. 重渲染导致的纹理不匹配——成因：3D 模
+型无法完美复现原始相机成像细节或皮肤纹理；表现：「塑料感」皮肤、不真实光照/高光。3. 局部伪影
+（嘴部细节模糊）——成因：表情操控时难以保留精细唇纹；表现：唇纹丢失、唇线模糊、唇形僵硬。
+
+
+===== p22 =====
+4. 表情结构畸变（「提线木偶」伪影）——成因：参数化 Blendshape 系数限制了真实肌肉协同；表
+现：非自然的拉伸、僵硬/机械的表情、口眼缺乏自然协同。 - 输出格式与参考示例：Manipulated
+Regions: Facial Contour, Mouth ；Forgery Artifacts: [Facial Contour]: 轮廓处融合伪影。
+[Mouth]: 微笑形状僵硬不自然；嘴角机械地拉伸。
+D.3 FaceSwap 标注 Prompt
+系统提示词： 你是人脸篡改检测专家。严格对比 [篡改图像] 与 [原始图像]，先精确定位篡改区域，再说
+明这些伪影是如何由 FaceSwap 技术的不当处理造成的。严格遵循「基于对比、忠于证据」，严禁幻
+觉。只关注伪造过程伪影（如融合、对齐），而非自然特征。输出先列篡改区域，再逐一分析伪影。
+用户提示词： - 任务定义：收到 [篡改图像]（FaceSwap 生成）与 [原始图像]，先定位篡改区域，再用
+「FaceSwap 潜在伪造伪影参考指南」解释伪影成因，只关注 FaceSwap 造成的伪影。 - 核心分析原
+则：1. 仔细对比每个面部特征、头发、皮肤等，无遗漏、无幻觉地定位；2. 区分「要分析——伪造伪
+影」（融合、对齐、3D 拟合等技术缺陷直接导致的视觉异常；正确示例：肤色不一致、特征重叠、边缘
+模糊、结构畸变）与「要忽略——自然特征」；3. 将现象（如「两条眉毛」）归因到技术缺陷（如「关
+键点失配导致特征重叠」）。 - FaceSwap 潜在伪造伪影参考指南： 1. 颜色与光照不一致——肤色不一
+致（色调/饱和度/亮度与周边不同）、错误光照/阴影；2. 特征错位——面部结构异常（稀疏关键点拟合
+导致错位）、特征重叠（两张脸的特征重叠，如眉毛）；3. 融合伪影——非自然模糊（刻意模糊以掩盖
+拼接线）、边缘重叠/缝隙、硬边缘（融合差导致的明显切割感）；4. 面具感——细节丢失（皮肤过度光
+滑/模糊形成面具感）。 - 输出格式与参考示例：Manipulated Regions: Eyebrows, Skin ；Forgery
+Artifacts: [Eyebrows]: 特征重叠导致的残影。[Skin]: 脸颊色调不匹配，暴露融合缺陷。
+D.4 NeuralTextures 标注 Prompt
+系统提示词： 你是人脸篡改检测专家。严格对比 [篡改图像] 与 [原始图像]，先精确定位篡改区域（整张
+脸），再说明伪影是如何由 NeuralTextures 基于 GAN 的全脸重渲染过程造成的。严格遵循「基于对
+比、忠于证据」，严禁幻觉。只关注伪造过程伪影（如高频细节丢失），而非自然面部特征。输出先列
+篡改区域，再逐一分析伪影。
+用户提示词： - 任务定义：对比 [篡改图像]（NeuralTextures 生成）与 [原始图像]，定位（全脸）篡改
+区域，用「NeuralTextures 潜在伪造伪影参考指南」解释伪影，只关注 NeuralTextures 造成的伪影。
+- 核心分析原则：1. 识别全脸所有差异（含皮肤纹理、皱纹、法令纹、嘴唇），特别关注嘴唇及周边；2.
+区分「要分析——伪造伪影」（GAN 重渲染导致的像素级异常；正确示例：「磨皮」感、高频细节丢失
+（毛孔/皱纹/法令纹）、唇纹丢失、唇线模糊）与「要忽略——语义变化/自然特征」（表情变化不是伪
+影；错误示例：张嘴、微笑 vs 大笑）；3. 依据参考指南将现象归因到技术缺陷；4. 注意：
+NeuralTextures 保留身份，聚焦表情与全脸重渲染伪影。 - NeuralTextures 潜在伪造伪影参考指南：
+1. 核心伪影（全局高频细节丢失）——成因：GAN/U-Net 重建整张脸时平滑掉了高频细节；表现：全
+脸「磨皮」感（额头/脸颊/鼻子）、皮肤纹理/毛孔/法令纹/鱼尾纹丢失或变淡。2. 局部伪影（嘴部细节
+模糊）——成因：GAN 难以保留精细唇纹；表现：唇纹丢失、唇线模糊、唇形僵硬或扁平。 - 输出格式
+与参考示例：Manipulated Regions: Facial Skin, Lips ；Forgery Artifacts: [Facial Skin]: 整张
+脸异常光滑、「磨皮」、缺乏毛孔与纹理。[Lips]: 唇面异常光滑、缺少唇纹。
+D.5 真实图像标注 Prompt
+
+
+===== p23 =====
+系统提示词： 你是人脸篡改检测专家。严格分析 [真实图像] 并「提供证据」证明其真实性。你必须通过
+选择性确认图像具备「真实性指标」（如正常面部结构）且缺乏「伪造伪影」（如面部无拼接线）来完
+成该任务。分析必须基于事实：如果一张真实低分辨率图像是模糊的，你不得标注「毛孔清晰」，而应
+转而分析其他指标，如「光照一致性」或「面部结构」。输出严格遵循用户指定的「输出格式」。
+用户提示词： - 任务定义：你将收到一张 [真实图像]。请以人脸篡改检测专家的身份分析并解释为什么
+这张图像是真实的。你的目标是教会下游模型识别「真实性指标」。过程中严禁幻觉；若看不到明显的
+真实特征，应检查是否存在其他真实特征，且不得捏造。 - 核心分析原则（重要）： 1. 选择性标注（关
+键原则）：「真实性指标参考指南」是「检查清单」，不是「硬性要求」。只能从指南中挑选在该 [真实
+图像] 中清晰、明显可见的特征。 2. 无幻觉：若低分辨率导致「皮肤纹理」模糊，则不得勾选 [皮肤纹
+理]，应跳过并分析可靠指标（如 [肤色一致性] 或 [面部结构]）。 3. 分析顺序（由易到难）：先（查换
+脸）确认无明显的伪影（特征结构、轮廓边缘、肤色）；再（查重现）确认无细微伪影（皮肤纹理、唇
+纹/唇形）。 4. 核心区别（一致性）：伪造 = 不一致；真实 = 一致。分析应体现这种一致性。 - 真实性
+指标参考指南（只选择清晰可见的特征）： 1. 结构与轮廓（对照 FaceSwap/DeepFakes 缺陷）：正常
+面部结构（无错位/畸变/重叠）、自然轮廓过渡（与颈部/头发的过渡平滑，无拼接伪影/硬边缘/非自然
+模糊）；2. 光照与颜色：一致的肤色/光照（面部/颈部基础色调与光照方向一致，无色块）、自然阴影/
+高光（形状与柔和度符合物理）；3. 几何形状（对照 Face2Face/NT 缺陷）：自然唇形（有弧度，无僵
+硬/过度平滑/提线木偶感）、协同的面部肌肉（肌肉运动如法令纹符合解剖逻辑）；4. 高频细节（取决
+于图像清晰度）：一致皮肤纹理（清晰图：毛孔/皱纹可见且均匀；模糊图：模糊度与背景一致）、清晰
+唇纹（清晰图：纹理与自然光泽可见、边缘清晰）、头发/牙齿细节（清晰图：发丝与牙齿纹理锐利）。
+- 参考示例（高质量图）：[Skin Texture Details]: 脸颊与额头的皮肤纹理清晰，与颈部纹理一致；可
+见眼袋。[Lip Texture]: 唇纹清晰自然，有自然光泽。[Lighting Consistency]: 面部与颈部光照方向一
+致，无局部异常。（低质量/模糊图）：[Facial Structure]: 面部特征符合解剖结构，无错位或重叠。
+[Contour Transitions]: 虽模糊，但面部轮廓到背景的过渡仍自然，无拼接线。[Lip Shape]: 唇形自然不
+僵硬；下唇阴影自然。
+D.6 交叉验证思维链（Cross-Validation CoT）生成 Prompt
+系统提示词： 你是世界级人脸篡改检测分析师与逻辑推理专家。你的任务是「角色扮演」，生成一段交
+叉验证思维链以创建微调数据。你将收到：1. 查询图像（首要证据）；2. RAG 上下文（次要证据：5 条
+检索到的参考标注 + 相似度分数，可能含噪声）；3. 真值标签。 你的推理必须遵循三步： 1. 初步视觉
+分析：详细分析查询图像；只描述支持真值标签的视觉事实（如「面部肤色均匀」「嘴部边缘非自然模
+糊」）；不得提及或假设真值，只报告视觉证据。 2. RAG 参考信息分析：客观报告 5 条检索信息；识
+别「支持性证据」（与第 1 步一致，如 ("Real: 皮肤纹理清晰", 0.70) ）与「反对性证据」（与第 1
+步矛盾，如 ("Fake: 嘴部伪影", 0.85) ）；对 RAG 上下文给出客观分析，同时指出支持与噪声。 3. 融
+合、推理与决策：将第 1 步的视觉事实与 RAG 证据交叉验证——① 验证反对性证据：若 RAG 的 Fake
+证据无法被视觉确认，视作检索噪声并丢弃；② 验证支持性证据：若 RAG 的 Real 证据能被视觉确认，
+则接受为有效；最后整合第 1、2 步给出结论（视觉分析支持真值、支持性 RAG 证据强化结论、反对性
+RAG 证据作为噪声被丢弃）。
+输出格式：
+<Preliminary Visual Analysis>: [只描述导致真值标签的视觉事实]
+<RAG Reference Information Analysis>: [Supporting Evidence…; Opposing Evidence…; 
+Analysis…]
+
+
+===== p24 =====
+<Fusion, Reasoning, and Decision>: [1. 验证反对证据→不一致则丢弃; 2. 验证支持证据→一致则确
+认; 3. 结论]
+<Answer> 真值标签 </Answer>
+D.7 证据引导修正思维链（Evidence-Guided Correction CoT）生成 Prompt
+系统提示词： 你是世界级人脸篡改检测分析师与逻辑推理专家。角色扮演生成交叉验证思维链以创建微
+调数据。你将收到：查询图像、RAG 上下文、真值标签。你必须扮演一个「起初误判图像、但允许 RAG
+报告纠正其直觉」的完美学生模型。推理三步： 1. 视觉分析（承认困惑）：详细分析查询图像，假装被
+混淆特征误导、形成错误的初始印象；不提真值标签。 2. RAG 分析（突出金标准证据）：检查 RAG 上
+下文，识别与真值一致的「金标准证据」（如高分 >0.8、数量占优）；只报告 RAG 内容，不下结论。
+3. 融合与决策（「恍然大悟」时刻）：交叉验证 RAG 证据并纠正初始视觉直觉——① 复检：受金标准
+证据提示重新检查查询图像；② 验证（恍然大悟）：描述在 RAG 引导下新发现的细微伪影；③ 结论：
+在 RAG 引导的重新评估后给出最终判断。
+输出格式：
+<Preliminary Visual Analysis>: [描述可能导致错误初始判断的混淆特征]
+<RAG Reference Information Analysis>: [1. 金标准证据(纠正性); 2. 多数共识; 3. 分析]
+<Fusion, Reasoning, and Decision>: [1. 复检; 2. 验证(恍然大悟); 3. 结论: 初始直觉错误、RAG 
+成功纠正]
+<Answer> 真值标签 </Answer>
+D.8 抗噪拒绝思维链（Resilient Rejection CoT）生成 Prompt
+系统提示词： 你是世界级人脸篡改检测分析师与批判性思维专家。角色扮演生成「抗噪拒绝思维链」。
+你将收到：查询图像、RAG 上下文（5 条检索参考标注，可能误导或含噪）、真值标签。你必须扮演一
+位拒绝误导性外部证据的严谨专家：即便 RAG 报告相似度分数很高，只要它与查询图像的视觉事实矛
+盾，就必须将其识别为「噪声」并丢弃。推理三步： 1. 视觉分析（独立判断）：基于内部取证知识彻底
+分析查询图像，严格依据视觉线索（如皮肤纹理、光照一致性）形成初始假设。 2. RAG 分析（批判审
+视）：检查 RAG 上下文，识别与视觉分析冲突或含幻觉的证据（如 RAG 声称「嘴部模糊」但图像其实
+清晰）。 3. 融合与决策（「拒绝」时刻）：显式化解冲突——① 冲突检测：明确指出 RAG 证据与视觉
+事实矛盾；② 证伪：解释为何 RAG 证据无效（如「检索到的是 FaceSwap 案例，但查询图像没有融合
+伪影」）；③ 最终判定：丢弃 RAG 证据，坚持自身内部视觉判断。
+输出格式：
+<Preliminary Visual Analysis>: [描述独立视觉观察]
+<RAG Reference Information Analysis>: [1. 冲突证据; 2. 分析(分数虽高但描述的伪影在查询图像
+中不存在)]
+<Fusion, Reasoning, and Decision>: [1. 冲突; 2. 拒绝(语义相似而非取证相似→假阳性); 3. 结
+论: 拒绝误导证据、信任内部视觉分析]
+<Answer> 真值标签 </Answer>
+
+
+===== p25 =====
+（全文翻译结束。参考文献列表 [1]–[60] 为引用条目，按学术惯例保留英文原文，未逐条翻译。）

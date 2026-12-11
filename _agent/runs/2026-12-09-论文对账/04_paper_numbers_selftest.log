@@ -1,0 +1,10 @@
+$ paper_numbers.py selftest
+exit=0
+
+== paper_numbers 自检 ==
+  [PASS] 六张表都渲染出来
+  [PASS] 表号连续：[1, 2, 3, 4, 5, 6]
+  [PASS] 渲染表格里的 48 个可追溯数字全部在台账中
+  [PASS] 渲染幂等（两次结果逐字节相同）
+  [PASS] 正文六表与渲染一致、无残留标记
+  自检 6 条断言全部通过

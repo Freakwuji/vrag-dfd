@@ -1,0 +1,9 @@
+exit=0
+# render_instrument_index.py selftest（45 件；反向对照：凭空加一件点名缺它）
+== render_instrument_index 自检 ==
+  [PASS] 正对照：从 selfcheck.py 解析出 45 件仪器
+  [PASS] 正对照：登记表里每一件都出现在页面上
+  [PASS] 正对照：表格行数 = 件数（45），没有漏行或多行
+  [PASS] 反向对照：凭空加一件未渲染的仪器 → 点名缺它
+  [PASS] 正对照：页面写明「这一页抓不到什么」
+  自检全部通过

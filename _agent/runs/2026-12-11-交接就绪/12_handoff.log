@@ -1,0 +1,31 @@
+exit=0
+# run exit=0 ｜ selftest exit=0
+== P3 交接：拿到库能不能直接用：11/11 通过 ==
+   OK   manifest 存在              4821 B
+   OK   ffpp_effort 文件齐          索引 True ｜ 元数据 True
+   OK   ffpp_effort 条目对得上        按 manifest dim=1024 解析出 16751，清单写 16751
+   OK   ffpp_effort 元数据条数        元数据 16751 ｜ 清单 16751
+   OK   ffpp_effort 单位向量         抽 3 条模长 ['1.0000', '1.0000', '1.0000']
+   OK   ffpp_clip 文件齐            索引 True ｜ 元数据 True
+   OK   ffpp_clip 条目对得上          按 manifest dim=1024 解析出 16751，清单写 16751
+   OK   ffpp_clip 元数据条数          元数据 16751 ｜ 清单 16751
+   OK   ffpp_clip 单位向量           抽 3 条模长 ['1.0000', '1.0000', '1.0000']
+   OK   提取器 backbone             1710540580 B（清单 1710540580）
+   OK   提取器 残差 ckpt              sha16 c3add745779a2a63（清单 c3add745779a2a63）
+== A 交接：拿到供料单能不能直接跑：7/7 通过 ==
+   OK   供料单在盘                    D:\My World\Study\项目\内容安全实验\课题\07_交付\H-D4供料单-A.md
+   OK   冻结件 fcot_v1.jsonl        盘上 89af97655fc74a14 ｜ 台账 89af97655fc74a14
+   OK   冻结件 fcot_v1_t3_40.jsonl  盘上 2ae1b1a9f58fb801 ｜ 台账 2ae1b1a9f58fb801
+   OK   冻结件 fcot_v1_t3_40_fix.jsonl 盘上 051b195c56000bc6 ｜ 台账 051b195c56000bc6
+   OK   冻结件 fcot_v1_t3_40_fix_cot.jsonl 盘上 d0df43180865580d ｜ 台账 d0df43180865580d
+   OK   供料单参数名可解析                点到的参数 11 个，源码里找不到：无
+   OK   --arm 名字已登记              供料单用 ['fcot_t3_02'] ｜ 台账已有 2 个 fcot 臂
+   -> 两侧都就绪
+
+== check_handoff_ready 自检 ==
+  [PASS] 正对照：真盘上 P3 侧全通过
+  [PASS] 负对照：manifest 条目数改坏 → 报「条目对得上」FAIL
+  [PASS] 负对照：manifest dim 改坏 → 解析/单位向量检查必红
+  [PASS] 负对照：供料单点一个源码里没有的参数 → 报 FAIL 并点名
+  [PASS] 正对照：真盘上 A 侧全通过（冻结件 sha16 与台账一致、参数名可解析）
+  自检全部通过

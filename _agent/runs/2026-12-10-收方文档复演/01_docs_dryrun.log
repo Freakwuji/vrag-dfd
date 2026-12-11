@@ -1,0 +1,12 @@
+exit=0
+$ # 5 份「收方要照着敲」的文档：按 (dd) 修后，从 cwd=Program Practise 逐条照抄执行
+首轮 14/15：H-D4 供料单里我用反斜杠续行（bash 风格），PowerShell 不认 → 拆行后单独执行报 rc=2；已合并成单行
+01_A_训练推理.md: cmds=3 ok=3 template_lines=0
+02_C_评测写作.md: cmds=4 ok=4 template_lines=0
+03_D_系统交付.md: cmds=5 ok=5 template_lines=0
+复核指南.md: cmds=1 ok=1 template_lines=1
+H-D4供料单-A.md: cmds=1 ok=1 template_lines=1
+合计 14 条命令 → exit=0 14 条，率 1.0000
+模板行（含 <...> 占位）只登记不执行：真跑会把占位符当参数，属预期
+教训并入 (dd)：**powershell 代码块里不许出现反斜杠续行**，要单行或 PowerShell 反引号
+token_guard_status（实查于 13:33）: 3302/500000 0.0185元（13:24 实查值，本轮未重查）

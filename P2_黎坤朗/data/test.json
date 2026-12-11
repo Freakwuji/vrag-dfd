@@ -1,0 +1,1004 @@
+{
+  "test": {
+    "FF-DF": {
+      "test": {
+        "613_685": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/613_685/040.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/613_685/186.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/613_685/280.png"
+          ],
+          "label": "FF-DF"
+        },
+        "805_011": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/805_011/343.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/805_011/317.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/805_011/383.png"
+          ],
+          "label": "FF-DF"
+        },
+        "320_328": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/320_328/243.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/320_328/064.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/320_328/048.png"
+          ],
+          "label": "FF-DF"
+        },
+        "986_994": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/986_994/213.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/986_994/800.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/986_994/053.png"
+          ],
+          "label": "FF-DF"
+        },
+        "639_841": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/639_841/085.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/639_841/533.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/639_841/511.png"
+          ],
+          "label": "FF-DF"
+        },
+        "867_765": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/867_765/1104.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/867_765/1344.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/867_765/1152.png"
+          ],
+          "label": "FF-DF"
+        },
+        "164_216": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/164_216/000.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/164_216/1020.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/164_216/658.png"
+          ],
+          "label": "FF-DF"
+        },
+        "962_929": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/962_929/192.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/962_929/296.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/962_929/029.png"
+          ],
+          "label": "FF-DF"
+        },
+        "641_662": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/641_662/225.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/641_662/011.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/641_662/078.png"
+          ],
+          "label": "FF-DF"
+        },
+        "083_213": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/083_213/491.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/083_213/350.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/083_213/140.png"
+          ],
+          "label": "FF-DF"
+        },
+        "798_778": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/798_778/202.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/798_778/179.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/798_778/358.png"
+          ],
+          "label": "FF-DF"
+        },
+        "476_400": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/476_400/089.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/476_400/099.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/476_400/019.png"
+          ],
+          "label": "FF-DF"
+        },
+        "534_490": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/534_490/358.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/534_490/321.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/534_490/345.png"
+          ],
+          "label": "FF-DF"
+        },
+        "937_888": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/937_888/439.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/937_888/073.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/937_888/205.png"
+          ],
+          "label": "FF-DF"
+        },
+        "244_822": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/244_822/125.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/244_822/340.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/244_822/538.png"
+          ],
+          "label": "FF-DF"
+        },
+        "150_153": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/150_153/044.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/150_153/455.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/150_153/352.png"
+          ],
+          "label": "FF-DF"
+        },
+        "752_751": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/752_751/065.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/752_751/327.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/752_751/753.png"
+          ],
+          "label": "FF-DF"
+        },
+        "782_787": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/782_787/035.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/782_787/375.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/782_787/196.png"
+          ],
+          "label": "FF-DF"
+        },
+        "099_295": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/099_295/177.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/099_295/256.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/099_295/414.png"
+          ],
+          "label": "FF-DF"
+        },
+        "435_456": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/435_456/045.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/435_456/383.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames/435_456/459.png"
+          ],
+          "label": "FF-DF"
+        }
+      }
+    },
+    "FF-F2F": {
+      "test": {
+        "613_685": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/613_685/235.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/613_685/168.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/613_685/336.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "805_011": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/805_011/162.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/805_011/061.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/805_011/000.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "320_328": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/320_328/184.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/320_328/266.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/320_328/123.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "986_994": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/986_994/264.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/986_994/060.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/986_994/081.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "639_841": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/639_841/100.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/639_841/267.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/639_841/300.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "867_765": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/867_765/274.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/867_765/037.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/867_765/337.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "164_216": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/164_216/352.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/164_216/459.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/164_216/000.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "962_929": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/962_929/000.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/962_929/327.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/962_929/431.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "641_662": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/641_662/255.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/641_662/159.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/641_662/191.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "083_213": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/083_213/231.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/083_213/194.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/083_213/145.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "798_778": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/798_778/010.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/798_778/052.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/798_778/242.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "476_400": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/476_400/080.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/476_400/298.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/476_400/045.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "534_490": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/534_490/020.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/534_490/204.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/534_490/061.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "937_888": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/937_888/167.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/937_888/148.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/937_888/029.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "244_822": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/244_822/143.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/244_822/171.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/244_822/200.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "150_153": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/150_153/165.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/150_153/306.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/150_153/282.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "752_751": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/752_751/244.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/752_751/021.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/752_751/095.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "782_787": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/782_787/242.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/782_787/161.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/782_787/226.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "099_295": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/099_295/158.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/099_295/211.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/099_295/000.png"
+          ],
+          "label": "FF-F2F"
+        },
+        "435_456": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/435_456/391.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/435_456/313.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames/435_456/274.png"
+          ],
+          "label": "FF-F2F"
+        }
+      }
+    },
+    "FF-FS": {
+      "test": {
+        "613_685": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/613_685/173.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/613_685/267.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/613_685/040.png"
+          ],
+          "label": "FF-FS"
+        },
+        "805_011": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/805_011/026.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/805_011/330.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/805_011/304.png"
+          ],
+          "label": "FF-FS"
+        },
+        "320_328": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/320_328/276.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/320_328/256.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/320_328/051.png"
+          ],
+          "label": "FF-FS"
+        },
+        "986_994": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/986_994/172.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/986_994/132.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/986_994/040.png"
+          ],
+          "label": "FF-FS"
+        },
+        "639_841": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/639_841/250.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/639_841/451.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/639_841/417.png"
+          ],
+          "label": "FF-FS"
+        },
+        "867_765": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/867_765/249.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/867_765/099.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/867_765/224.png"
+          ],
+          "label": "FF-FS"
+        },
+        "164_216": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/164_216/245.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/164_216/413.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/164_216/137.png"
+          ],
+          "label": "FF-FS"
+        },
+        "962_929": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/962_929/014.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/962_929/222.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/962_929/414.png"
+          ],
+          "label": "FF-FS"
+        },
+        "641_662": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/641_662/056.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/641_662/326.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/641_662/258.png"
+          ],
+          "label": "FF-FS"
+        },
+        "083_213": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/083_213/206.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/083_213/316.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/083_213/194.png"
+          ],
+          "label": "FF-FS"
+        },
+        "798_778": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/798_778/042.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/798_778/242.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/798_778/126.png"
+          ],
+          "label": "FF-FS"
+        },
+        "476_400": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/476_400/139.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/476_400/079.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/476_400/299.png"
+          ],
+          "label": "FF-FS"
+        },
+        "534_490": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/534_490/296.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/534_490/111.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/534_490/061.png"
+          ],
+          "label": "FF-FS"
+        },
+        "937_888": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/937_888/276.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/937_888/167.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/937_888/128.png"
+          ],
+          "label": "FF-FS"
+        },
+        "244_822": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/244_822/095.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/244_822/085.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/244_822/076.png"
+          ],
+          "label": "FF-FS"
+        },
+        "150_153": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/150_153/425.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/150_153/322.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/150_153/381.png"
+          ],
+          "label": "FF-FS"
+        },
+        "752_751": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/752_751/223.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/752_751/106.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/752_751/000.png"
+          ],
+          "label": "FF-FS"
+        },
+        "782_787": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/782_787/048.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/782_787/145.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/782_787/323.png"
+          ],
+          "label": "FF-FS"
+        },
+        "099_295": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/099_295/396.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/099_295/105.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/099_295/383.png"
+          ],
+          "label": "FF-FS"
+        },
+        "435_456": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/435_456/153.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/435_456/245.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames/435_456/030.png"
+          ],
+          "label": "FF-FS"
+        }
+      }
+    },
+    "FF-NT": {
+      "test": {
+        "613_685": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/613_685/173.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/613_685/267.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/613_685/040.png"
+          ],
+          "label": "FF-NT"
+        },
+        "805_011": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/805_011/304.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/805_011/185.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/805_011/158.png"
+          ],
+          "label": "FF-NT"
+        },
+        "320_328": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/320_328/051.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/320_328/123.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/320_328/174.png"
+          ],
+          "label": "FF-NT"
+        },
+        "986_994": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/986_994/172.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/986_994/132.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/986_994/040.png"
+          ],
+          "label": "FF-NT"
+        },
+        "639_841": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/639_841/284.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/639_841/000.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/639_841/350.png"
+          ],
+          "label": "FF-NT"
+        },
+        "867_765": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/867_765/112.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/867_765/074.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/867_765/224.png"
+          ],
+          "label": "FF-NT"
+        },
+        "164_216": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/164_216/383.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/164_216/367.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/164_216/183.png"
+          ],
+          "label": "FF-NT"
+        },
+        "962_929": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/962_929/340.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/962_929/014.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/962_929/325.png"
+          ],
+          "label": "FF-NT"
+        },
+        "641_662": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/641_662/090.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/641_662/303.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/641_662/146.png"
+          ],
+          "label": "FF-NT"
+        },
+        "083_213": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/083_213/060.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/083_213/291.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/083_213/352.png"
+          ],
+          "label": "FF-NT"
+        },
+        "798_778": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/798_778/242.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/798_778/147.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/798_778/000.png"
+          ],
+          "label": "FF-NT"
+        },
+        "476_400": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/476_400/089.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/476_400/059.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/476_400/159.png"
+          ],
+          "label": "FF-NT"
+        },
+        "534_490": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/534_490/321.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/534_490/012.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/534_490/210.png"
+          ],
+          "label": "FF-NT"
+        },
+        "937_888": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/937_888/069.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/937_888/256.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/937_888/276.png"
+          ],
+          "label": "FF-NT"
+        },
+        "244_822": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/244_822/133.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/244_822/190.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/244_822/076.png"
+          ],
+          "label": "FF-NT"
+        },
+        "150_153": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/150_153/029.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/150_153/410.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/150_153/176.png"
+          ],
+          "label": "FF-NT"
+        },
+        "752_751": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/752_751/085.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/752_751/021.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/752_751/010.png"
+          ],
+          "label": "FF-NT"
+        },
+        "782_787": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/782_787/420.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/782_787/210.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/782_787/468.png"
+          ],
+          "label": "FF-NT"
+        },
+        "099_295": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/099_295/052.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/099_295/396.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/099_295/251.png"
+          ],
+          "label": "FF-NT"
+        },
+        "435_456": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/435_456/321.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/435_456/137.png",
+            "deepfakes_detection_datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames/435_456/015.png"
+          ],
+          "label": "FF-NT"
+        }
+      }
+    },
+    "FF-real": {
+      "test": {
+        "150": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/150/410.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/150/308.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/150/425.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/150/014.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/150/396.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/150/146.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/150/455.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/150/337.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/150/440.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/150/293.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/150/381.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/150/073.png"
+          ],
+          "label": "FF-real"
+        },
+        "986": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/986/080.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/986/000.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/986/746.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/986/613.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/986/480.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/986/346.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/986/293.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/986/160.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/986/186.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/986/266.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/986/373.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/986/773.png"
+          ],
+          "label": "FF-real"
+        },
+        "244": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/244/161.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/244/322.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/244/340.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/244/502.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/244/394.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/244/430.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/244/035.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/244/197.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/244/017.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/244/089.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/244/520.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/244/448.png"
+          ],
+          "label": "FF-real"
+        },
+        "798": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/798/298.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/798/011.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/798/358.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/798/334.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/798/190.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/798/322.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/798/143.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/798/047.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/798/155.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/798/310.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/798/083.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/798/167.png"
+          ],
+          "label": "FF-real"
+        },
+        "805": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/805/224.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/805/052.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/805/251.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/805/092.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/805/383.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/805/145.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/805/171.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/805/198.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/805/277.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/805/013.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/805/396.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/805/410.png"
+          ],
+          "label": "FF-real"
+        },
+        "164": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/164/131.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/164/197.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/164/756.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/164/296.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/164/855.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/164/263.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/164/921.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/164/690.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/164/427.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/164/559.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/164/1020.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/164/460.png"
+          ],
+          "label": "FF-real"
+        },
+        "641": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/641/123.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/641/045.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/641/337.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/641/033.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/641/191.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/641/326.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/641/078.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/641/225.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/641/146.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/641/270.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/641/236.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/641/281.png"
+          ],
+          "label": "FF-real"
+        },
+        "752": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/752/000.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/752/392.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/752/753.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/752/851.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/752/1015.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/752/065.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/752/622.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/752/916.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/752/098.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/752/949.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/752/360.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/752/458.png"
+          ],
+          "label": "FF-real"
+        },
+        "962": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/962/429.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/962/148.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/962/014.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/962/192.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/962/074.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/962/029.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/962/000.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/962/399.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/962/177.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/962/088.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/962/281.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/962/355.png"
+          ],
+          "label": "FF-real"
+        },
+        "639": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/639/554.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/639/277.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/639/191.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/639/533.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/639/234.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/639/298.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/639/511.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/639/106.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/639/661.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/639/170.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/639/490.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/639/042.png"
+          ],
+          "label": "FF-real"
+        },
+        "937": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/937/161.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/937/307.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/937/000.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/937/278.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/937/248.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/937/292.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/937/014.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/937/219.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/937/131.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/937/424.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/937/454.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/937/175.png"
+          ],
+          "label": "FF-real"
+        },
+        "320": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/320/405.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/320/194.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/320/503.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/320/454.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/320/129.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/320/389.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/320/470.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/320/146.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/320/340.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/320/048.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/320/000.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/320/210.png"
+          ],
+          "label": "FF-real"
+        },
+        "435": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/435/306.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/435/321.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/435/352.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/435/199.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/435/398.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/435/291.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/435/091.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/435/337.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/435/061.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/435/168.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/435/260.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/435/444.png"
+          ],
+          "label": "FF-real"
+        },
+        "867": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/867/1440.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/867/288.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/867/672.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/867/1392.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/867/384.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/867/144.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/867/1488.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/867/432.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/867/480.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/867/192.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/867/912.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/867/336.png"
+          ],
+          "label": "FF-real"
+        },
+        "099": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/099/533.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/099/434.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/099/039.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/099/138.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/099/059.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/099/256.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/099/236.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/099/493.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/099/019.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/099/414.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/099/157.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/099/394.png"
+          ],
+          "label": "FF-real"
+        },
+        "083": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/083/175.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/083/386.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/083/526.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/083/403.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/083/473.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/083/280.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/083/193.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/083/315.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/083/508.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/083/105.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/083/298.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/083/491.png"
+          ],
+          "label": "FF-real"
+        },
+        "476": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/476/219.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/476/059.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/476/199.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/476/309.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/476/029.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/476/129.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/476/000.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/476/249.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/476/009.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/476/039.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/476/149.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/476/279.png"
+          ],
+          "label": "FF-real"
+        },
+        "534": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/534/210.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/534/135.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/534/049.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/534/345.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/534/358.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/534/012.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/534/321.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/534/172.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/534/000.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/534/148.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/534/111.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/534/185.png"
+          ],
+          "label": "FF-real"
+        },
+        "782": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/782/537.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/782/268.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/782/214.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/782/179.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/782/304.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/782/107.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/782/125.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/782/483.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/782/393.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/782/375.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/782/555.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/782/447.png"
+          ],
+          "label": "FF-real"
+        },
+        "613": {
+          "frames": [
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/613/253.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/613/066.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/613/120.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/613/053.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/613/173.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/613/400.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/613/280.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/613/146.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/613/240.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/613/080.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/613/133.png",
+            "deepfakes_detection_datasets/FaceForensics++/original_sequences/youtube/c23/frames/613/213.png"
+          ],
+          "label": "FF-real"
+        }
+      }
+    }
+  }
+}

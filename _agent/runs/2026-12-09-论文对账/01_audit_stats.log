@@ -1,0 +1,21 @@
+$ audit_stats.py
+exit=0
+
+== 审计规模（全部现算） ==
+  仪器数            instruments        = 17
+  断言数            assertions         = 208
+  trace 覆盖文件    trace_files        = 68
+  冻结产物          frozen_artifacts   = 12
+
+  断言分布（前 8）:
+    ledger_add.py                20
+    contract_lint.py             18
+    fcot_stats.py                18
+    build_celebdf_subset.py      17
+    hf_fetch.py                  14
+    retrieval_eval.py            14
+    build_split_identity.py      12
+    cross_domain_retrieval.py    12
+
+  口径：仪器数取 selfcheck 登记条目；断言数按行首 `assert `；
+        trace 覆盖按 trace.md 中含 16 位哈希的表行；冻结数取台账 frozen 长度

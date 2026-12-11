@@ -1,0 +1,60 @@
+exit=0
+# manifest_run exit=0
+== FKD manifest 已生成 ==
+→ D:\My World\Study\项目\内容安全实验\课题\knowledge_base\manifest.json 4881 B
+  ffpp_effort  条目 16751 ｜标签 {'FF-DF': 2094, 'FF-F2F': 2088, 'FF-FS': 2096, 'FF-NT': 2097, 'FF-real': 8376} ｜源 1397 ｜注解非空 16751 ｜路径 绝对/相对 0/16751 ｜索引 68612141 B
+  ffpp_clip    条目 16751 ｜标签 {'FF-DF': 2094, 'FF-F2F': 2088, 'FF-FS': 2096, 'FF-NT': 2097, 'FF-real': 8376} ｜源 1397 ｜注解非空 16751 ｜路径 绝对/相对 16751/0 ｜索引 68612141 B
+  ffpp_effort  与测试集：路径重叠 0 ｜源重叠 0
+  ffpp_clip    与测试集：路径重叠 0 ｜源重叠 0
+  测试集 480 帧 ｜标签 {'FF-DF': 60, 'FF-F2F': 60, 'FF-FS': 60, 'FF-NT': 60, 'FF-real': 240} ｜video_id 已填 0
+  两库路径集合差异 16752 条（已写进 caveats）
+
+# manifest_st exit=0
+== FKD manifest 自检 ==
+  [PASS] 幂等：连算两次逐字节相同
+  [PASS] 盘上 manifest.json 与现算逐字段一致
+  [PASS] 负对照：翻一个比特 → 哈希变（2e1e7114952ca59b ≠ eb61bd3cc34be046）
+  [PASS] 条目数/标签和/真假和自洽，两库与测试集重叠均为 0
+  自检全部通过
+
+# handoff_run exit=0
+OK   提取器 残差 ckpt              sha16 c3add745779a2a63（清单 c3add745779a2a63）
+== A 交接：拿到供料单能不能直接跑：7/7 通过 ==
+   OK   供料单在盘                    D:\My World\Study\项目\内容安全实验\课题\07_交付\H-D4供料单-A.md
+   OK   冻结件 fcot_v1.jsonl        盘上 89af97655fc74a14 ｜ 台账 89af97655fc74a14
+   OK   冻结件 fcot_v1_t3_40.jsonl  盘上 2ae1b1a9f58fb801 ｜ 台账 2ae1b1a9f58fb801
+   OK   冻结件 fcot_v1_t3_40_fix.jsonl 盘上 051b195c56000bc6 ｜ 台账 051b195c56000bc6
+   OK   冻结件 fcot_v1_t3_40_fix_cot.jsonl 盘上 d0df43180865580d ｜ 台账 d0df43180865580d
+   OK   供料单参数名可解析                点到的参数 11 个，源码里找不到：无
+   OK   --arm 名字已登记              供料单用 ['fcot_t3_02'] ｜ 台账已有 2 个 fcot 臂
+== 交接说明：README 里的话机器可核吗：5/5 通过 ==
+   OK   README 在盘                4628 B
+   OK   README 里的路径都在            4 个路径令牌，找不到：无
+   OK   README 里的命令能跑            3 条命令，问题：无
+   OK   README 里的小数有出处           6 个小数，台账里没有：无
+   OK   README 里的大整数有出处          15 个整数，manifest 里没有：无
+   -> 两侧都就绪
+
+# handoff_st exit=0
+== check_handoff_ready 自检 ==
+  [PASS] 正对照：真盘上 P3 侧全通过
+  [PASS] 负对照：manifest 条目数改坏 → 报「条目对得上」FAIL
+  [PASS] 负对照：manifest dim 改坏 → 解析/单位向量检查必红
+  [PASS] 负对照：供料单点一个源码里没有的参数 → 报 FAIL 并点名
+  [PASS] 正对照：真盘上 A 侧全通过（冻结件 sha16 与台账一致、参数名可解析）
+  [PASS] 正对照：冷跑 → P3 侧记「测不到」（不是通过）
+  [PASS] 负对照：非冷跑 + 资产不在盘 → 照样判 FAIL（不许拿冷跑当挡箭牌）
+  [PASS] 正对照：README 路径/命令/数字三组全可核
+  [PASS] 负对照三连：假路径 / 假子命令 / 查无出处的小数 → 全部报 FAIL
+  自检全部通过
+
+# exp_st exit=0
+== 真骨干四格 自检 ==
+   effort   → ffpp_effort top1 0.7375 ｜AUC 0.8131 ｜假召回 0.7708 ｜真召回 0.7042 ｜同源 True
+   effort   → ffpp_clip   top1 0.6354 ｜AUC 0.8008 ｜假召回 0.8792 ｜真召回 0.3917 ｜同源 False
+   clip_l14 → ffpp_effort top1 0.5979 ｜AUC 0.6251 ｜假召回 0.4125 ｜真召回 0.7833 ｜同源 False
+   clip_l14 → ffpp_clip   top1 0.5625 ｜AUC 0.6206 ｜假召回 0.6417 ｜真召回 0.4833 ｜同源 True
+  [PASS] 四格读数都在 [0,1]，测试集 240 真 / 240 假
+  [对照] 打乱标签 200 次：均值 0.5022 ｜95% 区间 [0.4583, 0.5459]
+  [PASS] 负对照回到 0.5 附近：预测侧没有偷看真值
+  自检全部通过

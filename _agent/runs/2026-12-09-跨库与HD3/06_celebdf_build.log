@@ -1,0 +1,14 @@
+$ build_celebdf_subset.py build
+exit=0
+
+== celeb-df 子集建成（来源未确认，不是 CDF-v2）==
+  parquet 原始行 10165
+  清洗：跨标签冲突路径被剔除             15
+  清洗：冲突连带剔除行                30
+  保留 10135 条 ｜ 唯一 video_id 37
+  标签（1=fake/0=real）fake 9970 / real 165
+  方法分布： {'wavtolip': 6625, 'unknown': 2350, 'faceswap': 1160}
+  划分（video 级不重叠）： {'train': (26, 7595, '110/7485'), 'val': (4, 810, '20/790'), 'test': (7, 1730, '35/1695')}
+  索引 D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\splits\celebdf_subset_v1.csv
+  划分 D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\splits\split_v1_celebdf.json  sha256_16=a28ccb5008903469
+  ⚠ 目标要求「200 视频」，实测只有 37 个 video_id —— 按实报，不凑数

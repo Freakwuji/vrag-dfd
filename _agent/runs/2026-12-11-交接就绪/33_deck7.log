@@ -1,0 +1,6 @@
+exit=0
+# 冷启动入账 + 答辩页第 7 页
+COLD-START/commands/exit0_count = 8.0（n=8）｜COLD-START/outside_writes/path_count = 0.0
+deck：页数 7｜小数 63 个可追回 1.0000｜页内数字 token 36 可溯源 36
+反向对照命中一次：页里写死「1.71 GB」被拒绝交付 → 改成文字「CLIP 权重与两个检索库」
+包内清单承诺 787 个文件，逐字节 787，完整性 1.0000｜.py 71｜台账 358

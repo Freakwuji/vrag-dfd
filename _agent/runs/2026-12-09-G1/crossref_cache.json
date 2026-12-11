@@ -1,0 +1,1279 @@
+{
+ "Bad Actor, Good Advisor: Exploring the Role of Large Language Models in Fake News Detection": {
+  "entries": [
+   {
+    "doi": "10.1609/aaai.v38i20.30214",
+    "title": "Bad Actor, Good Advisor: Exploring the Role of Large Language Models in Fake News Detection",
+    "year": 2024,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   },
+   {
+    "doi": "10.5220/0014542000005024",
+    "title": "Domain-Adaptive Large Language Models for Fake News &amp; Misinformation Detection",
+    "year": 2025,
+    "venue": "Proceedings of the 1st International Conference on Computational and Cognitive Systems Science"
+   },
+   {
+    "doi": "10.21203/rs.3.rs-4465815/v1",
+    "title": "Fake News Detection with Large Language Models on the LIAR Dataset",
+    "year": 2024,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "On Fake News Detection with LLM Enhanced Semantics Mining": {
+  "entries": [
+   {
+    "doi": "10.18653/v1/2024.emnlp-main.31",
+    "title": "On Fake News Detection with LLM Enhanced Semantics Mining",
+    "year": 2024,
+    "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing"
+   },
+   {
+    "doi": "10.1145/3637528.3671977",
+    "title": "Fake News in Sheep's Clothing: Robust Fake News Detection Against LLM-Empowered Style Attacks",
+    "year": 2024,
+    "venue": "Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
+   },
+   {
+    "doi": "10.33767/osf.io/a9jks_v1",
+    "title": "From Generation to Detection: Leveraging Empirically Derived Linguistic Hints for LLM-Based Fake News Detection",
+    "year": 2026,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "Unified Evidence Enhancement Inference Framework for Fake News Detection": {
+  "entries": [
+   {
+    "doi": "10.24963/ijcai.2024/723",
+    "title": "Unified Evidence Enhancement Inference Framework for Fake News Detection",
+    "year": 2024,
+    "venue": "Proceedings of the Thirty-ThirdInternational Joint Conference on Artificial Intelligence"
+   },
+   {
+    "doi": "10.55041/ijsrem56718",
+    "title": "Fake News Detection Web Application: A Unified Deep Learning Framework for Real-Time Fake News Detection",
+    "year": 2026,
+    "venue": "International Journal of Scientific Research in Engineering and Management"
+   },
+   {
+    "doi": "10.2139/ssrn.4504061",
+    "title": "An Inter-Modal Attention-Based Deep Learning Framework Using Unified Modality for Multimodal Fake News, Hate Speech and Offensive Language Detection",
+    "year": 2023,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "Natural Language-centered Inference Network for Multi-modal Fake News Detection": {
+  "entries": [
+   {
+    "doi": "10.24963/ijcai.2024/281",
+    "title": "Natural Language-centered Inference Network for Multi-modal Fake News Detection",
+    "year": 2024,
+    "venue": "Proceedings of the Thirty-ThirdInternational Joint Conference on Artificial Intelligence"
+   },
+   {
+    "doi": "10.21203/rs.3.rs-107893/v1",
+    "title": "Fake News Detection on Social Media Using A Natural Language Inference Approach",
+    "year": 2020,
+    "venue": ""
+   },
+   {
+    "doi": "10.2139/ssrn.4849482",
+    "title": "Dual-Stream Fusion Network With Multi-Head Self-Attention for Multi-Modal Fake News Detection",
+    "year": 2024,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "Generate First, Then Sample: Enhancing Fake News Detection with LLM-Augmented Reinforced Sampling": {
+  "entries": [
+   {
+    "doi": "10.18653/v1/2025.acl-long.1182",
+    "title": "Generate First, Then Sample: Enhancing Fake News Detection with LLM-Augmented Reinforced Sampling",
+    "year": 2025,
+    "venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+   },
+   {
+    "doi": "10.1007/s10844-025-01007-6",
+    "title": "Enhancing fake news detection through fact-augmented LLM generation with Co-Attention",
+    "year": 2025,
+    "venue": "Journal of Intelligent Information Systems"
+   },
+   {
+    "doi": "10.33767/osf.io/a9jks_v1",
+    "title": "From Generation to Detection: Leveraging Empirically Derived Linguistic Hints for LLM-Based Fake News Detection",
+    "year": 2026,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "DRES: Fake News Detection by Dynamic Representation and Ensemble Selection": {
+  "entries": [
+   {
+    "doi": "10.18653/v1/2025.emnlp-main.1013",
+    "title": "DRES: Fake news detection by dynamic representation and ensemble selection",
+    "year": 2025,
+    "venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+   },
+   {
+    "doi": "10.21203/rs.3.rs-2062234/v2",
+    "title": "WITHDRAWN: Fake News Detection Using Ensemble Techniques",
+    "year": 2023,
+    "venue": ""
+   },
+   {
+    "doi": "10.21203/rs.3.rs-2062234/v1",
+    "title": "WITHDRAWN: Fake News Detection Using Ensemble Techniques",
+    "year": 2023,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "Cross-Domain Fake News Detection based on Dual-Granularity Adversarial Training": {
+  "entries": [
+   {
+    "doi": "10.3390/informatics12040131",
+    "title": "Hierarchical Fake News Detection Model Based on Multi-Task Learning and Adversarial Training",
+    "year": 2025,
+    "venue": "Informatics"
+   },
+   {
+    "doi": "10.1007/978-981-19-1524-6_9",
+    "title": "Cross-Domain Fake News Detection on Social Media: A Context-Aware Adversarial Approach",
+    "year": 2022,
+    "venue": "Studies in Autonomic, Data-driven and Industrial Computing"
+   },
+   {
+    "doi": "10.3390/e28060672",
+    "title": "GC2MFND: Multi-Granularity Conflict and Domain-Guided Calibration for Multimodal Fake News Detection",
+    "year": 2026,
+    "venue": "Entropy"
+   }
+  ],
+  "error": null
+ },
+ "Robust Misinformation Detection by Visiting Potential Commonsense Conflict": {
+  "entries": [
+   {
+    "doi": "10.24963/ijcai.2025/863",
+    "title": "Robust Misinformation Detection by Visiting Potential Commonsense Conflict",
+    "year": 2025,
+    "venue": "Proceedings of the Thirty-Fourth International Joint Conference on Artificial Intelligence"
+   },
+   {
+    "doi": "10.12968/johv.2021.9.1.5",
+    "title": "The fight against misinformation",
+    "year": 2021,
+    "venue": "Journal of Health Visiting"
+   },
+   {
+    "doi": "10.1007/978-3-031-54834-5_4",
+    "title": "Multitasking for Misinformation Detection",
+    "year": 2024,
+    "venue": "The Information Retrieval Series"
+   }
+  ],
+  "error": null
+ },
+ "Reasoning About the Unsaid: Misinformation Detection with Omission-Aware Graph Inference": {
+  "entries": [
+   {
+    "doi": "10.1609/aaai.v40i2.37097",
+    "title": "Reasoning About the Unsaid: Misinformation Detection with Omission-Aware Graph Inference",
+    "year": 2026,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   },
+   {
+    "doi": "10.59350/ea77s-hdq63",
+    "title": "Multimodal Large Language Models for Misinformation Detection and Reasoning",
+    "year": 2024,
+    "venue": ""
+   },
+   {
+    "doi": "10.59350/mtep9-gwy69",
+    "title": "Multimodal Large Language Models for Misinformation Detection and Reasoning",
+    "year": 2024,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "MAGE: Machine-generated Text Detection in the Wild": {
+  "entries": [
+   {
+    "doi": "10.18653/v1/2024.acl-long.3",
+    "title": "MAGE: Machine-generated Text Detection in the Wild",
+    "year": 2024,
+    "venue": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+   },
+   {
+    "doi": "10.7717/peerj-cs.3672/table-1",
+    "title": "Table 1: Comparative analysis of different techniques for machine-generated text detection (MGTD).",
+    "year": null,
+    "venue": ""
+   },
+   {
+    "doi": "10.33140/amlai.04.02.03",
+    "title": "An Empirical Study of AI-Generated Text Detection Tools",
+    "year": 2023,
+    "venue": "Advances in Machine Learning &amp; Artificial Intelligence"
+   }
+  ],
+  "error": null
+ },
+ "Peng F, Liu Y, Zhou G, Long M. AdvDiffusion: Adversarial Patches Generation for Face Recognition with High Transferability in Physical Domain": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Luo/相关作者团队. VividFace: A Diffusion-Based Hybrid Framework for High-Fidelity Video Face Swapping": {
+  "entries": [
+   {
+    "doi": "10.52202/085713-3115",
+    "title": "VividFace: A Robost and High-Fidelity Video Face Swapping Framework",
+    "year": 2025,
+    "venue": "Advances in Neural Information Processing Systems 38"
+   },
+   {
+    "doi": "10.3390/electronics13152986",
+    "title": "AmazingFS: A High-Fidelity and Occlusion-Resistant Video Face-Swapping Framework",
+    "year": 2024,
+    "venue": "Electronics"
+   },
+   {
+    "doi": "10.1109/ijcnn69854.2026.11729717",
+    "title": "HDSwap: Hybrid-Data Supervised Diffusion for Controllable High-Fidelity Face Swapping",
+    "year": 2026,
+    "venue": "2026 International Joint Conference on Neural Networks (IJCNN)"
+   }
+  ],
+  "error": null
+ },
+ "AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases": {
+  "entries": [
+   {
+    "doi": "10.52202/079017-4136",
+    "title": "AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases",
+    "year": 2024,
+    "venue": "Advances in Neural Information Processing Systems 37"
+   },
+   {
+    "doi": "10.1109/tifs.2026.3691201/mm1",
+    "title": "Automatic Red Teaming LLM-based Agents with Model Context Protocol Tools_supp1-3691201.pdf",
+    "year": null,
+    "venue": ""
+   },
+   {
+    "doi": "10.18653/v1/2026.findings-eacl.171",
+    "title": "SIRAJ: Diverse and Efficient Red-Teaming for LLM Agents via Distilled Structured Reasoning",
+    "year": 2026,
+    "venue": "Findings of the Association for Computational Linguistics: EACL 2026"
+   }
+  ],
+  "error": null
+ },
+ "Exposing the Deception: Uncovering More Forgery Clues for Deepfake Detection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "DPIC: Decoupling Prompt and Intrinsic Characteristics for LLM Generated Text Detection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Weak-to-Strong Jailbreaking on Large Language Models": {
+  "entries": [
+   {
+    "doi": "10.1109/tifs.2026.3734766/mm1",
+    "title": "Sequential Comics for Jailbreaking Multimodal Large Language Models via Structured Visual Storytelling_supp1-3734766.pdf",
+    "year": null,
+    "venue": ""
+   },
+   {
+    "doi": "10.1109/fllm67465.2025.11391246",
+    "title": "Evaluating Multi-Agent Defences Against Jailbreaking Attacks on Large Language Models",
+    "year": 2025,
+    "venue": "2025 3rd International Conference on Foundation and Large Language Models (FLLM)"
+   },
+   {
+    "doi": "10.1038/s41598-024-70031-3",
+    "title": "Strong and weak alignment of large language models with human values",
+    "year": 2024,
+    "venue": "Scientific Reports"
+   }
+  ],
+  "error": null
+ },
+ "Enhancing Audio Deepfake Detection by Improving Representation Similarity of Bonafide Speech": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "VFace: A Training-Free Approach for Diffusion-Based Video Face Swapping": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "El Kheir Y, Polzehl T, Möller S. BiCrossMamba-ST: Speech Deepfake Detection with Bidirectional Mamba Spectro-Temporal Cross-Attention": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "SpecDetect: Simple, Fast, and Training-Free Detection of LLM-Generated Text via Spectral Analysis": {
+  "entries": [
+   {
+    "doi": "10.1609/aaai.v40i38.40510",
+    "title": "SpecDetect: Simple, Fast, and Training-Free Detection of LLM-Generated Text via Spectral Analysis",
+    "year": 2026,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   },
+   {
+    "doi": "10.1016/j.neucom.2025.129829",
+    "title": "Zero-shot detection of LLM-generated text via text reorder",
+    "year": 2025,
+    "venue": "Neurocomputing"
+   },
+   {
+    "doi": "10.3390/info17040320",
+    "title": "Detection of LLM-Generated Text vs. Human Text via DeepSeek-R1 Multi-Feature Fusion",
+    "year": 2026,
+    "venue": "Information"
+   }
+  ],
+  "error": null
+ },
+ "MGT-Prism: Enhancing Domain Generalization for Machine-Generated Text Detection via Spectral Alignment": {
+  "entries": [],
+  "error": "TimeoutError: The read operation timed out"
+ },
+ "VoiceRadar: Voice Deepfake Detection using Micro-Frequency and Compositional Analysis": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Deepfake Detection that Generalizes Across Benchmarks": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Real3D-Portrait: One-shot Realistic 3D Talking Portrait Synthesis": {
+  "entries": [
+   {
+    "doi": "10.1109/ismar-adjunct54149.2021.00038",
+    "title": "3D Photography with One-shot Portrait Relighting",
+    "year": 2021,
+    "venue": "2021 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct)"
+   },
+   {
+    "doi": "10.2139/ssrn.5036393",
+    "title": "Facialtalk:High-Fidelity Talking Portrait Generation Using 3d Facial Prior",
+    "year": 2024,
+    "venue": ""
+   },
+   {
+    "doi": "10.1109/tvcg.2024.3488960/mm1",
+    "title": "High-Fidelity and High-Efficiency Talking Portrait Synthesis With Detail-Aware Neural Radiance Fields_supp1-3488960.mp4",
+    "year": null,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "PromptEVC: Controllable Emotional Voice Conversion with Natural Language Prompts": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Bona fide Cross Testing Reveals Weak Spot in Audio Deepfake Detection Systems": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-172",
+    "title": "Bona fide Cross Testing Reveals Weak Spot in Audio Deepfake Detection Systems",
+    "year": 2025,
+    "venue": "Interspeech 2025"
+   },
+   {
+    "doi": "10.1525/california/9780520285422.003.0010",
+    "title": "1964",
+    "year": 2018,
+    "venue": "Peyote Effect"
+   },
+   {
+    "doi": "10.7146/sss.v1i1.3792",
+    "title": "Humor og ironi i tværsproglige og tværkulturelle møder. Bona-fide, ikke-bona-fide og bona-fide-cum-humor i dansk og fransk",
+    "year": 2010,
+    "venue": "Scandinavian Studies in Language"
+   }
+  ],
+  "error": null
+ },
+ "COLD-Attack: Jailbreaking LLMs with Stealthiness and Controllability": {
+  "entries": [
+   {
+    "doi": "10.1007/979-8-8688-2958-1_8",
+    "title": "Responding to Jailbreaking in Enterprise LLMs",
+    "year": 2026,
+    "venue": "Jailbreaking LLMs"
+   },
+   {
+    "doi": "10.1007/979-8-8688-2958-1_1",
+    "title": "Jailbreaking LLMs and Its Security Implications",
+    "year": 2026,
+    "venue": "Jailbreaking LLMs"
+   },
+   {
+    "doi": "10.1007/979-8-8688-2958-1",
+    "title": "Jailbreaking LLMs",
+    "year": 2026,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "Where Deepfakes Gaze at? Spatial-Temporal Gaze Inconsistency Analysis for Video Face Forgery Detection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Whispering Under the Eaves: Protecting User Privacy Against Commercial and LLM-powered Automatic Speech Recognition Systems": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Defense Against Prompt Injection Attack by Leveraging Attack Techniques": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "DeepShield: Fortifying Deepfake Video Detection with Local and Global Forgery Analysis": {
+  "entries": [
+   {
+    "doi": "10.1109/iccv51701.2025.01164",
+    "title": "DeepShield: Fortifying Deepfake Video Detection with Local and Global Forgery Analysis",
+    "year": 2025,
+    "venue": "2025 IEEE/CVF International Conference on Computer Vision (ICCV)"
+   },
+   {
+    "doi": "10.32388/049v9p",
+    "title": "Inclusion 2024 — Global Multimedia Deepfake Detection: Towards Multi-dimensional Facial Forgery Detection",
+    "year": 2025,
+    "venue": ""
+   },
+   {
+    "doi": "10.32388/scb5nr",
+    "title": "Review of: \"Inclusion 2024 — Global Multimedia Deepfake Detection: Towards Multi-dimensional Facial Forgery Detection\"",
+    "year": 2025,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "Can Indirect Prompt Injection Attacks Be Detected and Removed?": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "FLOAT: Generative Motion Latent Flow Matching for Audio-driven Talking Portrait": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Ren M, Wang Y, Zhu Y, Huang Y, Sun Z, Li Q, Tan T. Artificial Immune System of Secure Face Recognition Against Adversarial Attacks": {
+  "entries": [
+   {
+    "doi": "10.1609/aaai.v40i47.41404",
+    "title": "Artificial Immune System of Secure Face Recognition Against Adversarial Attacks (Abstract Reprint)",
+    "year": 2026,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   },
+   {
+    "doi": "10.1007/s11263-024-02153-0",
+    "title": "Artificial Immune System of Secure Face Recognition Against Adversarial Attacks",
+    "year": 2024,
+    "venue": "International Journal of Computer Vision"
+   },
+   {
+    "doi": "10.1007/978-3-031-44748-8_4",
+    "title": "Acoustic Compensation System Against Adversarial Voice Recognition",
+    "year": 2023,
+    "venue": "SpringerBriefs in Computer Science"
+   }
+  ],
+  "error": null
+ },
+ "DiEmo-TTS: Disentangled Emotion Representations via Self-Supervised Distillation for Cross-Speaker Emotion Transfer in Text-to-Speech": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Generalizable Audio Deepfake Detection via Hierarchical Structure Learning and Feature Whitening in Poincaré sphere": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Sirens’ Whisper: Inaudible Near-Ultrasonic Jailbreaks of Speech-Driven LLMs": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Generalizable Audio Spoofing Detection using Non-Semantic Representations": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-1555",
+    "title": "Generalizable Audio Spoofing Detection using Non-Semantic Representations",
+    "year": 2025,
+    "venue": "Interspeech 2025"
+   },
+   {
+    "doi": "10.1109/lra.2023.3272518/mm1",
+    "title": "Learning Semantic-Agnostic and Spatial-Aware Representation for Generalizable Visual-Audio Navigation_supp1-3272518.mp4",
+    "year": null,
+    "venue": ""
+   },
+   {
+    "doi": "10.1109/taslp.2024.3414340",
+    "title": "Generalizable Speech Spoofing Detection Against Silence Trimming With Data Augmentation and Multi-Task Meta-Learning",
+    "year": 2024,
+    "venue": "IEEE/ACM Transactions on Audio, Speech, and Language Processing"
+   }
+  ],
+  "error": null
+ },
+ "ReFlow-VC: Zero-shot Voice Conversion Based on Rectified Flow and Speaker Feature Optimization": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Attacking Misinformation Detection Using Adversarial Examples Generated by Language Models": {
+  "entries": [
+   {
+    "doi": "10.18653/v1/2025.emnlp-main.1405",
+    "title": "Attacking Misinformation Detection Using Adversarial Examples Generated by Language Models",
+    "year": 2025,
+    "venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+   },
+   {
+    "doi": "10.15368/theses.2020.56",
+    "title": "Attacking Computer Vision Models using Occlusion Analysis to Create Physically Robust Adversarial Images",
+    "year": null,
+    "venue": ""
+   },
+   {
+    "doi": "10.2139/ssrn.4162643",
+    "title": "Enhancing Transferability of Adversarial Examples by Successively Attacking Multiple Models",
+    "year": 2022,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "FasterVoiceGrad: Faster One-step Diffusion-Based Voice Conversion with Adversarial Diffusion Conversion Distillation": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Zhou F, Yin B, Ling H, Zhou Q, Wang W. Improving the Transferability of Adversarial Attacks on Face Recognition with Diverse Parameters Augmentation": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Liu Y, Wei H, Jia C, Xiao R, Ruan W, Wei X, Zhou J T, Wang Z. ProjAttacker: A Configurable Physical Adversarial Attack for Face Recognition via Projector": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Yang X, Xu L, Pang T, Dong Y, Wang Y, Su H, Zhu J. Face3DAdv: Exploiting Robust Adversarial 3D Patches on Physical Face Recognition": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Ma H, Jiang X, Xu K, Sun T. PSO-based Black-box Adversarial Patch Attack against Face Recognition": {
+  "entries": [
+   {
+    "doi": "10.1109/tcsvt.2026.3680540",
+    "title": "PSO-Based Closed Box Adversarial Patch Attack Against Face Recognition",
+    "year": 2026,
+    "venue": "IEEE Transactions on Circuits and Systems for Video Technology"
+   },
+   {
+    "doi": "10.1109/tifs.2023.3310352",
+    "title": "Transferable Black-Box Attack Against Face Recognition With Spatial Mutable Adversarial Patch",
+    "year": 2023,
+    "venue": "IEEE Transactions on Information Forensics and Security"
+   },
+   {
+    "doi": "10.1109/tifs.2026.3666853/mm1",
+    "title": "PPOM-Attack: A Substitute Model-free Perturbation Prediction and Optimization Method for Black-box Adversarial Attack against Face Recognition_supp1-3666853.pdf",
+    "year": null,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "E2E-VGuard: Adversarial Prevention for Production LLM-based End-To-End Speech Synthesis": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "BiScope: AI-generated Text Detection by Checking Memorization of Preceding Tokens": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "MoSEs: Uncertainty-Aware AI-Generated Text Detection via Mixture of Stylistics Experts with Conditional Thresholds": {
+  "entries": [
+   {
+    "doi": "10.18653/v1/2025.emnlp-main.294",
+    "title": "MoSEs: Uncertainty-Aware AI-Generated Text Detection via Mixture of Stylistics Experts with Conditional Thresholds",
+    "year": 2025,
+    "venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+   },
+   {
+    "doi": "10.1109/ie69249.2026.11539043",
+    "title": "Mixture of Experts Approach for Cross-Lingual Detection of AI-Generated Arabic Text",
+    "year": 2026,
+    "venue": "2026 22nd International Conference on Intelligent Environments (IE)"
+   },
+   {
+    "doi": "10.18653/v1/2024.semeval-1.82",
+    "title": "Werkzeug at SemEval-2024 Task 8: LLM-Generated Text Detection via Gated Mixture-of-Experts Fine-Tuning",
+    "year": 2024,
+    "venue": "Proceedings of the 18th International Workshop on Semantic Evaluation (SemEval-2024)"
+   }
+  ],
+  "error": null
+ },
+ "Adversarial Attacks on Text-dependent Speaker Verification System": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "X-NeMo: Expressive Neural Motion Reenactment via Disentangled Latent Attention": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "EATS-Speech: Emotion-Adaptive Transformation and Priority Synthesis for Zero-Shot Text-to-Speech": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-1638",
+    "title": "EATS-Speech: Emotion-Adaptive Transformation and Priority Synthesis for Zero-Shot Text-to-Speech",
+    "year": 2025,
+    "venue": "Interspeech 2025"
+   },
+   {
+    "doi": "10.21437/interspeech.2023-754",
+    "title": "ZET-Speech: Zero-shot adaptive Emotion-controllable Text-to-Speech Synthesis with Diffusion and Style-based Models",
+    "year": 2023,
+    "venue": "INTERSPEECH 2023"
+   },
+   {
+    "doi": "10.2139/ssrn.5347308",
+    "title": "Vividtalker: Improving Zero-Shot Text-Driven Motion Generation in the Framework of Speech - Text - Guided Motion Synthesis",
+    "year": 2025,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "Realistic and Efficient Face Swapping: A Unified Approach with Diffusion Models": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "InsTaG: Learning Personalized 3D Talking Head from Few-Second Video": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "AVFF: Audio-Visual Feature Fusion for Video Deepfake Detection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Rethinking Fake Speech Detection: A Generalized Framework Leveraging Spectrogram Magnitude": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Li M, Wang J, Zhang H, Zhou Z, Hu S, Pei X. Transferable Adversarial Facial Images for Privacy Protection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Mission Impossible: A Statistical Perspective on Jailbreaking LLMs": {
+  "entries": [
+   {
+    "doi": "10.52202/079017-1210",
+    "title": "Mission Impossible: A Statistical Perspective on Jailbreaking LLMs",
+    "year": 2024,
+    "venue": "Advances in Neural Information Processing Systems 37"
+   },
+   {
+    "doi": "10.1007/979-8-8688-2958-1_8",
+    "title": "Responding to Jailbreaking in Enterprise LLMs",
+    "year": 2026,
+    "venue": "Jailbreaking LLMs"
+   },
+   {
+    "doi": "10.1007/979-8-8688-2958-1_1",
+    "title": "Jailbreaking LLMs and Its Security Implications",
+    "year": 2026,
+    "venue": "Jailbreaking LLMs"
+   }
+  ],
+  "error": null
+ },
+ "TopicAttack: An Indirect Prompt Injection Attack via Topic Transition": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "KeyFace: Expressive Audio-Driven Facial Animation for Long Sequences via KeyFrame Interpolation": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Wu Z, Cheng Y, Zhang S, Ji X, Xu W. UniID: Spoofing Face Authentication System by Universal Identity": {
+  "entries": [
+   {
+    "doi": "10.14722/ndss.2024.241036",
+    "title": "UniID: Spoofing Face Authentication System by Universal Identity",
+    "year": 2024,
+    "venue": "Proceedings 2024 Network and Distributed System Security Symposium"
+   },
+   {
+    "doi": "10.1109/sp46215.2023.10179429",
+    "title": "DepthFake: Spoofing 3D Face Authentication with a 2D Photo",
+    "year": 2023,
+    "venue": "2023 IEEE Symposium on Security and Privacy (SP)"
+   },
+   {
+    "doi": "10.1109/compcomm.2018.8780645",
+    "title": "Face Biometric Identity Authentication System",
+    "year": 2018,
+    "venue": "2018 IEEE 4th International Conference on Computer and Communications (ICCC)"
+   }
+  ],
+  "error": null
+ },
+ "Hu C, Li Y, Feng Z, Wu X. Toward Transferable Attack via Adversarial Diffusion in Face Recognition": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Towards More General Video-based Deepfake Detection through Facial Component Guided Adaptation for Foundation Model": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "DetectRL: Benchmarking LLM-Generated Text Detection in Real-World Scenarios": {
+  "entries": [
+   {
+    "doi": "10.52202/079017-3186",
+    "title": "DetectRL: Benchmarking LLM-Generated Text Detection in Real-World Scenarios",
+    "year": 2024,
+    "venue": "Advances in Neural Information Processing Systems 37"
+   },
+   {
+    "doi": "10.18653/v1/2025.findings-acl.754",
+    "title": "EvoBench: Towards Real-world LLM-Generated Text Detection Benchmarking for Evolving Large Language Models",
+    "year": 2025,
+    "venue": "Findings of the Association for Computational Linguistics: ACL 2025"
+   },
+   {
+    "doi": "10.18653/v1/2026.acl-long.1773",
+    "title": "DetectRL-X: Towards Reliable Multilingual and Real-World LLM-Generated Text Detection",
+    "year": 2026,
+    "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+   }
+  ],
+  "error": null
+ },
+ "Replay Attacks Against Audio Deepfake Detection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Machine-generated text detection prevents language model collapse": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Discl-VC: Disentangled Discrete Tokens and In-Context Learning for Controllable Zero-Shot Voice Conversion": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "SpeechForensics: Audio-Visual Speech Representation Learning for Face Forgery Detection": {
+  "entries": [
+   {
+    "doi": "10.52202/079017-2735",
+    "title": "SpeechForensics: Audio-Visual Speech Representation Learning for Face Forgery Detection",
+    "year": 2024,
+    "venue": "Advances in Neural Information Processing Systems 37"
+   },
+   {
+    "doi": "10.1109/tpami.2026.3675018/mm1",
+    "title": "Revisiting Face Forgery Detection: From Facial Representation to Forgery Detection_supp1-3675018.pdf",
+    "year": null,
+    "venue": ""
+   },
+   {
+    "doi": "10.1109/cvpr52733.2024.02580",
+    "title": "AV2AV: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation",
+    "year": 2024,
+    "venue": "2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+   }
+  ],
+  "error": null
+ },
+ "Jailbreak-AudioBench: In-Depth Evaluation and Analysis of Jailbreak Threats for Large Audio Language Models": {
+  "entries": [
+   {
+    "doi": "10.52202/085713-0361",
+    "title": "Jailbreak-AudioBench: In-Depth Evaluation and Analysis of Jailbreak Threats for Large Audio Language Models",
+    "year": 2025,
+    "venue": "Advances in Neural Information Processing Systems 38"
+   },
+   {
+    "doi": "10.1109/tdsc.2026.3661073/mm1",
+    "title": "AUDIOJAILBREAK: Jailbreak Attacks against End-to-End Large Audio-Language Models_supp1-3661073.pdf",
+    "year": null,
+    "venue": ""
+   },
+   {
+    "doi": "10.1002/eng2.70069/v2/review1",
+    "title": "Review for \"RogueGPT: Unleashing Jailbreak Prompts on LLMs A comparative analysis of security efficiency across large language models\"",
+    "year": 2025,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "In This Environment, As That Speaker: A Text-Driven Framework for Multi-Attribute Speech Conversion": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-2697",
+    "title": "In This Environment, As That Speaker: A Text-Driven Framework for Multi-Attribute Speech Conversion",
+    "year": 2025,
+    "venue": "Interspeech 2025"
+   },
+   {
+    "doi": "10.14711/thesis-991012818063803412",
+    "title": "Multi-lingual and multi-speaker neural text-to-speech system",
+    "year": null,
+    "venue": ""
+   },
+   {
+    "doi": "10.21203/rs.3.rs-7633867/v1",
+    "title": "A Reinforcement-Driven Multiple Instance Learning Framework for Multi-Task Speaker Attribute Prediction",
+    "year": 2025,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "SA-RAS: Speaker-Aware Style Retrieval Augmented Generation for Expressive Zero-Shot Text-to-Speech Synthesis": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Lobashev A, Yermekova A, Larchenko M. Training-Free Voice Conversion with Factorized Optimal Transport": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Tan/相关作者团队. Rethinking the Up-Sampling Operations in CNN-based Generative Network for Generalizable Deepfake Detection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Defending Speech-enabled LLMs Against Adversarial Jailbreak Threats": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Who Wrote This? The Key to Zero-Shot LLM-Generated Text Detection Is GECScore": {
+  "entries": [
+   {
+    "doi": "10.1016/j.neucom.2025.129829",
+    "title": "Zero-shot detection of LLM-generated text via text reorder",
+    "year": 2025,
+    "venue": "Neurocomputing"
+   },
+   {
+    "doi": "10.1016/j.neucom.2026.132731",
+    "title": "Zero-shot detection of LLM-generated text via multilevel information compression and multidimensional feature fusion",
+    "year": 2026,
+    "venue": "Neurocomputing"
+   },
+   {
+    "doi": "10.18653/v1/2024.emnlp-main.971",
+    "title": "Zero-Shot Detection of LLM-Generated Text using Token Cohesiveness",
+    "year": 2024,
+    "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing"
+   }
+  ],
+  "error": null
+ },
+ "Few-Shot Speech Deepfake Detection Adaptation with Gaussian Processes": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "M4GT-Bench: Evaluation Benchmark for Black-Box Machine-Generated Text Detection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Fight Back Against Jailbreaking via Prompt Adversarial Tuning": {
+  "entries": [
+   {
+    "doi": "10.52202/079017-2049",
+    "title": "Fight Back Against Jailbreaking via Prompt Adversarial Tuning",
+    "year": 2024,
+    "venue": "Advances in Neural Information Processing Systems 37"
+   },
+   {
+    "doi": "10.18653/v1/2024.woah-1.12",
+    "title": "Robust Safety Classifier Against Jailbreaking Attacks: Adversarial Prompt Shield",
+    "year": 2024,
+    "venue": "Proceedings of the 8th Workshop on Online Abuse and Harms (WOAH 2024)"
+   },
+   {
+    "doi": "10.18653/v1/2025.findings-naacl.172",
+    "title": "Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models",
+    "year": 2025,
+    "venue": "Findings of the Association for Computational Linguistics: NAACL 2025"
+   }
+  ],
+  "error": null
+ },
+ "Hijacking Large Audio-Language Models via Context-Agnostic and Imperceptible Auditory Prompt Injection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Cheng K, Zhang J, Li H, Zhong Z, Zhang M, Qin Z. PPOM-Attack: A Substitute Model-free Perturbation Prediction and Optimization Method for Black-box Adversarial Attack against Face Recognition": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Yan Z, Zhao Y, Wang H. VoiceWukong: Benchmarking Deepfake Voice Detection": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-1143",
+    "title": "EnvSDD: Benchmarking Environmental Sound Deepfake Detection",
+    "year": 2025,
+    "venue": "Interspeech 2025"
+   },
+   {
+    "doi": "10.1109/lnet.2026.3725616/mm1",
+    "title": "Audio Physical Dynamics Inspired Deepfake Detection for Voice Authentication Systems_supp1-3725616.pdf",
+    "year": null,
+    "venue": ""
+   },
+   {
+    "doi": "10.2139/ssrn.5339079",
+    "title": "Adaptive Reverse Perturbation Network for Audio Deepfake Detection",
+    "year": 2025,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "Mimic Blocker: Self-Supervised Adversarial Training for Voice Conversion Defense with Pretrained Feature Extractors": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-1625",
+    "title": "Mimic Blocker: Self-Supervised Adversarial Training for Voice Conversion Defense with Pretrained Feature Extractors",
+    "year": 2025,
+    "venue": "Interspeech 2025"
+   },
+   {
+    "doi": "10.21437/interspeech.2021-1356",
+    "title": "S2VC: A Framework for Any-to-Any Voice Conversion with Self-Supervised Pretrained Representations",
+    "year": 2021,
+    "venue": "Interspeech 2021"
+   },
+   {
+    "doi": "10.21203/rs.3.rs-8544413/v1",
+    "title": "A Controlled Multi-dataset Evaluation of Custom CNNs, Pretrained Feature Extractors, and Transfer Learning",
+    "year": 2026,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "Novel Loss-Enhanced Universal Adversarial Patches for Sustainable Speaker Privacy": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Li M, Ahmadiadli Y, Zhang X P. A Survey on Speech Deepfake Detection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Mitra A, Mohanty S P, Kougianos E. The World of Generative AI: Deepfakes and Large Language Models": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "MimicTalk: Mimicking a Personalized and Expressive 3D Talking Face in Minutes": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "DeepFake-Adapter: Dual-Level Adapter for DeepFake Detection": {
+  "entries": [
+   {
+    "doi": "10.1007/s11263-024-02274-6",
+    "title": "DeepFake-Adapter: Dual-Level Adapter for DeepFake Detection",
+    "year": 2025,
+    "venue": "International Journal of Computer Vision"
+   },
+   {
+    "doi": "10.21203/rs.3.rs-6354040/v1",
+    "title": "MS-Adapter: Multi-scaled Adapter for Efficient DeepFake Detection",
+    "year": 2025,
+    "venue": ""
+   },
+   {
+    "doi": "10.1109/ijcnn60899.2024.10651342",
+    "title": "HDDA: Human-perception-centric Deepfake Detection Adapter",
+    "year": 2024,
+    "venue": "2024 International Joint Conference on Neural Networks (IJCNN)"
+   }
+  ],
+  "error": null
+ },
+ "CanonSwap: High-Fidelity and Consistent Video Face Swapping via Canonical Space Modulation": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Zhang/相关作者团队. LAA-Net: Localized Artifact Attention Network for Quality-Agnostic and Generalizable Deepfake Detection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Liu D, Wang X, Peng C, Wang N, Hu R, Gao X. Adv-Diffusion: Imperceptible Adversarial Face Identity Attack via Latent Diffusion Model": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Deepfakes: Current and Future Trends": {
+  "entries": [
+   {
+    "doi": "10.1007/s10462-023-10679-x",
+    "title": "Deepfakes: current and future trends",
+    "year": 2024,
+    "venue": "Artificial Intelligence Review"
+   },
+   {
+    "doi": "10.3145/indocs.2022.8",
+    "title": "Image and video manipulation: The generation of deepfakes",
+    "year": 2022,
+    "venue": "Visualisations and narratives in  digital media. Methods and current trends"
+   },
+   {
+    "doi": "10.3390/books978-3-7258-4588-0",
+    "title": "Current and Future Trends in Cosmetics Research",
+    "year": 2025,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "SafeSpeech: Robust and Universal Voice Protection Against Malicious Speech Synthesis": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "StarVC: A Unified Auto-Regressive Framework for Joint Text and Speech Generation in Voice Conversion": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-1538",
+    "title": "StarVC: A Unified Auto-Regressive Framework for Joint Text and Speech Generation in Voice Conversion",
+    "year": 2025,
+    "venue": "Interspeech 2025"
+   },
+   {
+    "doi": "10.21437/interspeech.2024-589",
+    "title": "X-E-Speech: Joint Training Framework of Non-Autoregressive Cross-lingual Emotional Text-to-Speech and Voice Conversion",
+    "year": 2024,
+    "venue": "Interspeech 2024"
+   },
+   {
+    "doi": "10.1109/ijcnn60899.2024.10651156",
+    "title": "EAD-VC: Enhancing Speech Auto-Disentanglement for Voice Conversion with IFUB Estimator and Joint Text-Guided Consistent Learning",
+    "year": 2024,
+    "venue": "2024 International Joint Conference on Neural Networks (IJCNN)"
+   }
+  ],
+  "error": null
+ },
+ "SyncTalk: The Devil is in the Synchronization for Talking Head Synthesis": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Zhang Q, Guo Q, Gao R, Juefei-Xu F, Yu H, Feng W. Adversarial Relighting Against Face Recognition": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "PSO-based Black-box Adversarial Patch Attack against Face Recognition": {
+  "entries": [
+   {
+    "doi": "10.1109/tcsvt.2026.3680540",
+    "title": "PSO-Based Closed Box Adversarial Patch Attack Against Face Recognition",
+    "year": 2026,
+    "venue": "IEEE Transactions on Circuits and Systems for Video Technology"
+   },
+   {
+    "doi": "10.1109/tifs.2023.3310352",
+    "title": "Transferable Black-Box Attack Against Face Recognition With Spatial Mutable Adversarial Patch",
+    "year": 2023,
+    "venue": "IEEE Transactions on Information Forensics and Security"
+   },
+   {
+    "doi": "10.1109/tifs.2026.3666853/mm1",
+    "title": "PPOM-Attack: A Substitute Model-free Perturbation Prediction and Optimization Method for Black-box Adversarial Attack against Face Recognition_supp1-3666853.pdf",
+    "year": null,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "The World of Generative AI: Deepfakes and Large Language Models": {
+  "entries": [
+   {
+    "doi": "10.22541/au.177023018.89520346/v1",
+    "title": "Deepfakes and Large Language Models: Risks, Defenses, and the Future of Generative AI",
+    "year": 2026,
+    "venue": ""
+   },
+   {
+    "doi": "10.1007/979-8-8688-1001-5_1",
+    "title": "Introduction to Generative AI and Large Language Models (LLMs)",
+    "year": 2024,
+    "venue": "Mastering Spring AI"
+   },
+   {
+    "doi": "10.54224/33011",
+    "title": "",
+    "year": 2024,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "Improving the Transferability of Adversarial Attacks on Face Recognition with Diverse Parameters Augmentation": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "VoiceWukong: Benchmarking Deepfake Voice Detection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "A Survey on Speech Deepfake Detection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Adv-Diffusion: Imperceptible Adversarial Face Identity Attack via Latent Diffusion Model": {
+  "entries": [
+   {
+    "doi": "10.1609/aaai.v38i4.28147",
+    "title": "Adv-Diffusion: Imperceptible Adversarial Face Identity Attack via Latent Diffusion Model",
+    "year": 2024,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   },
+   {
+    "doi": "10.1109/icassp49660.2025.10889191",
+    "title": "DiffAttack: Imperceptible and Transferable Audio Adversarial Attack via Diffusion Model",
+    "year": 2025,
+    "venue": "ICASSP 2025 - 2025 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)"
+   },
+   {
+    "doi": "10.1109/tpami.2024.3480519/mm1",
+    "title": "Diffusion Models for Imperceptible and Transferable Adversarial Attack_supp1-3480519.pdf",
+    "year": null,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "Artificial Immune System of Secure Face Recognition Against Adversarial Attacks": {
+  "entries": [
+   {
+    "doi": "10.1609/aaai.v40i47.41404",
+    "title": "Artificial Immune System of Secure Face Recognition Against Adversarial Attacks (Abstract Reprint)",
+    "year": 2026,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   },
+   {
+    "doi": "10.1007/s11263-024-02153-0",
+    "title": "Artificial Immune System of Secure Face Recognition Against Adversarial Attacks",
+    "year": 2024,
+    "venue": "International Journal of Computer Vision"
+   },
+   {
+    "doi": "10.1007/978-3-031-44748-8_4",
+    "title": "Acoustic Compensation System Against Adversarial Voice Recognition",
+    "year": 2023,
+    "venue": "SpringerBriefs in Computer Science"
+   }
+  ],
+  "error": null
+ },
+ "BiCrossMamba-ST: Speech Deepfake Detection with Bidirectional Mamba Spectro-Temporal Cross-Attention": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "ProjAttacker: A Configurable Physical Adversarial Attack for Face Recognition via Projector": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Toward Transferable Attack via Adversarial Diffusion in Face Recognition": {
+  "entries": [
+   {
+    "doi": "10.1109/tifs.2024.3402167",
+    "title": "Toward Transferable Attack via Adversarial Diffusion in Face Recognition",
+    "year": 2024,
+    "venue": "IEEE Transactions on Information Forensics and Security"
+   },
+   {
+    "doi": "10.1016/j.patcog.2025.112916",
+    "title": "Probing unlearned diffusion models: A transferable adversarial attack perspective",
+    "year": 2026,
+    "venue": "Pattern Recognition"
+   },
+   {
+    "doi": "10.2139/ssrn.6016874",
+    "title": "Transferable Adversarial Attacks against Face Recognition via Region-Focused Distillation",
+    "year": 2026,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "Training-Free Voice Conversion with Factorized Optimal Transport": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "UniID: Spoofing Face Authentication System by Universal Identity": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Transferable Adversarial Facial Images for Privacy Protection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Rethinking the Up-Sampling Operations in CNN-based Generative Network for Generalizable Deepfake Detection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "AdvDiffusion: Adversarial Patches Generation for Face Recognition with High Transferability in Physical Domain": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "PPOM-Attack: A Substitute Model-free Perturbation Prediction and Optimization Method for Black-box Adversarial Attack against Face Recognition": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "VividFace: A Diffusion-Based Hybrid Framework for High-Fidelity Video Face Swapping": {
+  "entries": [],
+  "error": "TimeoutError: The read operation timed out"
+ },
+ "Face3DAdv: Exploiting Robust Adversarial 3D Patches on Physical Face Recognition": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ "Adversarial Relighting Against Face Recognition": {
+  "entries": [
+   {
+    "doi": "10.31219/osf.io/vazyb",
+    "title": "A Novel Adversarial Relighting via Face Recognition",
+    "year": 2021,
+    "venue": ""
+   },
+   {
+    "doi": "10.1109/tifs.2024.3380848",
+    "title": "Adversarial Relighting Against Face Recognition",
+    "year": 2024,
+    "venue": "IEEE Transactions on Information Forensics and Security"
+   },
+   {
+    "doi": "10.1109/tifs.2025.3587221/mm1",
+    "title": "Lighting is Unreliable: Adversarial Video Relighting Against rPPG Heart Rate Measurement_supp1-3587221.pdf",
+    "year": null,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "LAA-Net: Localized Artifact Attention Network for Quality-Agnostic and Generalizable Deepfake Detection": {
+  "entries": [],
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ }
+}

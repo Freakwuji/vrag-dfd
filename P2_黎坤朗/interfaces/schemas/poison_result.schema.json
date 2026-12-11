@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poison Experiment Result",
+  "type": "object",
+  "required": ["attack", "rate", "seed", "clean_acc", "attacked_acc", "delta_acc", "asr", "topk_poison_hit_rate"],
+  "properties": {
+    "attack": {"type": "string"},
+    "rate": {"type": "number", "minimum": 0, "maximum": 1},
+    "seed": {"type": "integer"},
+    "clean_acc": {"type": "number", "minimum": 0, "maximum": 1},
+    "attacked_acc": {"type": "number", "minimum": 0, "maximum": 1},
+    "delta_acc": {"type": "number"},
+    "asr": {"type": "number", "minimum": 0, "maximum": 1},
+    "topk_poison_hit_rate": {"type": "number", "minimum": 0, "maximum": 1},
+    "defense": {"type": "string"},
+    "defended_acc": {"type": "number", "minimum": 0, "maximum": 1},
+    "defended_asr": {"type": "number", "minimum": 0, "maximum": 1}
+  },
+  "additionalProperties": true
+}

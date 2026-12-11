@@ -1,0 +1,9 @@
+exit=0
+$ # 盲判页加固：实测页面原来没有 localStorage/sessionStorage（人判到一半刷新＝全丢）
+$ # 探针：localStorage 0 处、addEventListener 0 处、卡片 60 张、img 60 个
+$ # 改动：判定自动存 localStorage('b13_judgments_v1')、载入时 restore()、加带确认的「清空重判」
+盲性复核：fkd_id 0 处 / source_video 0 处（仍未泄漏标签与来源视频）
+结构复核：img 60、pick 按钮 180（= 60 × 3）、exportCsv 3 处、node --check exit=0
+逻辑复核（Node 最小 DOM 桩，_restore_test.js）：预置 3 条判定 {#3 假, #5 真, #60 看不出} → 恢复后卡片样式与按钮点亮全部正确；未判的 #1 保持素净；新判 #7 立刻写回；resetAll 清空存储并复位样式 → PASS
+顺带抓到我自己测试桩的一个错：断言用 !== 比较 textContent，而真实 DOM 是字符串、桩里存的是数字——测试自己的类型错误，页面无错。改成 String() 比较后 PASS
+token_guard_status（实查于 14:05）: 10174/500000 0.0545元（14:03 实查值）

@@ -1,0 +1,6 @@
+runs 33
+max_run 6
+adjacent_same_video 0
+n 60
+fake 30
+real 30

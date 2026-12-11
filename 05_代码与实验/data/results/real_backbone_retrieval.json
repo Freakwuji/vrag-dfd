@@ -1,0 +1,58 @@
+{
+  "queries": {
+    "effort": {
+      "shape": [
+        480,
+        1024
+      ],
+      "fake": 240,
+      "real": 240
+    },
+    "clip_l14": {
+      "shape": [
+        480,
+        1024
+      ],
+      "fake": 240,
+      "real": 240
+    }
+  },
+  "cells": [
+    {
+      "top1_acc": 0.7375,
+      "recall_fake": 0.7708333333333334,
+      "recall_real": 0.7041666666666667,
+      "auc": 0.8130902777777778,
+      "query": "effort",
+      "lib": "ffpp_effort",
+      "same_source": true
+    },
+    {
+      "top1_acc": 0.6354166666666666,
+      "recall_fake": 0.8791666666666667,
+      "recall_real": 0.39166666666666666,
+      "auc": 0.8008159722222222,
+      "query": "effort",
+      "lib": "ffpp_clip",
+      "same_source": false
+    },
+    {
+      "top1_acc": 0.5979166666666667,
+      "recall_fake": 0.4125,
+      "recall_real": 0.7833333333333333,
+      "auc": 0.6250694444444445,
+      "query": "clip_l14",
+      "lib": "ffpp_effort",
+      "same_source": false
+    },
+    {
+      "top1_acc": 0.5625,
+      "recall_fake": 0.6416666666666667,
+      "recall_real": 0.48333333333333334,
+      "auc": 0.6205555555555555,
+      "query": "clip_l14",
+      "lib": "ffpp_clip",
+      "same_source": true
+    }
+  ]
+}

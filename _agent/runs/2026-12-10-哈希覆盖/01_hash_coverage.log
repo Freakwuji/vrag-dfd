@@ -1,0 +1,7 @@
+exit=0
+$ # 第 34 轮：运行说明.md 纳入哈希清单后整包逐字节复核
+package_listed 113  zip_entries 115  duplicate_entries 0
+sha256sums_entries 114  byte_mismatch 0
+uncovered_files ['SHA256SUMS.txt']（只允许自指的 SHA256SUMS.txt）
+in_package_committed_commands ledger_add.py verify exit=0; audit_doc_commands.py run exit=0; audit_doc_consistency.py run exit=0
+token_guard_status（实查于 09:06）: 小时窗口读数见会话记录，非累计

@@ -1,0 +1,13 @@
+exit=0
+# 第 71 轮：答辩物料数字溯源（仪器 #55）
+## audit_defense_materials.py selftest exit=0
+== audit_defense_materials 自检 ==
+  [PASS] 正对照：允许集来自口播稿 facts + 台账数值（2989 个键）
+  [PASS] 正对照：盘上四份物料全部可溯源
+  [PASS] 负对照：伪造的 0.9871 / 4321 立刻被判野数字
+  [PASS] 正对照：pptx 抽出 2765 字符（不是空转）
+  [PASS] 负对照：物料缺文件会以「<缺文件>」报出来
+  自检全部通过
+## audit_defense_materials.py run exit=0
+== 答辩物料数字溯源（3 份 md + 1 份 pptx）==
+  —— 有野数字的物料 0 份

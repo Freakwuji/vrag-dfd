@@ -1,0 +1,17 @@
+﻿== build_demo_fixture 自检 ==
+  [PASS] 正对照：3 个样本装配成功，图像与证据齐备
+  [PASS] Type-3 判据里点名了干扰证据 id 与拒绝要求
+  [PASS] 反向对照：链里冒出证据集外的 id 必须抛
+  [PASS] 反向对照：Type-3 没有干扰项 id 时拒绝构造（不许假装有拒绝判据）
+  [PASS] 反向对照：抹掉先验自陈句必须拒绝交付
+  自检 5 条断言全部通过
+exit=0
+
+== demo 输入包已装配（3 个样本）==
+  fcot_cebfb50d  type=1 gold=1 证据=5 干扰项=— 图=OK
+  fcot_f3f017a4  type=2 gold=0 证据=5 干扰项=— 图=OK
+  fcot_48107d17  type=3 gold=1 证据=5 干扰项=fkd_f77dc973 图=OK
+  引用可解析率 1.0000 ｜ 先验自陈率 1.0000 ｜ Type-3 拒绝判据覆盖 1.0000
+  → D:\My World\Study\项目\内容安全实验\课题\07_交付\demo_fixture
+exit=0
+

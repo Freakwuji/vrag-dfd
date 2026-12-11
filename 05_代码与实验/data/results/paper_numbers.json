@@ -1,0 +1,83 @@
+{
+ "h2": {
+  "video_level": {
+   "n": 26880,
+   "value": 0.0
+  },
+  "frame_level": {
+   "n": 31348,
+   "value": 1.0
+  },
+  "delta": {
+   "n": 223919,
+   "value": 1.0
+  }
+ },
+ "h_d3": {
+  "in_domain_sowaiba_fake": {
+   "n": 400,
+   "top1": 0.7875,
+   "top5": 0.99,
+   "null_mean": 0.4996,
+   "null_max": 0.5725,
+   "p": 0.0,
+   "above": true
+  },
+  "cross_celebdf_mirror_test_fake": {
+   "n": 1695,
+   "top1": 0.9581,
+   "top5": 1.0,
+   "null_mean": 0.495,
+   "null_max": 0.682,
+   "p": 0.0,
+   "above": true
+  },
+  "cross_celebdf_mirror_test_real": {
+   "n": 35,
+   "top1": 0.0571,
+   "top5": 0.4857,
+   "null_mean": 0.5086,
+   "null_max": 1.0,
+   "p": 1.0,
+   "above": false
+  },
+  "cross_dfd_deepfakedetection_fake": {
+   "n": 1000,
+   "top1": 0.987,
+   "top5": 1.0,
+   "null_mean": 0.5323,
+   "null_max": 0.751,
+   "p": 0.0,
+   "above": true
+  }
+ },
+ "derived": {
+  "swing": 0.901,
+  "drop_pt_dfd": -19.95,
+  "top5_saturated": false
+ },
+ "da7": {
+  "kept": {
+   "n": 10135,
+   "value": 10135.0
+  },
+  "videos": {
+   "n": 37,
+   "value": 37.0
+  },
+  "balance": {
+   "n": 10135,
+   "value": 0.9837
+  },
+  "conflict": {
+   "n": 15,
+   "value": 15.0
+  }
+ },
+ "audit": {
+  "instruments": 60,
+  "assertions": 598,
+  "trace_files": 319,
+  "frozen_artifacts": 19
+ }
+}

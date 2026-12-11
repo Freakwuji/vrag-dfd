@@ -1,0 +1,30 @@
+{
+ "protocol_id": "data-protocol-v1.2",
+ "created": "2026-12-09",
+ "basis": "official-ffpp",
+ "n_frames": 223919,
+ "counts": {
+  "test": 26880,
+  "train": 138240,
+  "val": 26880,
+  "unmapped": 31919
+ },
+ "asserts": {
+  "test_train_disjoint_frames": true,
+  "train_val_disjoint_frames": true
+ },
+ "leak_audit": {
+  "verdict": "see frame_vs_video_split.py report",
+  "leak": {
+   "n_test": 26880,
+   "leak": 0,
+   "rate": 0.0,
+   "leak_videos": 0,
+   "n_test_videos": 140
+  }
+ },
+ "sha256_16": {
+  "digest": "468e8b925cac8a79",
+  "scope": "canonical-json-minus-this-field"
+ }
+}

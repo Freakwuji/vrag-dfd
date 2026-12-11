@@ -1,0 +1,8 @@
+exit=0
+$ # 三份签字页加「不装 Python 也能核的三处」（件数 / certutil 抽查 / 确认项条数）
+生成器改动：certutil_sha16() + no_env_block()，**生成时自己先跑 certutil 并与台账比对**，对不上拒绝出页
+页内命令逐字符复制执行：certutil -hashfile "D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\splits\split_v1_ffpp.json" SHA256
+certutil exit=0，取到摘要 782e9d1bde339f9d
+docs/g2-signoff.md §1 表行数 18（页里写「应有 18 行」，实测一致：True）
+表首行哈希 782e9d1bde339f9d 与 certutil 实算比对：True
+三页锚点命中 3/3

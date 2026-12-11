@@ -1,0 +1,16 @@
+{
+ "sample_id": "fcot_f3f017a4",
+ "cot_type": 2,
+ "gold_label": 0,
+ "image_rel": "real/real_00304.jpg",
+ "image_abs_win": "D:\\My World\\Study\\项目\\内容安全实验\\数据集\\sowaiba\\real\\real_00304.jpg",
+ "fkd": {
+  "fkd_id": "fkd_bf8f916a",
+  "method": "original",
+  "region": "整帧（原始素材，无伪造操作区域）",
+  "artifact_desc": "方法先验（非目视）：该条目为原始素材，不存在本方法引入的伪造痕迹；但源素材本身是否含其他类型伪造未经核查，不能当作「已验证为真」",
+  "annotation_source": "method-prior-v1",
+  "status": "annotated-prior",
+  "needs_visual_check": true
+ }
+}

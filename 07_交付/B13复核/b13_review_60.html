@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>B13 目视复核 · 60 张（盲判）</title>
+<style>
+ body{font-family:system-ui,"Microsoft YaHei";margin:0;padding:16px;background:#f6f7f9}
+ h1{font-size:18px;margin:0 0 6px} .tip{color:#555;font-size:13px;line-height:1.6;margin-bottom:12px}
+ .bar{position:sticky;top:0;background:#fff;padding:10px;border:1px solid #ddd;border-radius:8px;
+      display:flex;gap:12px;align-items:center;z-index:9;margin-bottom:14px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+ .c{background:#fff;border:1px solid #e2e4e8;border-radius:8px;padding:8px;text-align:center}
+ .c.done1{outline:3px solid #d33} .c.done0{outline:3px solid #2a7} .c.doneu{outline:3px solid #999}
+ .hd{font-weight:700;font-size:13px;color:#333;margin-bottom:6px}
+ img{width:100%;height:190px;object-fit:cover;border-radius:4px;background:#eee}
+ .btns{display:flex;gap:6px;justify-content:center;margin-top:8px}
+ button{padding:5px 10px;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;font-size:13px}
+ button.on{background:#333;color:#fff;border-color:#333}
+ .fake.on{background:#d33;border-color:#d33} .real.on{background:#2a7;border-color:#2a7}
+ progress{width:220px;height:14px}
+ .c.cur{outline:3px solid #2b6cb0;outline-offset:2px;border-radius:6px}
+</style></head><body>
+<h1>B13 目视复核 · 60 张（盲判）</h1>
+<div class="tip">
+逐张看：这张脸是<b>伪造的</b>还是<b>真的</b>？凭眼睛判，不用查任何东西。图看不清就点「看不出」（也是有效结论）。<br>
+判完点右上「导出结果」会下载一个 csv，把它发回即可。<b>本页不显示答案</b>——答案在 key.csv 里，请先别打开。<br>
+<b>判定会自动存在本机浏览器里</b>：刷新、关掉重开都不会丢；只有换浏览器/清缓存/换电脑才会丢——判到一半想换环境，先点「导出结果」存一份。
+</div>
+<div class="bar">
+ <b>已判 <span id="n">0</span>/60</b><span style="margin-left:12px;color:#555">键盘：1=伪造 2=真实 3=看不出，←/→ 换图（判完自动跳下一张）</span>
+ <progress id="p" max="60" value="0"></progress>
+ <button onclick="exportCsv()" style="background:#0a5;color:#fff;border-color:#0a5;font-weight:700">导出结果</button>
+ <span class="tip" style="margin:0">（下载后把 csv 发回；文件名 b13_judgments.csv）</span>
+ <button onclick="resetAll()" style="border-color:#c33;color:#c33">清空重判</button>
+ <span class="tip" style="margin:0" id="save"></span>
+</div>
+<div class="grid">
+  <div class="c" id="c1">
+    <div class="hd">#01</div>
+    <a href="images/01.jpg" target="_blank"><img src="images/01.jpg" loading="lazy" alt="#01"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(1,1,this)">假</button>
+      <button class="real" onclick="pick(1,0,this)">真</button>
+      <button class="uns" onclick="pick(1,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c2">
+    <div class="hd">#02</div>
+    <a href="images/02.jpg" target="_blank"><img src="images/02.jpg" loading="lazy" alt="#02"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(2,1,this)">假</button>
+      <button class="real" onclick="pick(2,0,this)">真</button>
+      <button class="uns" onclick="pick(2,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c3">
+    <div class="hd">#03</div>
+    <a href="images/03.jpg" target="_blank"><img src="images/03.jpg" loading="lazy" alt="#03"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(3,1,this)">假</button>
+      <button class="real" onclick="pick(3,0,this)">真</button>
+      <button class="uns" onclick="pick(3,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c4">
+    <div class="hd">#04</div>
+    <a href="images/04.jpg" target="_blank"><img src="images/04.jpg" loading="lazy" alt="#04"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(4,1,this)">假</button>
+      <button class="real" onclick="pick(4,0,this)">真</button>
+      <button class="uns" onclick="pick(4,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c5">
+    <div class="hd">#05</div>
+    <a href="images/05.jpg" target="_blank"><img src="images/05.jpg" loading="lazy" alt="#05"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(5,1,this)">假</button>
+      <button class="real" onclick="pick(5,0,this)">真</button>
+      <button class="uns" onclick="pick(5,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c6">
+    <div class="hd">#06</div>
+    <a href="images/06.jpg" target="_blank"><img src="images/06.jpg" loading="lazy" alt="#06"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(6,1,this)">假</button>
+      <button class="real" onclick="pick(6,0,this)">真</button>
+      <button class="uns" onclick="pick(6,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c7">
+    <div class="hd">#07</div>
+    <a href="images/07.jpg" target="_blank"><img src="images/07.jpg" loading="lazy" alt="#07"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(7,1,this)">假</button>
+      <button class="real" onclick="pick(7,0,this)">真</button>
+      <button class="uns" onclick="pick(7,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c8">
+    <div class="hd">#08</div>
+    <a href="images/08.jpg" target="_blank"><img src="images/08.jpg" loading="lazy" alt="#08"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(8,1,this)">假</button>
+      <button class="real" onclick="pick(8,0,this)">真</button>
+      <button class="uns" onclick="pick(8,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c9">
+    <div class="hd">#09</div>
+    <a href="images/09.jpg" target="_blank"><img src="images/09.jpg" loading="lazy" alt="#09"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(9,1,this)">假</button>
+      <button class="real" onclick="pick(9,0,this)">真</button>
+      <button class="uns" onclick="pick(9,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c10">
+    <div class="hd">#10</div>
+    <a href="images/10.jpg" target="_blank"><img src="images/10.jpg" loading="lazy" alt="#10"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(10,1,this)">假</button>
+      <button class="real" onclick="pick(10,0,this)">真</button>
+      <button class="uns" onclick="pick(10,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c11">
+    <div class="hd">#11</div>
+    <a href="images/11.jpg" target="_blank"><img src="images/11.jpg" loading="lazy" alt="#11"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(11,1,this)">假</button>
+      <button class="real" onclick="pick(11,0,this)">真</button>
+      <button class="uns" onclick="pick(11,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c12">
+    <div class="hd">#12</div>
+    <a href="images/12.jpg" target="_blank"><img src="images/12.jpg" loading="lazy" alt="#12"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(12,1,this)">假</button>
+      <button class="real" onclick="pick(12,0,this)">真</button>
+      <button class="uns" onclick="pick(12,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c13">
+    <div class="hd">#13</div>
+    <a href="images/13.jpg" target="_blank"><img src="images/13.jpg" loading="lazy" alt="#13"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(13,1,this)">假</button>
+      <button class="real" onclick="pick(13,0,this)">真</button>
+      <button class="uns" onclick="pick(13,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c14">
+    <div class="hd">#14</div>
+    <a href="images/14.jpg" target="_blank"><img src="images/14.jpg" loading="lazy" alt="#14"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(14,1,this)">假</button>
+      <button class="real" onclick="pick(14,0,this)">真</button>
+      <button class="uns" onclick="pick(14,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c15">
+    <div class="hd">#15</div>
+    <a href="images/15.jpg" target="_blank"><img src="images/15.jpg" loading="lazy" alt="#15"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(15,1,this)">假</button>
+      <button class="real" onclick="pick(15,0,this)">真</button>
+      <button class="uns" onclick="pick(15,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c16">
+    <div class="hd">#16</div>
+    <a href="images/16.jpg" target="_blank"><img src="images/16.jpg" loading="lazy" alt="#16"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(16,1,this)">假</button>
+      <button class="real" onclick="pick(16,0,this)">真</button>
+      <button class="uns" onclick="pick(16,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c17">
+    <div class="hd">#17</div>
+    <a href="images/17.jpg" target="_blank"><img src="images/17.jpg" loading="lazy" alt="#17"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(17,1,this)">假</button>
+      <button class="real" onclick="pick(17,0,this)">真</button>
+      <button class="uns" onclick="pick(17,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c18">
+    <div class="hd">#18</div>
+    <a href="images/18.jpg" target="_blank"><img src="images/18.jpg" loading="lazy" alt="#18"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(18,1,this)">假</button>
+      <button class="real" onclick="pick(18,0,this)">真</button>
+      <button class="uns" onclick="pick(18,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c19">
+    <div class="hd">#19</div>
+    <a href="images/19.jpg" target="_blank"><img src="images/19.jpg" loading="lazy" alt="#19"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(19,1,this)">假</button>
+      <button class="real" onclick="pick(19,0,this)">真</button>
+      <button class="uns" onclick="pick(19,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c20">
+    <div class="hd">#20</div>
+    <a href="images/20.jpg" target="_blank"><img src="images/20.jpg" loading="lazy" alt="#20"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(20,1,this)">假</button>
+      <button class="real" onclick="pick(20,0,this)">真</button>
+      <button class="uns" onclick="pick(20,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c21">
+    <div class="hd">#21</div>
+    <a href="images/21.jpg" target="_blank"><img src="images/21.jpg" loading="lazy" alt="#21"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(21,1,this)">假</button>
+      <button class="real" onclick="pick(21,0,this)">真</button>
+      <button class="uns" onclick="pick(21,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c22">
+    <div class="hd">#22</div>
+    <a href="images/22.jpg" target="_blank"><img src="images/22.jpg" loading="lazy" alt="#22"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(22,1,this)">假</button>
+      <button class="real" onclick="pick(22,0,this)">真</button>
+      <button class="uns" onclick="pick(22,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c23">
+    <div class="hd">#23</div>
+    <a href="images/23.jpg" target="_blank"><img src="images/23.jpg" loading="lazy" alt="#23"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(23,1,this)">假</button>
+      <button class="real" onclick="pick(23,0,this)">真</button>
+      <button class="uns" onclick="pick(23,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c24">
+    <div class="hd">#24</div>
+    <a href="images/24.jpg" target="_blank"><img src="images/24.jpg" loading="lazy" alt="#24"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(24,1,this)">假</button>
+      <button class="real" onclick="pick(24,0,this)">真</button>
+      <button class="uns" onclick="pick(24,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c25">
+    <div class="hd">#25</div>
+    <a href="images/25.jpg" target="_blank"><img src="images/25.jpg" loading="lazy" alt="#25"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(25,1,this)">假</button>
+      <button class="real" onclick="pick(25,0,this)">真</button>
+      <button class="uns" onclick="pick(25,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c26">
+    <div class="hd">#26</div>
+    <a href="images/26.jpg" target="_blank"><img src="images/26.jpg" loading="lazy" alt="#26"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(26,1,this)">假</button>
+      <button class="real" onclick="pick(26,0,this)">真</button>
+      <button class="uns" onclick="pick(26,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c27">
+    <div class="hd">#27</div>
+    <a href="images/27.jpg" target="_blank"><img src="images/27.jpg" loading="lazy" alt="#27"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(27,1,this)">假</button>
+      <button class="real" onclick="pick(27,0,this)">真</button>
+      <button class="uns" onclick="pick(27,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c28">
+    <div class="hd">#28</div>
+    <a href="images/28.jpg" target="_blank"><img src="images/28.jpg" loading="lazy" alt="#28"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(28,1,this)">假</button>
+      <button class="real" onclick="pick(28,0,this)">真</button>
+      <button class="uns" onclick="pick(28,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c29">
+    <div class="hd">#29</div>
+    <a href="images/29.jpg" target="_blank"><img src="images/29.jpg" loading="lazy" alt="#29"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(29,1,this)">假</button>
+      <button class="real" onclick="pick(29,0,this)">真</button>
+      <button class="uns" onclick="pick(29,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c30">
+    <div class="hd">#30</div>
+    <a href="images/30.jpg" target="_blank"><img src="images/30.jpg" loading="lazy" alt="#30"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(30,1,this)">假</button>
+      <button class="real" onclick="pick(30,0,this)">真</button>
+      <button class="uns" onclick="pick(30,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c31">
+    <div class="hd">#31</div>
+    <a href="images/31.jpg" target="_blank"><img src="images/31.jpg" loading="lazy" alt="#31"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(31,1,this)">假</button>
+      <button class="real" onclick="pick(31,0,this)">真</button>
+      <button class="uns" onclick="pick(31,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c32">
+    <div class="hd">#32</div>
+    <a href="images/32.jpg" target="_blank"><img src="images/32.jpg" loading="lazy" alt="#32"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(32,1,this)">假</button>
+      <button class="real" onclick="pick(32,0,this)">真</button>
+      <button class="uns" onclick="pick(32,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c33">
+    <div class="hd">#33</div>
+    <a href="images/33.jpg" target="_blank"><img src="images/33.jpg" loading="lazy" alt="#33"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(33,1,this)">假</button>
+      <button class="real" onclick="pick(33,0,this)">真</button>
+      <button class="uns" onclick="pick(33,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c34">
+    <div class="hd">#34</div>
+    <a href="images/34.jpg" target="_blank"><img src="images/34.jpg" loading="lazy" alt="#34"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(34,1,this)">假</button>
+      <button class="real" onclick="pick(34,0,this)">真</button>
+      <button class="uns" onclick="pick(34,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c35">
+    <div class="hd">#35</div>
+    <a href="images/35.jpg" target="_blank"><img src="images/35.jpg" loading="lazy" alt="#35"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(35,1,this)">假</button>
+      <button class="real" onclick="pick(35,0,this)">真</button>
+      <button class="uns" onclick="pick(35,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c36">
+    <div class="hd">#36</div>
+    <a href="images/36.jpg" target="_blank"><img src="images/36.jpg" loading="lazy" alt="#36"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(36,1,this)">假</button>
+      <button class="real" onclick="pick(36,0,this)">真</button>
+      <button class="uns" onclick="pick(36,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c37">
+    <div class="hd">#37</div>
+    <a href="images/37.jpg" target="_blank"><img src="images/37.jpg" loading="lazy" alt="#37"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(37,1,this)">假</button>
+      <button class="real" onclick="pick(37,0,this)">真</button>
+      <button class="uns" onclick="pick(37,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c38">
+    <div class="hd">#38</div>
+    <a href="images/38.jpg" target="_blank"><img src="images/38.jpg" loading="lazy" alt="#38"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(38,1,this)">假</button>
+      <button class="real" onclick="pick(38,0,this)">真</button>
+      <button class="uns" onclick="pick(38,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c39">
+    <div class="hd">#39</div>
+    <a href="images/39.jpg" target="_blank"><img src="images/39.jpg" loading="lazy" alt="#39"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(39,1,this)">假</button>
+      <button class="real" onclick="pick(39,0,this)">真</button>
+      <button class="uns" onclick="pick(39,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c40">
+    <div class="hd">#40</div>
+    <a href="images/40.jpg" target="_blank"><img src="images/40.jpg" loading="lazy" alt="#40"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(40,1,this)">假</button>
+      <button class="real" onclick="pick(40,0,this)">真</button>
+      <button class="uns" onclick="pick(40,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c41">
+    <div class="hd">#41</div>
+    <a href="images/41.jpg" target="_blank"><img src="images/41.jpg" loading="lazy" alt="#41"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(41,1,this)">假</button>
+      <button class="real" onclick="pick(41,0,this)">真</button>
+      <button class="uns" onclick="pick(41,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c42">
+    <div class="hd">#42</div>
+    <a href="images/42.jpg" target="_blank"><img src="images/42.jpg" loading="lazy" alt="#42"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(42,1,this)">假</button>
+      <button class="real" onclick="pick(42,0,this)">真</button>
+      <button class="uns" onclick="pick(42,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c43">
+    <div class="hd">#43</div>
+    <a href="images/43.jpg" target="_blank"><img src="images/43.jpg" loading="lazy" alt="#43"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(43,1,this)">假</button>
+      <button class="real" onclick="pick(43,0,this)">真</button>
+      <button class="uns" onclick="pick(43,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c44">
+    <div class="hd">#44</div>
+    <a href="images/44.jpg" target="_blank"><img src="images/44.jpg" loading="lazy" alt="#44"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(44,1,this)">假</button>
+      <button class="real" onclick="pick(44,0,this)">真</button>
+      <button class="uns" onclick="pick(44,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c45">
+    <div class="hd">#45</div>
+    <a href="images/45.jpg" target="_blank"><img src="images/45.jpg" loading="lazy" alt="#45"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(45,1,this)">假</button>
+      <button class="real" onclick="pick(45,0,this)">真</button>
+      <button class="uns" onclick="pick(45,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c46">
+    <div class="hd">#46</div>
+    <a href="images/46.jpg" target="_blank"><img src="images/46.jpg" loading="lazy" alt="#46"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(46,1,this)">假</button>
+      <button class="real" onclick="pick(46,0,this)">真</button>
+      <button class="uns" onclick="pick(46,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c47">
+    <div class="hd">#47</div>
+    <a href="images/47.jpg" target="_blank"><img src="images/47.jpg" loading="lazy" alt="#47"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(47,1,this)">假</button>
+      <button class="real" onclick="pick(47,0,this)">真</button>
+      <button class="uns" onclick="pick(47,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c48">
+    <div class="hd">#48</div>
+    <a href="images/48.jpg" target="_blank"><img src="images/48.jpg" loading="lazy" alt="#48"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(48,1,this)">假</button>
+      <button class="real" onclick="pick(48,0,this)">真</button>
+      <button class="uns" onclick="pick(48,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c49">
+    <div class="hd">#49</div>
+    <a href="images/49.jpg" target="_blank"><img src="images/49.jpg" loading="lazy" alt="#49"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(49,1,this)">假</button>
+      <button class="real" onclick="pick(49,0,this)">真</button>
+      <button class="uns" onclick="pick(49,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c50">
+    <div class="hd">#50</div>
+    <a href="images/50.jpg" target="_blank"><img src="images/50.jpg" loading="lazy" alt="#50"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(50,1,this)">假</button>
+      <button class="real" onclick="pick(50,0,this)">真</button>
+      <button class="uns" onclick="pick(50,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c51">
+    <div class="hd">#51</div>
+    <a href="images/51.jpg" target="_blank"><img src="images/51.jpg" loading="lazy" alt="#51"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(51,1,this)">假</button>
+      <button class="real" onclick="pick(51,0,this)">真</button>
+      <button class="uns" onclick="pick(51,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c52">
+    <div class="hd">#52</div>
+    <a href="images/52.jpg" target="_blank"><img src="images/52.jpg" loading="lazy" alt="#52"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(52,1,this)">假</button>
+      <button class="real" onclick="pick(52,0,this)">真</button>
+      <button class="uns" onclick="pick(52,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c53">
+    <div class="hd">#53</div>
+    <a href="images/53.jpg" target="_blank"><img src="images/53.jpg" loading="lazy" alt="#53"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(53,1,this)">假</button>
+      <button class="real" onclick="pick(53,0,this)">真</button>
+      <button class="uns" onclick="pick(53,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c54">
+    <div class="hd">#54</div>
+    <a href="images/54.jpg" target="_blank"><img src="images/54.jpg" loading="lazy" alt="#54"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(54,1,this)">假</button>
+      <button class="real" onclick="pick(54,0,this)">真</button>
+      <button class="uns" onclick="pick(54,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c55">
+    <div class="hd">#55</div>
+    <a href="images/55.jpg" target="_blank"><img src="images/55.jpg" loading="lazy" alt="#55"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(55,1,this)">假</button>
+      <button class="real" onclick="pick(55,0,this)">真</button>
+      <button class="uns" onclick="pick(55,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c56">
+    <div class="hd">#56</div>
+    <a href="images/56.jpg" target="_blank"><img src="images/56.jpg" loading="lazy" alt="#56"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(56,1,this)">假</button>
+      <button class="real" onclick="pick(56,0,this)">真</button>
+      <button class="uns" onclick="pick(56,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c57">
+    <div class="hd">#57</div>
+    <a href="images/57.jpg" target="_blank"><img src="images/57.jpg" loading="lazy" alt="#57"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(57,1,this)">假</button>
+      <button class="real" onclick="pick(57,0,this)">真</button>
+      <button class="uns" onclick="pick(57,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c58">
+    <div class="hd">#58</div>
+    <a href="images/58.jpg" target="_blank"><img src="images/58.jpg" loading="lazy" alt="#58"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(58,1,this)">假</button>
+      <button class="real" onclick="pick(58,0,this)">真</button>
+      <button class="uns" onclick="pick(58,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c59">
+    <div class="hd">#59</div>
+    <a href="images/59.jpg" target="_blank"><img src="images/59.jpg" loading="lazy" alt="#59"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(59,1,this)">假</button>
+      <button class="real" onclick="pick(59,0,this)">真</button>
+      <button class="uns" onclick="pick(59,-1,this)">看不出</button>
+    </div>
+  </div>
+  <div class="c" id="c60">
+    <div class="hd">#60</div>
+    <a href="images/60.jpg" target="_blank"><img src="images/60.jpg" loading="lazy" alt="#60"></a>
+    <div class="btns">
+      <button class="fake" onclick="pick(60,1,this)">假</button>
+      <button class="real" onclick="pick(60,0,this)">真</button>
+      <button class="uns" onclick="pick(60,-1,this)">看不出</button>
+    </div>
+  </div>
+</div>
+<script>
+const KIT='434f1fa071bd';
+const KEY='b13_judgments_v1:'+KIT;
+const ans = (()=>{ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } })();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(ans)); }catch(e){} }
+function paint(){ const n=Object.keys(ans).length;
+  document.getElementById('n').textContent=n; document.getElementById('p').value=n;
+  const el=document.getElementById('save');
+  if(el) el.textContent = n? '（已自动保存 '+n+' 条）' : '';
+}
+function restore(){
+  for(const k in ans){
+    const i=+k, v=ans[k];
+    const card=document.getElementById('c'+i); if(!card) continue;
+    card.className='c '+(v===1?'done1':v===0?'done0':'doneu');
+    const btn=[...card.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').indexOf('pick('+i+','+v+',')===0);
+    if(btn) btn.classList.add('on');
+  }
+  paint();
+}
+function resetAll(){
+  if(!confirm('确定清空全部判定？清空后不可恢复（已导出的 csv 不受影响）。')) return;
+  for(const k in ans) delete ans[k];
+  save();
+  document.querySelectorAll('.c').forEach(c=>{ c.className='c'; c.querySelectorAll('button').forEach(b=>b.classList.remove('on')); });
+  paint();
+}
+function pick(i,v,btn){
+  ans[i]=v;
+  const card=document.getElementById('c'+i);
+  card.className='c '+(v===1?'done1':v===0?'done0':'doneu');
+  [...card.querySelectorAll('button')].forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  save();
+  paint();
+  if(Object.keys(ans).length===60){
+    setTimeout(()=>{ if(confirm('60 张都判完了，现在导出结果？')) exportCsv(); },200);
+  }
+}
+let cur=1;
+function firstUnjudged(){ for(let i=1;i<=60;i++){ if(ans[i]===undefined) return i; } return 0; }
+function markCur(scroll){
+  document.querySelectorAll('.c').forEach(c=>c.classList.remove('cur'));
+  if(!cur) return;
+  const card=document.getElementById('c'+cur); if(!card) return;
+  card.classList.add('cur');
+  if(scroll && card.scrollIntoView) card.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function setCur(i){ if(i<1)i=1; if(i>60)i=60; cur=i; markCur(true); }
+function press(v){
+  const i=cur||firstUnjudged(); if(!i) return;
+  const card=document.getElementById('c'+i); if(!card) return;
+  const target=[...card.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').indexOf('pick('+i+','+v+',')===0);
+  if(target) pick(i,v,target); else { ans[i]=v; save(); paint(); }
+  for(let k=i+1;k<=60;k++){ if(ans[k]===undefined){ cur=k; markCur(true); return; } }
+  const f=firstUnjudged(); cur=f||i; markCur(true);
+}
+function exportCsv(){
+  let out='index,is_fake,kit_hash
+';
+  for(let i=1;i<=60;i++) out+=i+','+(ans[i]===undefined?'':ans[i])+','+KIT+'
+';
+  const blob=new Blob([out],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='b13_judgments.csv'; a.click();
+}
+document.addEventListener('keydown',e=>{
+  const tag=(e.target&&e.target.tagName)||'';
+  if(tag==='INPUT'||tag==='TEXTAREA') return;
+  const k=e.key;
+  if(k==='1'||k==='j'){ press(1); e.preventDefault(); }
+  else if(k==='2'||k==='k'){ press(0); e.preventDefault(); }
+  else if(k==='3'||k==='u'){ press(-1); e.preventDefault(); }
+  else if(k==='ArrowRight'||k==='ArrowDown'){ setCur((cur||1)+1); e.preventDefault(); }
+  else if(k==='ArrowLeft'||k==='ArrowUp'){ setCur((cur||1)-1); e.preventDefault(); }
+});
+restore();
+cur=firstUnjudged()||1; markCur(false);
+</script></body></html>

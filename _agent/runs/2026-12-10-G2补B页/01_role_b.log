@@ -1,0 +1,13 @@
+exit=0
+$ # G2 会签要 4/4，但签字目录只有 A/C/D 三份——B 从未被给过签字页
+$ python render_g2_signoff.py split
+生成器 ROLES 新增 04_B_检索重排.md（确认项落在 B 自己的域：检索骨干 CLIP ViT-B/32、6 维特征族 + Blocknorm 归一化口径、H-D3 判据不得与 H-D2 泄漏混谈）
+verify 命令：python retrieval_features.py selftest / python render_g2_signoff.py verify
+两条命令在出页前已被 check_commands() 实测跑过（跑不通不出页）
+目录现有：01_A_训练推理.md、02_C_评测写作.md、03_D_系统交付.md、04_B_检索重排.md
+
+【自检连带修了两处硬编码】加第 4 个角色后 selfcheck 立刻红：
+  render_g2_signoff.py:301  assert len(pages) == len(ROLES) == 3  →  改成 len(pages) == len(ROLES) >= 3
+  render_g2_signoff.py:312  打印串里写死「3 份个人签字页」           →  改成 %d 由 len(pages) 现算
+  改第二处时把格式参数改漏了（两个 %d 只给了一个实参），selfcheck 又红一次——**改打印串也是改代码，必须重跑自检**。
+  最终：render_g2_signoff selftest 全过（打印「4 份个人签字页，12 条确认项」）、selfcheck 失败仪器 0、包 134/134、trace 一致、gate 失败步数 0。

@@ -1,0 +1,6 @@
+exit=0
+# 冷目录解压源码包 → 8 条命令 + redeliver render
+selfcheck.py exit=0 / make_trace.py exit=0 / ledger_add.py exit=0 / paper_numbers.py exit=0
+run_gate.py exit=0 / render_review_disposition.py exit=0 / build_evidence_index.py exit=0 / audit_deck_numbers.py exit=0
+redeliver.py render exit=2（只差宿主转 pdf，属预期）｜越界写盘路径 0 条｜真机未被写
+== 冷启动 8/8 命令 exit=0 ｜越界 0 ｜真机未被写 ｜ exit=2 属预期 → 通过 ==

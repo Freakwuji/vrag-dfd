@@ -1,0 +1,21 @@
+exit=0
+$ # 冷启动演练：cwd = Program Practise（新会话所在树），只读接管卡，命令逐条原样执行
+
+【首跑 0/5】抓到两个真错：
+  1) `cd 05_代码与实验/data` → 目录不存在（卡按课题根写相对路径，新会话 cwd 在 Program Practise）
+  2) `python ledger_add.py verify        # 期望「全部通过」` → argparse: unrecognized arguments: # 期望「全部通过」
+     `python make_trace.py --verify # 期望全量通过` → argparse: invalid choice: '#'
+     **行尾注释在复制粘贴时就是参数**
+
+【改完复跑 3/5】剩下两条红的是 `run_gate --strict` 与 `make_trace --verify`——
+  原因不是卡，是**排序**：接管卡本身在 `docs/trace.md` 的覆盖范围内，我刚改了卡，
+  所以 `make_trace --verify` 必然报「内容已变」，gate 跟着红。
+  → **改卡之后先 `make_trace.py` 再跑门**（新会话没改过卡，不会遇到这条）。
+
+【trace 重建后】5 条命令：第一遍 5 条 exit=0，第二遍 5 条 exit=0（可重复）
+
+三条教训：
+  (dd) 交接文档里的命令必须能逐字符复制执行（禁行尾注释、禁相对路径、禁进阶占位符）；
+  (de) 交接卡在 trace 覆盖内 → 改卡后重建 trace 再跑门；
+  (df) 冷启动演练要**换 cwd** 且**照抄**，否则写的人永远发现不了这两类错。
+token_guard_status（实查于 13:20）: 见本轮会话记录（已实查后写入）

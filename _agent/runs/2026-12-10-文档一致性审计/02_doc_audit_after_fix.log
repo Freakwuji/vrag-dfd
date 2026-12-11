@@ -1,0 +1,8 @@
+== 文档一致性审计 ==
+  事实：仪器 30 ｜ 台账 222 行 ｜ 冻结 18 ｜ trace 139 文件
+  扫描 8 个文件，13 处计数声明，一致率 0.6923；陈旧否定句 0 处
+   [计数不符] PROJECT.md:51 instruments 声称 20（应 30）：`run_gate.py --strict` 连跑 5 次 exit=0，`selfcheck.py` 连跑 5 次失败
+   [计数不符] PROJECT.md:51 trace_files 声称 102（应 139）：`run_gate.py --strict` 连跑 5 次 exit=0，`selfcheck.py` 连跑 5 次失败
+   [计数不符] PROJECT.md:74 ledger_rows 声称 119（应 222）：台账 119 行 / 12 冻结；新增 25 行（13 配置口径三件套 + 能量份额 3 行 + 派生量 2 行 + 3
+   [计数不符] PROJECT.md:86 trace_files 声称 150（应 139）：- **记账顺序固定为「先 make_trace，再写 PROJECT/PROGRESS 里的计数」**（第 20 轮定
+exit=0

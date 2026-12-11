@@ -1,0 +1,6 @@
+exit=0
+# gate/selfcheck/consistency/redeliver
+G3 汇总：失败步数 = 0；失败仪器数 = 0（43 件）
+一致性 20 处计数声明 1.0000；哈希 119 处不符 0
+redeliver verify：全绿（脚本 3 步 + pdf 2 份）
+包内清单承诺 773 个文件，逐字节 773，完整性 1.0000｜.py 71｜台账 354｜冻结 18

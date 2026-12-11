@@ -1,0 +1,17 @@
+exit=0
+# run exit=0 ｜ selftest exit=0
+== FKD manifest 已生成 ==
+→ D:\My World\Study\项目\内容安全实验\课题\knowledge_base\manifest.json 4821 B
+  ffpp_effort  条目 16751 ｜标签 {'FF-DF': 2094, 'FF-F2F': 2088, 'FF-FS': 2096, 'FF-NT': 2097, 'FF-real': 8376} ｜源 1397 ｜注解非空 16751 ｜路径 绝对/相对 0/16751 ｜索引 68612141 B
+  ffpp_clip    条目 16751 ｜标签 {'FF-DF': 2094, 'FF-F2F': 2088, 'FF-FS': 2096, 'FF-NT': 2097, 'FF-real': 8376} ｜源 1397 ｜注解非空 16751 ｜路径 绝对/相对 16751/0 ｜索引 68612141 B
+  ffpp_effort  与测试集：路径重叠 0 ｜源重叠 0
+  ffpp_clip    与测试集：路径重叠 0 ｜源重叠 0
+  测试集 480 帧 ｜标签 {'FF-DF': 60, 'FF-F2F': 60, 'FF-FS': 60, 'FF-NT': 60, 'FF-real': 240} ｜video_id 已填 0
+  两库路径集合差异 16752 条（已写进 caveats）
+
+== FKD manifest 自检 ==
+  [PASS] 幂等：连算两次逐字节相同
+  [PASS] 盘上 manifest.json 与现算逐字段一致
+  [PASS] 负对照：翻一个比特 → 哈希变（2e1e7114952ca59b ≠ eb61bd3cc34be046）
+  [PASS] 条目数/标签和/真假和自洽，两库与测试集重叠均为 0
+  自检全部通过

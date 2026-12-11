@@ -1,0 +1,31 @@
+{
+  "features": {
+    "shape": [
+      480,
+      1024
+    ],
+    "seconds": 184.8
+  },
+  "metrics": [
+    {
+      "lib": "ffpp_effort",
+      "top1_acc": 0.7375,
+      "top1_recall_fake": 0.7708333333333334,
+      "top1_recall_real": 0.7041666666666667,
+      "top5_acc": 0.7625,
+      "top5_recall_fake": 0.7375,
+      "top5_recall_real": 0.7875,
+      "auc": 0.8130902777777778
+    },
+    {
+      "lib": "ffpp_clip",
+      "top1_acc": 0.6354166666666666,
+      "top1_recall_fake": 0.8791666666666667,
+      "top1_recall_real": 0.39166666666666666,
+      "top5_acc": 0.6854166666666667,
+      "top5_recall_fake": 0.8666666666666667,
+      "top5_recall_real": 0.5041666666666667,
+      "auc": 0.8008159722222222
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+ "n_audited": 12,
+ "n_fake": 6,
+ "n_real": 6,
+ "fake_any_detect_rate": 0.3333,
+ "fake_ci": [
+  0.0968,
+  0.7
+ ],
+ "real_false_alarm_rate": 0.0,
+ "real_ci": [
+  0.0,
+  0.3903
+ ],
+ "fisher_one_sided_p": 0.2273,
+ "significant": false,
+ "per_artifact": {
+  "A": {
+   "fake_seen": 2,
+   "fake_n": 6,
+   "real_seen": 0,
+   "real_n": 6,
+   "undocumented_rate": 0.6666666666666667,
+   "verdict": "目视可见（低灵敏）"
+  },
+  "B": {
+   "fake_seen": 2,
+   "fake_n": 6,
+   "real_seen": 0,
+   "real_n": 6,
+   "undocumented_rate": 0.6666666666666667,
+   "verdict": "目视可见（低灵敏）"
+  },
+  "C": {
+   "fake_seen": 0,
+   "fake_n": 6,
+   "real_seen": 0,
+   "real_n": 6,
+   "undocumented_rate": 1.0,
+   "verdict": "不可验证（目视通道在本数据上从未观察到，含真实侧）"
+  }
+ },
+ "visual_confirmed_ids": [
+  "fkd_be60c266",
+  "fkd_71dd9cb8"
+ ],
+ "n_visual_confirmed": 2,
+ "prior_artifacts": [
+  "A",
+  "B",
+  "C"
+ ],
+ "min_seen": 2,
+ "prompt_sha16": "d141f43d2ece8fba",
+ "verdict_text": "方向正确但**不显著**（Fisher 单侧 p=0.2273 ≥ 0.05）：假阳率 0.0000（0.0000–0.3903），fake 侧任一伪影检出率 0.3333（95% Wilson CI 0.0968–0.7000，n=6）。按硬约束 #4，这不写成『目视验证通过』，也不写成『先验被推翻』——而是：目视通道在本数据上有方向、灵敏度低、样本不足。"
+}

@@ -1,0 +1,7 @@
+exit=0
+1 # 把「包能自己站住」写进交付入口 README，并核「入口说的五条 = 报告说的五条 = 台账实测的那五条」
+README 新增小节：解到全新空目录跑 selfcheck → make_trace --verify → ledger_add verify → paper_numbers → run_gate，
+  写明 2026-12-10 15:33 实测五条全 exit=0，并写清这是补了四轮才做到的，以及「完整性 1.0000 只说明我列的都在」这条教训；
+  同时写明唯一例外：trace 登记的 9 个 ../数据集/… 外部指针随数据集走、包内单独提示不计错。
+三处一致核验：README 五条 5｜报告 §七 五条 5｜台账 cold_repro_pass_rate=1.0（n=5）
+结论：一致，入口不再是空头承诺

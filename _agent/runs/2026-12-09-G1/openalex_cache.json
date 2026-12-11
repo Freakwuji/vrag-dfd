@@ -1,0 +1,2019 @@
+{
+ "Cross-Domain Fake News Detection based on Dual-Granularity Adversarial Training": {
+  "entries": [
+   {
+    "doi": "10.1145/3459637.3482139",
+    "arxiv": "2201.00987",
+    "title": "MDFEND: Multi-domain Fake News Detection",
+    "year": 2021,
+    "venue": "ACM International Conference on Information and Knowledge Management (CIKM)"
+   },
+   {
+    "doi": "10.1109/tkde.2024.3390431",
+    "arxiv": "2304.12888",
+    "title": "Out-of-Distribution Evidence-Aware Fake News Detection via Dual Adversarial Debiasing",
+    "year": 2024,
+    "venue": "IEEE Transactions on Knowledge and Data Engineering"
+   },
+   {
+    "doi": "10.1145/3485447.3512258",
+    "arxiv": "2202.08159",
+    "title": "Domain Adaptive Fake News Detection via Reinforcement Learning",
+    "year": 2022,
+    "venue": "International World Wide Web Conference (WWW)"
+   }
+  ],
+  "error": null
+ },
+ "M4GT-Bench: Evaluation Benchmark for Black-Box Machine-Generated Text Detection": {
+  "entries": [
+   {
+    "doi": "10.18653/v1/2024.acl-long.218",
+    "arxiv": "2402.11175",
+    "title": "M4GT-Bench: Evaluation Benchmark for Black-Box Machine-Generated Text Detection",
+    "year": 2024,
+    "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting"
+   },
+   {
+    "doi": "10.48550/arxiv.2601.04633",
+    "arxiv": "2601.04633",
+    "title": "MAGA-Bench: Machine-Augment-Generated Text via Alignment Detection Benchmark",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.18653/v1/2025.acl-long.36",
+    "arxiv": "2406.12549",
+    "title": "MultiSocial: Multilingual Benchmark of Machine-Generated Text Detection of Social-Media Texts",
+    "year": 2025,
+    "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting"
+   }
+  ],
+  "error": null
+ },
+ "BiScope: AI-generated Text Detection by Checking Memorization of Preceding Tokens": {
+  "entries": [
+   {
+    "doi": "10.52202/079017-3307",
+    "arxiv": "",
+    "title": "BiScope: AI-generated Text Detection by Checking Memorization of Preceding Tokens",
+    "year": 2024,
+    "venue": "neural information processing systems"
+   },
+   {
+    "doi": "10.48550/arxiv.2509.18880",
+    "arxiv": "2509.18880",
+    "title": "Diversity Boosts AI-Generated Text Detection",
+    "year": 2026,
+    "venue": "Transactions on machine learning research"
+   },
+   {
+    "doi": "10.18653/v1/2026.acl-long.1211",
+    "arxiv": "2603.24981",
+    "title": "Exons-Detect: Identifying and Amplifying Exonic Tokens via Hidden-State Discrepancy for Robust AI-Generated Text Detection",
+    "year": 2026,
+    "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting"
+   }
+  ],
+  "error": null
+ },
+ "DPIC: Decoupling Prompt and Intrinsic Characteristics for LLM Generated Text Detection": {
+  "entries": [
+   {
+    "doi": "10.52202/079017-0516",
+    "arxiv": "2305.12519",
+    "title": "DPIC: Decoupling Prompt and Intrinsic Characteristics for LLM Generated Text Detection",
+    "year": 2024,
+    "venue": "neural information processing systems"
+   },
+   {
+    "doi": "10.52202/085713-2980",
+    "arxiv": "2510.01268",
+    "title": "AdaDetectGPT: Adaptive Detection of LLM-Generated Text with Statistical Guarantees",
+    "year": 2025,
+    "venue": "neural information processing systems"
+   },
+   {
+    "doi": "10.48550/arxiv.2510.20810",
+    "arxiv": "2510.20810",
+    "title": "On the Detectability of LLM-Generated Text: What Exactly Is LLM-Generated Text?",
+    "year": 2025,
+    "venue": "arXiv"
+   }
+  ],
+  "error": null
+ },
+ "Who Wrote This? The Key to Zero-Shot LLM-Generated Text Detection Is GECScore": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2405.04286",
+    "arxiv": "2405.04286",
+    "title": "Who Wrote This? The Key to Zero-Shot LLM-Generated Text Detection Is GECScore",
+    "year": 2024,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.18653/v1/2025.emnlp-main.971",
+    "arxiv": "2506.06705",
+    "title": "DivScore: Zero-Shot Detection of LLM-Generated Text in Specialized Domains",
+    "year": 2025,
+    "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)"
+   },
+   {
+    "doi": "10.3390/informatics13040062",
+    "arxiv": "",
+    "title": "Collaborative Multi-Agent Method for Zero-Shot LLM-Generated Text Detection",
+    "year": 2026,
+    "venue": "Informatics"
+   }
+  ],
+  "error": null
+ },
+ "Machine-generated text detection prevents language model collapse": {
+  "entries": [
+   {
+    "doi": "10.18653/v1/2025.emnlp-main.1506",
+    "arxiv": "",
+    "title": "Machine-generated text detection prevents language model collapse",
+    "year": 2025,
+    "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)"
+   },
+   {
+    "doi": "10.48448/5zzs-9w29",
+    "arxiv": "",
+    "title": "Machine-generated text detection prevents language model collapse",
+    "year": 2025,
+    "venue": "Underline Science Inc."
+   },
+   {
+    "doi": "10.1109/access.2023.3294090",
+    "arxiv": "2210.07321",
+    "title": "Machine-Generated Text: A Comprehensive Survey of Threat Models and Detection Methods",
+    "year": 2023,
+    "venue": "IEEE Access"
+   }
+  ],
+  "error": null
+ },
+ "MGT-Prism: Enhancing Domain Generalization for Machine-Generated Text Detection via Spectral Alignment": {
+  "entries": [
+   {
+    "doi": "10.1609/aaai.v40i38.40485",
+    "arxiv": "",
+    "title": "MGT-Prism: Enhancing Domain Generalization for Machine-Generated Text Detection via Spectral Alignment",
+    "year": 2026,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   },
+   {
+    "doi": "10.48448/m66g-z977",
+    "arxiv": "",
+    "title": "MGT-Prism: Enhancing Domain Generalization for Machine-Generated Text Detection via Spectral Alignment",
+    "year": 2026,
+    "venue": "Underline Science Inc."
+   },
+   {
+    "doi": "",
+    "arxiv": "",
+    "title": "Learning From Dictionary: Enhancing Robustness of Machine-Generated Text Detection in Zero-Shot Language via Adversarial Training",
+    "year": 2026,
+    "venue": "International Conference on Learning Representations"
+   }
+  ],
+  "error": null
+ },
+ "COLD-Attack: Jailbreaking LLMs with Stealthiness and Controllability": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2402.08679",
+    "arxiv": "2402.08679",
+    "title": "COLD-Attack: Jailbreaking LLMs with Stealthiness and Controllability",
+    "year": 2024,
+    "venue": "International Conference on Machine Learning"
+   },
+   {
+    "doi": "10.18653/v1/2025.acl-long.1045",
+    "arxiv": "2402.05668",
+    "title": "JailbreakRadar: Comprehensive Assessment of Jailbreak Attacks Against LLMs",
+    "year": 2025,
+    "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting"
+   },
+   {
+    "doi": "10.52202/079017-1012",
+    "arxiv": "2406.09324",
+    "title": "Bag of Tricks: Benchmarking of Jailbreak Attacks on LLMs",
+    "year": 2024,
+    "venue": "neural information processing systems"
+   }
+  ],
+  "error": null
+ },
+ "JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models": {
+  "entries": [
+   {
+    "doi": "10.52202/079017-1745",
+    "arxiv": "2404.01318",
+    "title": "JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models",
+    "year": 2024,
+    "venue": "neural information processing systems"
+   },
+   {
+    "doi": "10.18653/v1/2026.acl-long.1259",
+    "arxiv": "2505.15406",
+    "title": "Audio Jailbreak: An Open Comprehensive Benchmark for Jailbreaking Large Audio-Language Models",
+    "year": 2026,
+    "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting"
+   },
+   {
+    "doi": "10.52202/079017-1270",
+    "arxiv": "2401.17263",
+    "title": "Robust Prompt Optimization for Defending Language Models Against Jailbreaking Attacks",
+    "year": 2024,
+    "venue": "neural information processing systems"
+   }
+  ],
+  "error": null
+ },
+ "Can Indirect Prompt Injection Attacks Be Detected and Removed?": {
+  "entries": [
+   {
+    "doi": "10.18653/v1/2025.acl-long.890",
+    "arxiv": "2502.16580",
+    "title": "Can Indirect Prompt Injection Attacks Be Detected and Removed?",
+    "year": 2025,
+    "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting"
+   },
+   {
+    "doi": "10.48550/arxiv.2403.14720",
+    "arxiv": "2403.14720",
+    "title": "Defending Against Indirect Prompt Injection Attacks With Spotlighting",
+    "year": 2025,
+    "venue": "CEUR Workshop Proceedings"
+   },
+   {
+    "doi": "10.48550/arxiv.2502.05174",
+    "arxiv": "2502.05174",
+    "title": "MELON: Provable Defense Against Indirect Prompt Injection Attacks in AI Agents",
+    "year": 2025,
+    "venue": "International Conference on Machine Learning"
+   }
+  ],
+  "error": null
+ },
+ "Defense Against Prompt Injection Attack by Leveraging Attack Techniques": {
+  "entries": [
+   {
+    "doi": "10.18653/v1/2025.acl-long.897",
+    "arxiv": "2411.00459",
+    "title": "Defense Against Prompt Injection Attack by Leveraging Attack Techniques",
+    "year": 2025,
+    "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting"
+   },
+   {
+    "doi": "10.48550/arxiv.2310.12815",
+    "arxiv": "2310.12815",
+    "title": "Formalizing and Benchmarking Prompt Injection Attacks and Defenses",
+    "year": 2024,
+    "venue": "USENIX Security Symposium"
+   },
+   {
+    "doi": "10.18653/v1/2025.findings-naacl.395",
+    "arxiv": "2503.00061",
+    "title": "Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents",
+    "year": 2025,
+    "venue": "Findings of the Association for Computational Linguistics: NAACL"
+   }
+  ],
+  "error": null
+ },
+ "Weak-to-Strong Jailbreaking on Large Language Models": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2401.17256",
+    "arxiv": "2401.17256",
+    "title": "Weak-to-Strong Jailbreaking on Large Language Models",
+    "year": 2025,
+    "venue": "International Conference on Machine Learning"
+   },
+   {
+    "doi": "10.14722/ndss.2024.24188",
+    "arxiv": "2307.08715",
+    "title": "MASTERKEY: Automated Jailbreaking of Large Language Model Chatbots",
+    "year": 2024,
+    "venue": "Network and Distributed System Security Symposium"
+   },
+   {
+    "doi": "10.1609/aaai.v38i19.30150",
+    "arxiv": "2306.13213",
+    "title": "Visual Adversarial Examples Jailbreak Aligned Large Language Models",
+    "year": 2024,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   }
+  ],
+  "error": null
+ },
+ "TopicAttack: An Indirect Prompt Injection Attack via Topic Transition": {
+  "entries": [
+   {
+    "doi": "10.18653/v1/2025.emnlp-main.372",
+    "arxiv": "2507.13686",
+    "title": "TopicAttack: An Indirect Prompt Injection Attack via Topic Transition",
+    "year": 2025,
+    "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)"
+   },
+   {
+    "doi": "10.48448/vpd7-t331",
+    "arxiv": "",
+    "title": "TopicAttack: An Indirect Prompt Injection Attack via Topic Transition",
+    "year": 2025,
+    "venue": "Underline Science Inc."
+   },
+   {
+    "doi": "10.18653/2026.emnlp-main.1831",
+    "arxiv": "",
+    "title": "LogicInception: Discourse-Level Indirect Prompt Injection via Causal Chain Construction",
+    "year": 2026,
+    "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)"
+   }
+  ],
+  "error": null
+ },
+ "VFace: A Training-Free Approach for Diffusion-Based Video Face Swapping": {
+  "entries": [
+   {
+    "doi": "10.1109/wacv61042.2026.00420",
+    "arxiv": "2602.07835",
+    "title": "VFace: A Training-Free Approach for Diffusion-Based Video Face Swapping",
+    "year": 2026,
+    "venue": "IEEE Winter Conference on Applications of Computer Vision"
+   },
+   {
+    "doi": "10.48550/arxiv.2607.18227",
+    "arxiv": "2607.18227",
+    "title": "FlowMimic: Mask-free Visual Editing and Generation with Pixel-pair Warped Flow Field for Online Video Editing Data Generation and Modality Mimicry",
+    "year": 2026,
+    "venue": "arXiv"
+   }
+  ],
+  "error": null
+ },
+ "X-NeMo: Expressive Neural Motion Reenactment via Disentangled Latent Attention": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2507.23143",
+    "arxiv": "2507.23143",
+    "title": "X-NeMo: Expressive Neural Motion Reenactment via Disentangled Latent Attention",
+    "year": 2025,
+    "venue": "International Conference on Learning Representations"
+   },
+   {
+    "doi": "10.48550/arxiv.2512.15524",
+    "arxiv": "2512.15524",
+    "title": "DeX-Portrait: Disentangled and Expressive Portrait Animation via Explicit and Latent Motion Representations",
+    "year": 2025,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.48550/arxiv.2604.19129",
+    "arxiv": "2604.19129",
+    "title": "PortraitDirector: A Hierarchical Disentanglement Framework for Controllable and Real-time Facial Reenactment",
+    "year": 2026,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   }
+  ],
+  "error": null
+ },
+ "FLOAT: Generative Motion Latent Flow Matching for Audio-driven Talking Portrait": {
+  "entries": [
+   {
+    "doi": "10.1109/iccv51701.2025.01364",
+    "arxiv": "2412.01064",
+    "title": "FLOAT: Generative Motion Latent Flow Matching for Audio-Driven Talking Portrait",
+    "year": 2025,
+    "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)"
+   },
+   {
+    "doi": "10.1109/ijcnn69854.2026.11729871",
+    "arxiv": "2510.10650",
+    "title": "DEMO: Disentangled Motion Latent Flow Matching for Fine-Grained Controllable Talking Portrait Synthesis",
+    "year": 2026,
+    "venue": "International Joint Conference on Neural Networks (IJCNN)"
+   },
+   {
+    "doi": "10.1145/3829340.3842366",
+    "arxiv": "2610.40972",
+    "title": "TalkFlow: Structured Latent Flow Matching for Speech Driven Holistic Motion Generation",
+    "year": 2026,
+    "venue": "SIGGRAPH Asia Conference Papers"
+   }
+  ],
+  "error": null
+ },
+ "InsTaG: Learning Personalized 3D Talking Head from Few-Second Video": {
+  "entries": [
+   {
+    "doi": "10.1109/cvpr52734.2025.00999",
+    "arxiv": "2502.20387",
+    "title": "InsTaG: Learning Personalized 3D Talking Head from Few-Second Video",
+    "year": 2025,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.48550/arxiv.2603.21332",
+    "arxiv": "2603.21332",
+    "title": "EmoTaG: Emotion-Aware Talking Head Synthesis on Gaussian Splatting with Few-Shot Personalization",
+    "year": 2026,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.48550/arxiv.2512.21019",
+    "arxiv": "2512.21019",
+    "title": "Efficient and Robust Video Defense Framework against 3D-field Personalized Talking Face",
+    "year": 2025,
+    "venue": "arXiv"
+   }
+  ],
+  "error": null
+ },
+ "KeyFace: Expressive Audio-Driven Facial Animation for Long Sequences via KeyFrame Interpolation": {
+  "entries": [
+   {
+    "doi": "10.1109/cvpr52734.2025.00515",
+    "arxiv": "2503.01715",
+    "title": "KeyFace: Expressive Audio-Driven Facial Animation for Long Sequences via KeyFrame Interpolation",
+    "year": 2025,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.48550/arxiv.2512.11321",
+    "arxiv": "2512.11321",
+    "title": "KeyframeFace: Language-Driven Facial Animation via Semantic Keyframes",
+    "year": 2025,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1109/icassp55912.2026.11465063",
+    "arxiv": "2509.20128",
+    "title": "KSDIFF: Keyframe-Augmented Speech-Aware Dual-Path Diffusion for Facial Animation",
+    "year": 2026,
+    "venue": "IEEE International Conference on Acoustics Speech and Signal Processing"
+   }
+  ],
+  "error": null
+ },
+ "CanonSwap: High-Fidelity and Consistent Video Face Swapping via Canonical Space Modulation": {
+  "entries": [
+   {
+    "doi": "10.1109/iccv51701.2025.00938",
+    "arxiv": "2507.02691",
+    "title": "Canonswap: High-Fidelity and Consistent Video Face Swapping Via Canonical Space Modulation",
+    "year": 2025,
+    "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)"
+   },
+   {
+    "doi": "10.1007/978-3-032-37553-7_29",
+    "arxiv": "2601.01425",
+    "title": "OmniFace: Bridging the Image-to-Video Gap for High-Fidelity Face Swapping via Diffusion Transformer",
+    "year": 2026,
+    "venue": "Lecture notes in computer science"
+   },
+   {
+    "doi": "10.48550/arxiv.2512.07951",
+    "arxiv": "2512.07951",
+    "title": "Preserving Source Video Realism: High-Fidelity Face Swapping for Cinematic Quality",
+    "year": 2025,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   }
+  ],
+  "error": null
+ },
+ "Realistic and Efficient Face Swapping: A Unified Approach with Diffusion Models": {
+  "entries": [
+   {
+    "doi": "10.1109/wacv61041.2025.00112",
+    "arxiv": "2409.07269",
+    "title": "Realistic and Efficient Face Swapping: A Unified Approach with Diffusion Models",
+    "year": 2025,
+    "venue": "IEEE Winter Conference on Applications of Computer Vision"
+   },
+   {
+    "doi": "10.1109/access.2024.3519163",
+    "arxiv": "",
+    "title": "Inversion-Based Face Swapping With Diffusion Model",
+    "year": 2024,
+    "venue": "IEEE Access"
+   },
+   {
+    "doi": "10.2352/ei.2026.38.4.mwsf-312",
+    "arxiv": "",
+    "title": "Retinex-guided Relighting and Latent-space Refinement for Realistic Diffusion-based Face Swapping",
+    "year": 2026,
+    "venue": "Electronic Imaging"
+   }
+  ],
+  "error": null
+ },
+ "Luo/相关作者团队. VividFace: A Diffusion-Based Hybrid Framework for High-Fidelity Video Face Swapping": {
+  "entries": [],
+  "error": null
+ },
+ "SyncTalk: The Devil is in the Synchronization for Talking Head Synthesis": {
+  "entries": [
+   {
+    "doi": "10.1109/cvpr52733.2024.00070",
+    "arxiv": "2311.17590",
+    "title": "SyncTalk: The Devil is in the Synchronization for Talking Head Synthesis",
+    "year": 2024,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.1109/tpami.2025.3630057",
+    "arxiv": "2506.14742",
+    "title": "SyncTalk++: High-Fidelity and Efficient Synchronized Talking Heads Synthesis Using Gaussian Splatting",
+    "year": 2025,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+   },
+   {
+    "doi": "10.1007/978-3-031-72684-2_8",
+    "arxiv": "2404.15264",
+    "title": "TalkingGaussian: Structure-Persistent 3D Talking Head Synthesis via Gaussian Splatting",
+    "year": 2024,
+    "venue": "Lecture notes in computer science"
+   }
+  ],
+  "error": null
+ },
+ "Mitra A, Mohanty S P, Kougianos E. The World of Generative AI: Deepfakes and Large Language Models": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2402.04373",
+    "arxiv": "2402.04373",
+    "title": "The World of Generative AI: Deepfakes and Large Language Models",
+    "year": 2024,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1109/icca59364.2023.10401723",
+    "arxiv": "2311.17394",
+    "title": "Deepfakes, Misinformation, and Disinformation in the Era of Frontier AI, Generative AI, and Large AI Models",
+    "year": 2023,
+    "venue": "International Conference on Computer and Applications (ICCA)"
+   },
+   {
+    "doi": "10.3390/jsan12040061",
+    "arxiv": "",
+    "title": "An Investigation of the Effectiveness of Deepfake Models and Tools",
+    "year": 2023,
+    "venue": "Journal of Sensor and Actuator Networks"
+   }
+  ],
+  "error": null
+ },
+ "Real3D-Portrait: One-shot Realistic 3D Talking Portrait Synthesis": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2401.08503",
+    "arxiv": "2401.08503",
+    "title": "Real3D-Portrait: One-shot Realistic 3D Talking Portrait Synthesis",
+    "year": 2024,
+    "venue": "International Conference on Learning Representations"
+   },
+   {
+    "doi": "10.1007/978-3-031-73010-8_15",
+    "arxiv": "2402.17485",
+    "title": "EMO: Emote Portrait Alive Generating Expressive Portrait Videos with Audio2Video Diffusion Model Under Weak Conditions",
+    "year": 2024,
+    "venue": "Lecture notes in computer science"
+   },
+   {
+    "doi": "10.1007/978-981-95-6950-2_35",
+    "arxiv": "2601.18633",
+    "title": "Splat-Portrait: Generalizing Talking Heads with Gaussian Splatting",
+    "year": 2026,
+    "venue": "Lecture notes in computer science"
+   }
+  ],
+  "error": null
+ },
+ "MimicTalk: Mimicking a Personalized and Expressive 3D Talking Face in Minutes": {
+  "entries": [
+   {
+    "doi": "10.52202/079017-0058",
+    "arxiv": "2410.06734",
+    "title": "MimicTalk: Mimicking a personalized and expressive 3D talking face in minutes",
+    "year": 2024,
+    "venue": "neural information processing systems"
+   },
+   {
+    "doi": "10.48550/arxiv.2511.07940",
+    "arxiv": "2511.07940",
+    "title": "ISExplore:Informative Segment Selection for Efficient Personalized 3D Talking Face Generation",
+    "year": 2025,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1109/cvpr52734.2025.00999",
+    "arxiv": "2502.20387",
+    "title": "InsTaG: Learning Personalized 3D Talking Head from Few-Second Video",
+    "year": 2025,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   }
+  ],
+  "error": null
+ },
+ "Deepfake Detection that Generalizes Across Benchmarks": {
+  "entries": [
+   {
+    "doi": "10.1109/wacv61042.2026.00082",
+    "arxiv": "2508.06248",
+    "title": "Deepfake Detection that Generalizes Across Benchmarks",
+    "year": 2026,
+    "venue": "IEEE Winter Conference on Applications of Computer Vision"
+   },
+   {
+    "doi": "10.52202/075280-0201",
+    "arxiv": "2307.01426",
+    "title": "DeepfakeBench: A Comprehensive Benchmark of Deepfake Detection",
+    "year": 2023,
+    "venue": "neural information processing systems"
+   },
+   {
+    "doi": "10.1109/cvpr52733.2024.00858",
+    "arxiv": "2311.11278",
+    "title": "Transcending Forgery Specificity with Latent Space Augmentation for Generalizable Deepfake Detection",
+    "year": 2024,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   }
+  ],
+  "error": null
+ },
+ "Li M, Ahmadiadli Y, Zhang X P. A Survey on Speech Deepfake Detection": {
+  "entries": [
+   {
+    "doi": "10.1016/j.cosrev.2025.100757",
+    "arxiv": "2409.15180",
+    "title": "A comprehensive survey with critical analysis for deepfake speech detection",
+    "year": 2025,
+    "venue": "Computer Science Review"
+   },
+   {
+    "doi": "10.1186/s42400-024-00346-1",
+    "arxiv": "",
+    "title": "Evaluation framework for deepfake speech detection: a comparative study of state-of-the-art deepfake speech detectors",
+    "year": 2025,
+    "venue": "Cybersecurity"
+   },
+   {
+    "doi": "10.1016/j.csl.2026.101994",
+    "arxiv": "2501.05545",
+    "title": "Unmasking deepfakes: Leveraging augmentations and features variability for deepfake speech detection",
+    "year": 2026,
+    "venue": "Computer Speech & Language"
+   }
+  ],
+  "error": null
+ },
+ "Towards More General Video-based Deepfake Detection through Facial Component Guided Adaptation for Foundation Model": {
+  "entries": [
+   {
+    "doi": "10.1109/cvpr52734.2025.02141",
+    "arxiv": "2404.05583",
+    "title": "Towards More General Video-based Deepfake Detection through Facial Component Guided Adaptation for Foundation Model",
+    "year": 2025,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.1049/bme2.12031",
+    "arxiv": "",
+    "title": "A Survey on Deepfake Video Detection",
+    "year": 2021,
+    "venue": "IET Biometrics"
+   },
+   {
+    "doi": "10.1007/s10462-024-10810-6",
+    "arxiv": "",
+    "title": "Deepfake video detection: challenges and opportunities",
+    "year": 2024,
+    "venue": "Artificial Intelligence Review"
+   }
+  ],
+  "error": null
+ },
+ "AVFF: Audio-Visual Feature Fusion for Video Deepfake Detection": {
+  "entries": [
+   {
+    "doi": "10.1109/cvpr52733.2024.02559",
+    "arxiv": "2406.02951",
+    "title": "AVFF: Audio-Visual Feature Fusion for Video Deepfake Detection",
+    "year": 2024,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.1109/cvpr52734.2025.01753",
+    "arxiv": "2412.00175",
+    "title": "Circumventing shortcuts in audio-visual deepfake detection datasets with unsupervised learning",
+    "year": 2025,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.1109/ijcb62174.2024.10744480",
+    "arxiv": "2408.01532",
+    "title": "Contextual Cross-Modal Attention for Audio-Visual Deepfake Detection and Localization",
+    "year": 2024,
+    "venue": "IEEE International Joint Conference on Biometrics (IJCB)"
+   }
+  ],
+  "error": null
+ },
+ "Exposing the Deception: Uncovering More Forgery Clues for Deepfake Detection": {
+  "entries": [
+   {
+    "doi": "10.1609/aaai.v38i2.27829",
+    "arxiv": "2403.01786",
+    "title": "Exposing the Deception: Uncovering More Forgery Clues for Deepfake Detection",
+    "year": 2024,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   },
+   {
+    "doi": "10.1155/int/7945646",
+    "arxiv": "",
+    "title": "Exposing the Forgery Clues of DeepFakes via Exploring the Inconsistent Expression Cues",
+    "year": 2025,
+    "venue": "International Journal of Intelligent Systems"
+   },
+   {
+    "doi": "10.48550/arxiv.2406.09739",
+    "arxiv": "2406.09739",
+    "title": "Decoupling Forgery Semantics for Generalizable Deepfake Detection",
+    "year": 2024,
+    "venue": "arXiv"
+   }
+  ],
+  "error": null
+ },
+ "Where Deepfakes Gaze at? Spatial-Temporal Gaze Inconsistency Analysis for Video Face Forgery Detection": {
+  "entries": [
+   {
+    "doi": "10.1109/tifs.2024.3381823",
+    "arxiv": "",
+    "title": "Where Deepfakes Gaze at? Spatial–Temporal Gaze Inconsistency Analysis for Video Face Forgery Detection",
+    "year": 2024,
+    "venue": "IEEE Transactions on Information Forensics and Security"
+   },
+   {
+    "doi": "10.1016/j.neunet.2024.106636",
+    "arxiv": "2311.07075",
+    "title": "GazeForensics: DeepFake detection via gaze-guided spatial inconsistency learning",
+    "year": 2024,
+    "venue": "Neural Networks"
+   },
+   {
+    "doi": "10.1109/access.2022.3151186",
+    "arxiv": "",
+    "title": "DeepFake Detection for Human Face Images and Videos: A Survey",
+    "year": 2022,
+    "venue": "IEEE Access"
+   }
+  ],
+  "error": null
+ },
+ "Zhang/相关作者团队. LAA-Net: Localized Artifact Attention Network for Quality-Agnostic and Generalizable Deepfake Detection": {
+  "entries": [],
+  "error": null
+ },
+ "Tan/相关作者团队. Rethinking the Up-Sampling Operations in CNN-based Generative Network for Generalizable Deepfake Detection": {
+  "entries": [
+   {
+    "doi": "10.11834/jig.250656",
+    "arxiv": "",
+    "title": "大模型时代的视频与图像安全研究进展",
+    "year": 2026,
+    "venue": "Journal of Image and Graphics"
+   }
+  ],
+  "error": null
+ },
+ "Cheng K, Zhang J, Li H, Zhong Z, Zhang M, Qin Z. PPOM-Attack: A Substitute Model-free Perturbation Prediction and Optimization Method for Black-box Adversarial Attack against Face Recognition": {
+  "entries": [],
+  "error": null
+ },
+ "Peng F, Liu Y, Zhou G, Long M. AdvDiffusion: Adversarial Patches Generation for Face Recognition with High Transferability in Physical Domain": {
+  "entries": [
+   {
+    "doi": "10.1016/j.neucom.2025.132485",
+    "arxiv": "2410.16317",
+    "title": "A survey on physical adversarial attacks against face recognition systems",
+    "year": 2025,
+    "venue": "Neurocomputing"
+   },
+   {
+    "doi": "10.52202/079017-4339",
+    "arxiv": "2408.10571",
+    "title": "Prompt-Agnostic Adversarial Perturbation for Customized Diffusion Models",
+    "year": 2024,
+    "venue": "neural information processing systems"
+   },
+   {
+    "doi": "10.48550/arxiv.2608.04314",
+    "arxiv": "2608.04314",
+    "title": "Adversarial Attacks for Good: A Survey of Proactive Protection across the Visual Content Lifecycle",
+    "year": 2026,
+    "venue": "arXiv"
+   }
+  ],
+  "error": null
+ },
+ "Ma H, Jiang X, Xu K, Sun T. PSO-based Black-box Adversarial Patch Attack against Face Recognition": {
+  "entries": [],
+  "error": "URLError: <urlopen error _ssl.c:993: The handshake operation timed out>"
+ },
+ "Yang X, Xu L, Pang T, Dong Y, Wang Y, Su H, Zhu J. Face3DAdv: Exploiting Robust Adversarial 3D Patches on Physical Face Recognition": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2203.04623",
+    "arxiv": "2203.04623",
+    "title": "Controllable Evaluation and Generation of Physical Adversarial Patch on Face Recognition",
+    "year": 2022,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1016/j.neucom.2025.132485",
+    "arxiv": "2410.16317",
+    "title": "A survey on physical adversarial attacks against face recognition systems",
+    "year": 2025,
+    "venue": "Neurocomputing"
+   },
+   {
+    "doi": "10.1109/tpami.2025.3585726",
+    "arxiv": "2507.18484",
+    "title": "Reinforced Embodied Active Defense: Exploiting Adaptive Interaction for Robust Visual Perception in Adversarial 3D Environments",
+    "year": 2025,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+   }
+  ],
+  "error": null
+ },
+ "Liu Y, Wei H, Jia C, Xiao R, Ruan W, Wei X, Zhou J T, Wang Z. ProjAttacker: A Configurable Physical Adversarial Attack for Face Recognition via Projector": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2607.23292",
+    "arxiv": "2607.23292",
+    "title": "Hiding in Plain Sight: An Effective Physical Adversarial Patch Attack against Visual-Infrared Fused Face Detection",
+    "year": 2026,
+    "venue": "King Abdullah University of Science and Technology Repository (King Abdullah University of Science and Technology)"
+   },
+   {
+    "doi": "10.48550/arxiv.2603.21867",
+    "arxiv": "2603.21867",
+    "title": "Adversarial Camouflage",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1109/icra57385.2026.11696897",
+    "arxiv": "2609.39178",
+    "title": "Exploiting Vulnerabilities: Universal Adversarial Attacks on Vision-Language-Action Models in Robotics",
+    "year": 2026,
+    "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+   }
+  ],
+  "error": null
+ },
+ "Zhou F, Yin B, Ling H, Zhou Q, Wang W. Improving the Transferability of Adversarial Attacks on Face Recognition with Diverse Parameters Augmentation": {
+  "entries": [
+   {
+    "doi": "10.1109/cvpr52734.2025.00333",
+    "arxiv": "2411.15555",
+    "title": "Improving the Transferability of Adversarial Attacks on Face Recognition with Diverse Parameters Augmentation",
+    "year": 2025,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.1007/s11263-024-02153-0",
+    "arxiv": "2406.18144",
+    "title": "Artificial Immune System of Secure Face Recognition Against Adversarial Attacks",
+    "year": 2024,
+    "venue": "International Journal of Computer Vision"
+   },
+   {
+    "doi": "10.1145/3439729",
+    "arxiv": "2005.10322",
+    "title": "A Survey on Adversarial Recommender Systems: From Attack/Defense Strategies to Generative Adversarial Networks",
+    "year": 2021,
+    "venue": "ACM Computing Surveys"
+   }
+  ],
+  "error": null
+ },
+ "Ren M, Wang Y, Zhu Y, Huang Y, Sun Z, Li Q, Tan T. Artificial Immune System of Secure Face Recognition Against Adversarial Attacks": {
+  "entries": [
+   {
+    "doi": "10.1007/s11263-024-02153-0",
+    "arxiv": "2406.18144",
+    "title": "Artificial Immune System of Secure Face Recognition Against Adversarial Attacks",
+    "year": 2024,
+    "venue": "International Journal of Computer Vision"
+   },
+   {
+    "doi": "10.1609/aaai.v40i47.41404",
+    "arxiv": "",
+    "title": "Artificial Immune System of Secure Face Recognition Against Adversarial Attacks (Abstract Reprint)",
+    "year": 2026,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   },
+   {
+    "doi": "10.1016/j.neucom.2025.132485",
+    "arxiv": "2410.16317",
+    "title": "A survey on physical adversarial attacks against face recognition systems",
+    "year": 2025,
+    "venue": "Neurocomputing"
+   }
+  ],
+  "error": null
+ },
+ "Liu D, Wang X, Peng C, Wang N, Hu R, Gao X. Adv-Diffusion: Imperceptible Adversarial Face Identity Attack via Latent Diffusion Model": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2606.11615",
+    "arxiv": "2606.11615",
+    "title": "Adv-TGD: Adversarial Text-Guided Diffusion for Face Recognition Impersonation Attacks",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1109/ijcb69177.2026.11800854",
+    "arxiv": "2607.28936",
+    "title": "DiffAttack: Evasion Attacks Against Face Recognition via Latent Diffusion Models",
+    "year": 2026,
+    "venue": "IEEE International Joint Conference on Biometrics (IJCB)"
+   },
+   {
+    "doi": "",
+    "arxiv": "",
+    "title": "Imperceptible adversarial attacks in images",
+    "year": null,
+    "venue": "PolyU Institutional Research Archive (Hong Kong Polytechnic University)"
+   }
+  ],
+  "error": null
+ },
+ "Zhang Q, Guo Q, Gao R, Juefei-Xu F, Yu H, Feng W. Adversarial Relighting Against Face Recognition": {
+  "entries": [
+   {
+    "doi": "10.1109/tifs.2024.3380848",
+    "arxiv": "2108.07920",
+    "title": "Adversarial Relighting Against Face Recognition",
+    "year": 2024,
+    "venue": "IEEE Transactions on Information Forensics and Security"
+   },
+   {
+    "doi": "10.31219/osf.io/vazyb",
+    "arxiv": "",
+    "title": "A Novel Adversarial Relighting via Face Recognition",
+    "year": 2021,
+    "venue": "OSF Preprints (OSF Preprints)"
+   },
+   {
+    "doi": "10.1016/j.neucom.2025.132485",
+    "arxiv": "2410.16317",
+    "title": "A survey on physical adversarial attacks against face recognition systems",
+    "year": 2025,
+    "venue": "Neurocomputing"
+   }
+  ],
+  "error": null
+ },
+ "Hu C, Li Y, Feng Z, Wu X. Toward Transferable Attack via Adversarial Diffusion in Face Recognition": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2505.05528",
+    "arxiv": "2505.05528",
+    "title": "X-Transfer Attacks: Towards Super Transferable Adversarial Attacks on CLIP",
+    "year": 2025,
+    "venue": "International Conference on Machine Learning"
+   },
+   {
+    "doi": "10.48550/arxiv.2606.11615",
+    "arxiv": "2606.11615",
+    "title": "Adv-TGD: Adversarial Text-Guided Diffusion for Face Recognition Impersonation Attacks",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1016/j.neucom.2025.132485",
+    "arxiv": "2410.16317",
+    "title": "A survey on physical adversarial attacks against face recognition systems",
+    "year": 2025,
+    "venue": "Neurocomputing"
+   }
+  ],
+  "error": null
+ },
+ "Wu Z, Cheng Y, Zhang S, Ji X, Xu W. UniID: Spoofing Face Authentication System by Universal Identity": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2405.12786",
+    "arxiv": "2405.12786",
+    "title": "Rethinking the Vulnerabilities of Face Recognition Systems:From a Practical Perspective",
+    "year": 2024,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.21015/vtse.v12i2.1828",
+    "arxiv": "",
+    "title": "Robust Hybrid Texture Descriptor (HTD) and a parallel score based fusion for face verification and liveness detection system",
+    "year": 2024,
+    "venue": "VFAST Transactions on Software Engineering"
+   },
+   {
+    "doi": "10.3390/jcp6020045",
+    "arxiv": "",
+    "title": "Generation of Distances Between Feature Vectors Derived from a Siamese Neural Network for Continuous Authentication",
+    "year": 2026,
+    "venue": "Journal of Cybersecurity and Privacy"
+   }
+  ],
+  "error": null
+ },
+ "Li M, Wang J, Zhang H, Zhou Z, Hu S, Pei X. Transferable Adversarial Facial Images for Privacy Protection": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2611.21923",
+    "arxiv": "2611.21923",
+    "title": "Wrong Input, Wrong Threshold: Re-evaluating Adversarial Facial Privacy",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.3390/s21010058",
+    "arxiv": "",
+    "title": "GAN-Based Differential Private Image Privacy Protection Framework for the Internet of Multimedia Things",
+    "year": 2020,
+    "venue": "Sensors"
+   },
+   {
+    "doi": "10.48550/arxiv.2605.19032",
+    "arxiv": "2605.19032",
+    "title": "Personalized Face Privacy Protection From a Single Image",
+    "year": 2026,
+    "venue": "arXiv"
+   }
+  ],
+  "error": null
+ },
+ "PromptEVC: Controllable Emotional Voice Conversion with Natural Language Prompts": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-948",
+    "arxiv": "2505.20678",
+    "title": "PromptEVC: Controllable Emotional Voice Conversion with Natural Language Prompts",
+    "year": 2025,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.48550/arxiv.2607.03666",
+    "arxiv": "2607.03666",
+    "title": "TRACE-EVC: Text-Guided Relative Affective Control for Zero-Shot Emotional Voice Conversion",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.48550/arxiv.2610.28940",
+    "arxiv": "2610.28940",
+    "title": "StyleStream 2.0: Fast and Controllable Streaming Voice Style Conversion",
+    "year": 2026,
+    "venue": "arXiv"
+   }
+  ],
+  "error": null
+ },
+ "FasterVoiceGrad: Faster One-step Diffusion-Based Voice Conversion with Adversarial Diffusion Conversion Distillation": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-1747",
+    "arxiv": "",
+    "title": "FasterVoiceGrad: Faster One-step Diffusion-Based Voice Conversion with Adversarial Diffusion Conversion Distillation",
+    "year": 2025,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.1109/taslpro.2026.3761063",
+    "arxiv": "2612.10594",
+    "title": "AccentGrad: Diffusion-Based Accent Conversion with Density Ratio Guidance and Phonetic Embedding Conversion",
+    "year": 2026,
+    "venue": "IEEE Transactions on Audio Speech and Language Processing"
+   },
+   {
+    "doi": "10.21437/interspeech.2026-1596",
+    "arxiv": "2609.40087",
+    "title": "MeanVoiceFlow2: Joint Optimization of Mean Flow and Content Encoder for Fast One-Step Zero-Shot Voice Conversion",
+    "year": 2026,
+    "venue": "Interspeech (USB)"
+   }
+  ],
+  "error": null
+ },
+ "Lobashev A, Yermekova A, Larchenko M. Training-Free Voice Conversion with Factorized Optimal Transport": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2610.01952",
+    "arxiv": "2610.01952",
+    "title": "Shared-State Local Translations for Training-Free Voice Conversion",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.48550/arxiv.2609.27230",
+    "arxiv": "2609.27230",
+    "title": "One-Step Voice Conversion by Learning kNN Transport in WavLM Space",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "",
+    "arxiv": "",
+    "title": "Optimal transport in audio signal processing",
+    "year": 2026,
+    "venue": "UR Research (University of Rochester)"
+   }
+  ],
+  "error": null
+ },
+ "Discl-VC: Disentangled Discrete Tokens and In-Context Learning for Controllable Zero-Shot Voice Conversion": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-2684",
+    "arxiv": "2505.24291",
+    "title": "Discl-VC: Disentangled Discrete Tokens and In-Context Learning for Controllable Zero-Shot Voice Conversion",
+    "year": 2025,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.48550/arxiv.2607.03666",
+    "arxiv": "2607.03666",
+    "title": "TRACE-EVC: Text-Guided Relative Affective Control for Zero-Shot Emotional Voice Conversion",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1109/taslpro.2026.3717233",
+    "arxiv": "2601.15596",
+    "title": "DeepASMR: LLM-Based Zero-Shot ASMR Speech Generation",
+    "year": 2026,
+    "venue": "IEEE Transactions on Audio Speech and Language Processing"
+   }
+  ],
+  "error": null
+ },
+ "ReFlow-VC: Zero-shot Voice Conversion Based on Rectified Flow and Speaker Feature Optimization": {
+  "entries": [],
+  "error": "URLError: <urlopen error _ssl.c:993: The handshake operation timed out>"
+ },
+ "DiEmo-TTS: Disentangled Emotion Representations via Self-Supervised Distillation for Cross-Speaker Emotion Transfer in Text-to-Speech": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-1394",
+    "arxiv": "2505.19687",
+    "title": "DiEmo-TTS: Disentangled Emotion Representations via Self-Supervised Distillation for Cross-Speaker Emotion Transfer in Text-to-Speech",
+    "year": 2025,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.48550/arxiv.2606.00066",
+    "arxiv": "2606.00066",
+    "title": "DUET: Unified Dual-Space Emotion Control for Diffusion and Flow-Matching Driven Text-to-Speech",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1109/icassp55912.2026.11462045",
+    "arxiv": "2601.14417",
+    "title": "Quantifying Speaker Embedding Phonological Rule Interactions in Accented Speech Synthesis",
+    "year": 2026,
+    "venue": "IEEE International Conference on Acoustics Speech and Signal Processing"
+   }
+  ],
+  "error": null
+ },
+ "SA-RAS: Speaker-Aware Style Retrieval Augmented Generation for Expressive Zero-Shot Text-to-Speech Synthesis": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-1684",
+    "arxiv": "",
+    "title": "SA-RAS: Speaker-Aware Style Retrieval Augmented Generation for Expressive Zero-Shot Text-to-Speech Synthesis",
+    "year": 2025,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.48550/arxiv.2609.36287",
+    "arxiv": "2609.36287",
+    "title": "InstCharVoice: Grounding Natural-Language Instructions for Character-Level Control in Text-to-Speech",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.21437/interspeech.2026-1834",
+    "arxiv": "2606.20650",
+    "title": "EmoInstruct-TTS: Dual-Path Instruction-Guided Emotional Speech Synthesis",
+    "year": 2026,
+    "venue": "Interspeech (USB)"
+   }
+  ],
+  "error": null
+ },
+ "Yan Z, Zhao Y, Wang H. VoiceWukong: Benchmarking Deepfake Voice Detection": {
+  "entries": [
+   {
+    "doi": "10.1109/ojsp.2026.3652496",
+    "arxiv": "2509.02859",
+    "title": "Speech DF Arena: A Leaderboard for Speech DeepFake Detection Models",
+    "year": 2026,
+    "venue": "IEEE Open Journal of Signal Processing"
+   },
+   {
+    "doi": "",
+    "arxiv": "",
+    "title": "Cross-Modal Artifact Mining for Generalizable Deepfake Detection in the Wild",
+    "year": 2024,
+    "venue": "Journal of Computing Innovations and Applications"
+   },
+   {
+    "doi": "10.3390/bdcc10010025",
+    "arxiv": "",
+    "title": "FakeVoiceFinder: An Open-Source Framework for Synthetic and Deepfake Audio Detection",
+    "year": 2026,
+    "venue": "Big Data and Cognitive Computing"
+   }
+  ],
+  "error": null
+ },
+ "Rethinking Fake Speech Detection: A Generalized Framework Leveraging Spectrogram Magnitude": {
+  "entries": [
+   {
+    "doi": "10.14722/ndss.2026.231024",
+    "arxiv": "",
+    "title": "Rethinking Fake Speech Detection: A Generalized Framework Leveraging Spectrogram Magnitude",
+    "year": 2026,
+    "venue": "Network and Distributed System Security Symposium"
+   },
+   {
+    "doi": "10.48550/arxiv.2305.13033",
+    "arxiv": "2305.13033",
+    "title": "Towards generalizing deep-audio fake detection networks",
+    "year": 2024,
+    "venue": "Transactions on machine learning research"
+   },
+   {
+    "doi": "10.3389/fdata.2025.1670833",
+    "arxiv": "",
+    "title": "Decoding deception: state-of-the-art approaches to deep fake detection",
+    "year": 2026,
+    "venue": "Frontiers in Big Data"
+   }
+  ],
+  "error": null
+ },
+ "VoiceRadar: Voice Deepfake Detection using Micro-Frequency and Compositional Analysis": {
+  "entries": [
+   {
+    "doi": "10.14722/ndss.2025.243389",
+    "arxiv": "",
+    "title": "VoiceRadar: Voice Deepfake Detection using Micro-Frequency and Compositional Analysis",
+    "year": 2025,
+    "venue": "Network and Distributed System Security Symposium"
+   },
+   {
+    "doi": "10.1109/lnet.2026.3725616",
+    "arxiv": "2512.06040",
+    "title": "Audio Physical Dynamics Inspired Deepfake Detection for Voice Authentication Systems",
+    "year": 2026,
+    "venue": "IEEE Networking Letters"
+   },
+   {
+    "doi": "10.1109/acsacw69556.2025.00048",
+    "arxiv": "2510.21004",
+    "title": "Can Current Detectors Catch Face-to-Voice Deepfake Attacks?",
+    "year": 2025,
+    "venue": "Annual Computer Security Applications Conference Workshops (ACSAC Workshops)"
+   }
+  ],
+  "error": null
+ },
+ "El Kheir Y, Polzehl T, Möller S. BiCrossMamba-ST: Speech Deepfake Detection with Bidirectional Mamba Spectro-Temporal Cross-Attention": {
+  "entries": [
+   {
+    "doi": "10.18653/v1/2026.findings-acl.1573",
+    "arxiv": "",
+    "title": "XLSR-MamBo: Scaling the Hybrid Mamba-Attention Backbone for Audio Deepfake Detection",
+    "year": 2026,
+    "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)"
+   },
+   {
+    "doi": "10.48550/arxiv.2609.13842",
+    "arxiv": "2609.13842",
+    "title": "CRAF: Cross-View Residual-Aware Fusion for Deepfake Speech Detection",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1109/access.2026.3741604",
+    "arxiv": "",
+    "title": "Budget-Controlled Codec-Aware Source Exposure With WavLM and Hybrid Mamba for Cross-Domain Audio Deepfake Detection",
+    "year": 2026,
+    "venue": "IEEE Access"
+   }
+  ],
+  "error": null
+ },
+ "Few-Shot Speech Deepfake Detection Adaptation with Gaussian Processes": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-1442",
+    "arxiv": "2505.23619",
+    "title": "Few-Shot Speech Deepfake Detection Adaptation with Gaussian Processes",
+    "year": 2025,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.1186/s42400-024-00346-1",
+    "arxiv": "",
+    "title": "Evaluation framework for deepfake speech detection: a comparative study of state-of-the-art deepfake speech detectors",
+    "year": 2025,
+    "venue": "Cybersecurity"
+   },
+   {
+    "doi": "10.1145/3425780",
+    "arxiv": "2004.11138",
+    "title": "The Creation and Detection of Deepfakes: A Survey",
+    "year": 2021,
+    "venue": "ACM Computing Surveys"
+   }
+  ],
+  "error": null
+ },
+ "Replay Attacks Against Audio Deepfake Detection": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-20",
+    "arxiv": "2505.14862",
+    "title": "Replay Attacks Against Audio Deepfake Detection",
+    "year": 2025,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.48550/arxiv.2308.14970",
+    "arxiv": "2308.14970",
+    "title": "Audio Deepfake Detection: A Survey",
+    "year": 2023,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1016/j.eswa.2024.123941",
+    "arxiv": "",
+    "title": "Audio-deepfake detection: Adversarial attacks and countermeasures",
+    "year": 2024,
+    "venue": "Expert Systems with Applications"
+   }
+  ],
+  "error": null
+ },
+ "Enhancing Audio Deepfake Detection by Improving Representation Similarity of Bonafide Speech": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-422",
+    "arxiv": "",
+    "title": "Enhancing Audio Deepfake Detection by Improving Representation Similarity of Bonafide Speech",
+    "year": 2025,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.1145/3714458",
+    "arxiv": "2404.13914",
+    "title": "A Survey on Speech Deepfake Detection",
+    "year": 2025,
+    "venue": "ACM Computing Surveys"
+   },
+   {
+    "doi": "10.1145/3658644.3670285",
+    "arxiv": "2409.09272",
+    "title": "SafeEar: Content Privacy-Preserving Audio Deepfake Detection",
+    "year": 2024,
+    "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)"
+   }
+  ],
+  "error": null
+ },
+ "Generalizable Audio Deepfake Detection via Hierarchical Structure Learning and Feature Whitening in Poincaré sphere": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-1594",
+    "arxiv": "2508.01897",
+    "title": "Generalizable Audio Deepfake Detection via Hierarchical Structure Learning and Feature Whitening in Poincaré sphere",
+    "year": 2025,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.1145/3767308.3835850",
+    "arxiv": "",
+    "title": "MP-ADD: Multi-Prototype Authenticity Modeling with Decoupled Learning for Generalizable Audio Deepfake Detection",
+    "year": 2026,
+    "venue": "ACM International Conference on Multimedia (ACM MM)"
+   },
+   {
+    "doi": "",
+    "arxiv": "",
+    "title": "Deepfake Detection in the Generative AI Era: A Review and Proposed Audio–Transcript Framework",
+    "year": 2026,
+    "venue": "Dandao Xuebao/Journal of Ballistics"
+   }
+  ],
+  "error": null
+ },
+ "Hijacking Large Audio-Language Models via Context-Agnostic and Imperceptible Auditory Prompt Injection": {
+  "entries": [
+   {
+    "doi": "10.1109/sp63933.2026.00214",
+    "arxiv": "2604.14604",
+    "title": "Hijacking Large Audio-Language Models via Context-Agnostic and Imperceptible Auditory Prompt Injection",
+    "year": 2026,
+    "venue": "IEEE Symposium on Security and Privacy (S&P)"
+   },
+   {
+    "doi": "10.48550/arxiv.2605.20266",
+    "arxiv": "2605.20266",
+    "title": "A Survey of Large Audio Language Models: Generalization, Trustworthiness, and Outlook",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1109/tdsc.2026.3661073",
+    "arxiv": "2505.14103",
+    "title": "AudioJailbreak: Jailbreak Attacks Against End-to-End Large Audio-Language Models",
+    "year": 2026,
+    "venue": "IEEE Transactions on Dependable and Secure Computing"
+   }
+  ],
+  "error": null
+ },
+ "SafeSpeech: Robust and Universal Voice Protection Against Malicious Speech Synthesis": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2504.09839",
+    "arxiv": "2504.09839",
+    "title": "SafeSpeech: Robust and Universal Voice Protection Against Malicious Speech Synthesis",
+    "year": 2025,
+    "venue": "USENIX Security Symposium"
+   },
+   {
+    "doi": "10.21437/interspeech.2026-2944",
+    "arxiv": "",
+    "title": "NaVo: Natural Voice Protection against Voice Cloning Attacks via Generative Universal Adversarial Audio",
+    "year": 2026,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.21437/interspeech.2026-2069",
+    "arxiv": "",
+    "title": "FreqGuard: Leveraging Frequency-Domain Feature Priors for Universal Proactive Voice Defense",
+    "year": 2026,
+    "venue": "Interspeech (USB)"
+   }
+  ],
+  "error": null
+ },
+ "Whispering Under the Eaves: Protecting User Privacy Against Commercial and LLM-powered Automatic Speech Recognition Systems": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2504.00858",
+    "arxiv": "2504.00858",
+    "title": "Whispering Under the Eaves: Protecting User Privacy Against Commercial and LLM-powered Automatic Speech Recognition Systems",
+    "year": 2025,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.52202/085713-0935",
+    "arxiv": "2511.07099",
+    "title": "E2E-VGuard: Adversarial Prevention for Production LLM-based End-To-End Speech Synthesis",
+    "year": 2025,
+    "venue": "neural information processing systems"
+   },
+   {
+    "doi": "10.1109/icme66108.2026.11791774",
+    "arxiv": "2601.12786",
+    "title": "DUAP: Dual-task Universal Adversarial Perturbations Against Voice Control Systems",
+    "year": 2026,
+    "venue": "IEEE International Conference on Multimedia and Expo (ICME)"
+   }
+  ],
+  "error": null
+ },
+ "Sirens’ Whisper: Inaudible Near-Ultrasonic Jailbreaks of Speech-Driven LLMs": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2603.13847",
+    "arxiv": "2603.13847",
+    "title": "Sirens' Whisper: Inaudible Near-Ultrasonic Jailbreaks of Speech-Driven LLMs",
+    "year": 2026,
+    "venue": "USENIX Security Symposium"
+   },
+   {
+    "doi": "10.5281/zenodo.17851194",
+    "arxiv": "",
+    "title": "Code of \"Sirens' Whisper: Inaudible Near-Ultrasonic Jailbreaks of Speech-Driven LLMs\"",
+    "year": 2025,
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)"
+   },
+   {
+    "doi": "10.48550/arxiv.2611.08343",
+    "arxiv": "2611.08343",
+    "title": "LABBA: LLM-Assisted Behavioral Biometric Authentication",
+    "year": 2026,
+    "venue": "arXiv"
+   }
+  ],
+  "error": null
+ },
+ "E2E-VGuard: Adversarial Prevention for Production LLM-based End-To-End Speech Synthesis": {
+  "entries": [
+   {
+    "doi": "10.52202/085713-0935",
+    "arxiv": "2511.07099",
+    "title": "E2E-VGuard: Adversarial Prevention for Production LLM-based End-To-End Speech Synthesis",
+    "year": 2025,
+    "venue": "neural information processing systems"
+   },
+   {
+    "doi": "10.48550/arxiv.2611.14929",
+    "arxiv": "2611.14929",
+    "title": "Speech Tokenizers are Vulnerable: Transferable Semantic Attack and Robust Tokenizer",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.21437/interspeech.2026-2069",
+    "arxiv": "",
+    "title": "FreqGuard: Leveraging Frequency-Domain Feature Priors for Universal Proactive Voice Defense",
+    "year": 2026,
+    "venue": "Interspeech (USB)"
+   }
+  ],
+  "error": null
+ },
+ "Adversarial Attacks on Text-dependent Speaker Verification System": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-1560",
+    "arxiv": "",
+    "title": "Adversarial Attacks on Text-dependent Speaker Verification System",
+    "year": 2025,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.1109/icassp40776.2020.9053076",
+    "arxiv": "1911.03078",
+    "title": "Adversarial Attacks on GMM I-Vector Based Speaker Verification Systems",
+    "year": 2020,
+    "venue": "IEEE International Conference on Acoustics Speech and Signal Processing"
+   },
+   {
+    "doi": "10.1109/sp40001.2021.00004",
+    "arxiv": "1911.01840",
+    "title": "Who is Real Bob? Adversarial Attacks on Speaker Recognition Systems",
+    "year": 2021,
+    "venue": "IEEE Symposium on Security and Privacy (S&P)"
+   }
+  ],
+  "error": null
+ },
+ "Defending Speech-enabled LLMs Against Adversarial Jailbreak Threats": {
+  "entries": [],
+  "error": "URLError: <urlopen error _ssl.c:993: The handshake operation timed out>"
+ },
+ "Novel Loss-Enhanced Universal Adversarial Patches for Sustainable Speaker Privacy": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-2290",
+    "arxiv": "2505.19951",
+    "title": "Novel Loss-Enhanced Universal Adversarial Patches for Sustainable Speaker Privacy",
+    "year": 2025,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.1109/tifs.2021.3096024",
+    "arxiv": "",
+    "title": "Privacy–Enhancing Face Biometrics: A Comprehensive Survey",
+    "year": 2021,
+    "venue": "IEEE Transactions on Information Forensics and Security"
+   },
+   {
+    "doi": "10.70593/978-93-7185-447-4",
+    "arxiv": "",
+    "title": "Securing Large Language Models: Adversarial Attacks, Data Privacy, and Artificial Intelligence Safety",
+    "year": 2026,
+    "venue": ""
+   }
+  ],
+  "error": null
+ },
+ "VividFace: A Diffusion-Based Hybrid Framework for High-Fidelity Video Face Swapping": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2412.11279",
+    "arxiv": "2412.11279",
+    "title": "VividFace: A Diffusion-Based Hybrid Framework for High-Fidelity Video Face Swapping",
+    "year": 2024,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1007/978-3-032-37553-7_29",
+    "arxiv": "2601.01425",
+    "title": "OmniFace: Bridging the Image-to-Video Gap for High-Fidelity Face Swapping via Diffusion Transformer",
+    "year": 2026,
+    "venue": "Lecture notes in computer science"
+   },
+   {
+    "doi": "10.1109/iccv51701.2025.00938",
+    "arxiv": "2507.02691",
+    "title": "Canonswap: High-Fidelity and Consistent Video Face Swapping Via Canonical Space Modulation",
+    "year": 2025,
+    "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)"
+   }
+  ],
+  "error": null
+ },
+ "The World of Generative AI: Deepfakes and Large Language Models": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2402.04373",
+    "arxiv": "2402.04373",
+    "title": "The World of Generative AI: Deepfakes and Large Language Models",
+    "year": 2024,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1109/icca59364.2023.10401723",
+    "arxiv": "2311.17394",
+    "title": "Deepfakes, Misinformation, and Disinformation in the Era of Frontier AI, Generative AI, and Large AI Models",
+    "year": 2023,
+    "venue": "International Conference on Computer and Applications (ICCA)"
+   },
+   {
+    "doi": "10.1007/s42001-024-00250-1",
+    "arxiv": "2310.00737",
+    "title": "GenAI against humanity: nefarious applications of generative artificial intelligence and large language models",
+    "year": 2024,
+    "venue": "Journal of Computational Social Science"
+   }
+  ],
+  "error": null
+ },
+ "A Survey on Speech Deepfake Detection": {
+  "entries": [
+   {
+    "doi": "10.1145/3714458",
+    "arxiv": "2404.13914",
+    "title": "A Survey on Speech Deepfake Detection",
+    "year": 2025,
+    "venue": "ACM Computing Surveys"
+   },
+   {
+    "doi": "10.1016/j.cosrev.2025.100757",
+    "arxiv": "2409.15180",
+    "title": "A comprehensive survey with critical analysis for deepfake speech detection",
+    "year": 2025,
+    "venue": "Computer Science Review"
+   },
+   {
+    "doi": "10.1016/j.csl.2026.102037",
+    "arxiv": "",
+    "title": "Robustness in deepfake speech detection: A survey of failure mechanisms including an experimental case study",
+    "year": 2026,
+    "venue": "Computer Speech & Language"
+   }
+  ],
+  "error": null
+ },
+ "LAA-Net: Localized Artifact Attention Network for Quality-Agnostic and Generalizable Deepfake Detection": {
+  "entries": [
+   {
+    "doi": "10.1109/cvpr52733.2024.01647",
+    "arxiv": "2401.13856",
+    "title": "LAA-Net: Localized Artifact Attention Network for Quality-Agnostic and Generalizable Deepfake Detection",
+    "year": 2024,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.48550/arxiv.2604.04086",
+    "arxiv": "2604.04086",
+    "title": "LAA-X: Unified Localized Artifact Attention for Quality-Agnostic and Generalizable Face Forgery Detection",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "",
+    "arxiv": "",
+    "title": "Cross-Modal Artifact Mining for Generalizable Deepfake Detection in the Wild",
+    "year": 2024,
+    "venue": "Journal of Computing Innovations and Applications"
+   }
+  ],
+  "error": null
+ },
+ "Rethinking the Up-Sampling Operations in CNN-based Generative Network for Generalizable Deepfake Detection": {
+  "entries": [
+   {
+    "doi": "10.1109/cvpr52733.2024.02657",
+    "arxiv": "2312.10461",
+    "title": "Rethinking the Up-Sampling Operations in CNN-Based Generative Network for Generalizable Deepfake Detection",
+    "year": 2024,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.1007/s00521-023-09196-3",
+    "arxiv": "",
+    "title": "An ensemble of CNNs with self-attention mechanism for DeepFake video detection",
+    "year": 2023,
+    "venue": "Neural Computing and Applications"
+   },
+   {
+    "doi": "10.1109/tip.2024.3441821",
+    "arxiv": "2211.09363",
+    "title": "Generalizable Deepfake Detection With Phase-Based Motion Analysis",
+    "year": 2024,
+    "venue": "IEEE Transactions on Image Processing"
+   }
+  ],
+  "error": null
+ },
+ "PPOM-Attack: A Substitute Model-free Perturbation Prediction and Optimization Method for Black-box Adversarial Attack against Face Recognition": {
+  "entries": [
+   {
+    "doi": "10.1109/tifs.2026.3666853",
+    "arxiv": "",
+    "title": "PPOM-Attack: A Substitute Model-Free Perturbation Prediction and Optimization Method for Black-Box Adversarial Attack Against Face Recognition",
+    "year": 2026,
+    "venue": "IEEE Transactions on Information Forensics and Security"
+   }
+  ],
+  "error": null
+ },
+ "AdvDiffusion: Adversarial Patches Generation for Face Recognition with High Transferability in Physical Domain": {
+  "entries": [
+   {
+    "doi": "10.1109/tpami.2026.3664842",
+    "arxiv": "",
+    "title": "AdvDiffusion: Adversarial Patches Generation for Face Recognition With High Transferability in Physical Domain",
+    "year": 2026,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+   },
+   {
+    "doi": "10.1016/j.neucom.2025.132485",
+    "arxiv": "2410.16317",
+    "title": "A survey on physical adversarial attacks against face recognition systems",
+    "year": 2025,
+    "venue": "Neurocomputing"
+   },
+   {
+    "doi": "10.1109/access.2026.3704402",
+    "arxiv": "",
+    "title": "3FG-Defense: Multi-Domain Adversarial Detection for Face Recognition via Cross-Domain Consistency Modeling",
+    "year": 2026,
+    "venue": "IEEE Access"
+   }
+  ],
+  "error": null
+ },
+ "PSO-based Black-box Adversarial Patch Attack against Face Recognition": {
+  "entries": [
+   {
+    "doi": "10.1109/tcsvt.2026.3680540",
+    "arxiv": "",
+    "title": "PSO-Based Closed Box Adversarial Patch Attack Against Face Recognition",
+    "year": 2026,
+    "venue": "IEEE Transactions on Circuits and Systems for Video Technology"
+   },
+   {
+    "doi": "10.48550/arxiv.2407.08514",
+    "arxiv": "2407.08514",
+    "title": "Rethinking the Threat and Accessibility of Adversarial Attacks against Face Recognition Systems",
+    "year": 2024,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.18653/v1/2022.acl-long.459",
+    "arxiv": "2011.08908",
+    "title": "SHIELD: Defending Textual Neural Networks against Multiple Black-Box Adversarial Attacks with Stochastic Multi-Expert Patcher",
+    "year": 2022,
+    "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting"
+   }
+  ],
+  "error": null
+ },
+ "Face3DAdv: Exploiting Robust Adversarial 3D Patches on Physical Face Recognition": {
+  "entries": [
+   {
+    "doi": "10.1007/s11263-024-02177-6",
+    "arxiv": "",
+    "title": "Face3DAdv: Exploiting Robust Adversarial 3D Patches on Physical Face Recognition",
+    "year": 2024,
+    "venue": "International Journal of Computer Vision"
+   },
+   {
+    "doi": "10.48550/arxiv.2203.04623",
+    "arxiv": "2203.04623",
+    "title": "Controllable Evaluation and Generation of Physical Adversarial Patch on Face Recognition",
+    "year": 2022,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.1109/tpami.2025.3585726",
+    "arxiv": "2507.18484",
+    "title": "Reinforced Embodied Active Defense: Exploiting Adaptive Interaction for Robust Visual Perception in Adversarial 3D Environments",
+    "year": 2025,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+   }
+  ],
+  "error": null
+ },
+ "ProjAttacker: A Configurable Physical Adversarial Attack for Face Recognition via Projector": {
+  "entries": [
+   {
+    "doi": "10.1109/cvpr52734.2025.01979",
+    "arxiv": "",
+    "title": "ProjAttacker: A Configurable Physical Adversarial Attack for Face Recognition via Projector",
+    "year": 2025,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.1038/s41598-025-15753-8",
+    "arxiv": "2611.33231",
+    "title": "A comprehensive survey of deep face verification systems adversarial attacks and defense strategies",
+    "year": 2025,
+    "venue": "Scientific Reports"
+   },
+   {
+    "doi": "10.1049/cvi2.70086",
+    "arxiv": "",
+    "title": "Survey of Physical‐Domain Adversarial Attack Techniques on Object Detection",
+    "year": 2026,
+    "venue": "IET Computer Vision"
+   }
+  ],
+  "error": null
+ },
+ "Improving the Transferability of Adversarial Attacks on Face Recognition with Diverse Parameters Augmentation": {
+  "entries": [
+   {
+    "doi": "10.1109/cvpr52734.2025.00333",
+    "arxiv": "2411.15555",
+    "title": "Improving the Transferability of Adversarial Attacks on Face Recognition with Diverse Parameters Augmentation",
+    "year": 2025,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.1109/cvpr46437.2021.01167",
+    "arxiv": "2106.15058",
+    "title": "Improving Transferability of Adversarial Patches on Face Recognition with Generative Models",
+    "year": 2021,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.1007/978-3-031-19772-7_32",
+    "arxiv": "2207.05382",
+    "title": "Frequency Domain Model Augmentation for Adversarial Attack",
+    "year": 2022,
+    "venue": "Lecture notes in computer science"
+   }
+  ],
+  "error": null
+ },
+ "UniID: Spoofing Face Authentication System by Universal Identity": {
+  "entries": [
+   {
+    "doi": "10.14722/ndss.2024.241036",
+    "arxiv": "",
+    "title": "UniID: Spoofing Face Authentication System by Universal Identity",
+    "year": 2024,
+    "venue": "Network and Distributed System Security Symposium"
+   },
+   {
+    "doi": "10.48550/arxiv.2405.12786",
+    "arxiv": "2405.12786",
+    "title": "Rethinking the Vulnerabilities of Face Recognition Systems:From a Practical Perspective",
+    "year": 2024,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.21015/vtse.v12i2.1828",
+    "arxiv": "",
+    "title": "Robust Hybrid Texture Descriptor (HTD) and a parallel score based fusion for face verification and liveness detection system",
+    "year": 2024,
+    "venue": "VFAST Transactions on Software Engineering"
+   }
+  ],
+  "error": null
+ },
+ "Transferable Adversarial Facial Images for Privacy Protection": {
+  "entries": [
+   {
+    "doi": "10.1145/3664647.3681344",
+    "arxiv": "2408.01428",
+    "title": "Transferable Adversarial Facial Images for Privacy Protection",
+    "year": 2024,
+    "venue": "ACM International Conference on Multimedia (ACM MM)"
+   },
+   {
+    "doi": "10.1109/cvpr52733.2024.02321",
+    "arxiv": "2405.09882",
+    "title": "DiffAM: Diffusion-Based Adversarial Makeup Transfer for Facial Privacy Protection",
+    "year": 2024,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings"
+   },
+   {
+    "doi": "10.1109/iceict61637.2024.10670767",
+    "arxiv": "",
+    "title": "BeautyGuard: Style Transfer-Based Adversarial Beautification for Facial Privacy Protection",
+    "year": 2024,
+    "venue": "IEEE International Conference on Electronic Information and Communication Technology (ICEICT)"
+   }
+  ],
+  "error": null
+ },
+ "Training-Free Voice Conversion with Factorized Optimal Transport": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-2043",
+    "arxiv": "2506.09709",
+    "title": "Training-Free Voice Conversion with Factorized Optimal Transport",
+    "year": 2025,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.48550/arxiv.2610.01952",
+    "arxiv": "2610.01952",
+    "title": "Shared-State Local Translations for Training-Free Voice Conversion",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.48550/arxiv.2609.27230",
+    "arxiv": "2609.27230",
+    "title": "One-Step Voice Conversion by Learning kNN Transport in WavLM Space",
+    "year": 2026,
+    "venue": "arXiv"
+   }
+  ],
+  "error": null
+ },
+ "VoiceWukong: Benchmarking Deepfake Voice Detection": {
+  "entries": [
+   {
+    "doi": "10.48550/arxiv.2409.06348",
+    "arxiv": "2409.06348",
+    "title": "VoiceWukong: Benchmarking Deepfake Voice Detection",
+    "year": 2025,
+    "venue": "USENIX Security Symposium"
+   },
+   {
+    "doi": "10.1109/ojsp.2026.3652496",
+    "arxiv": "2509.02859",
+    "title": "Speech DF Arena: A Leaderboard for Speech DeepFake Detection Models",
+    "year": 2026,
+    "venue": "IEEE Open Journal of Signal Processing"
+   },
+   {
+    "doi": "10.48550/arxiv.2510.06544",
+    "arxiv": "2510.06544",
+    "title": "Benchmarking Fake Voice Detection in the Fake Voice Generation Arms Race",
+    "year": 2025,
+    "venue": "arXiv"
+   }
+  ],
+  "error": null
+ },
+ "BiCrossMamba-ST: Speech Deepfake Detection with Bidirectional Mamba Spectro-Temporal Cross-Attention": {
+  "entries": [
+   {
+    "doi": "10.21437/interspeech.2025-527",
+    "arxiv": "2505.13930",
+    "title": "BiCrossMamba-ST: Speech Deepfake Detection with Bidirectional Mamba Spectro-Temporal Cross-Attention",
+    "year": 2025,
+    "venue": "Interspeech (USB)"
+   },
+   {
+    "doi": "10.48550/arxiv.2601.02944",
+    "arxiv": "2601.02944",
+    "title": "XLSR-MamBo: Scaling the Hybrid Mamba-Attention Backbone for Audio Deepfake Detection",
+    "year": 2026,
+    "venue": "arXiv"
+   },
+   {
+    "doi": "10.18653/v1/2026.findings-acl.1573",
+    "arxiv": "",
+    "title": "XLSR-MamBo: Scaling the Hybrid Mamba-Attention Backbone for Audio Deepfake Detection",
+    "year": 2026,
+    "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)"
+   }
+  ],
+  "error": null
+ }
+}

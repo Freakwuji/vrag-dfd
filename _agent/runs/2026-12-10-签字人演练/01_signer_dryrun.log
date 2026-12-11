@@ -1,0 +1,11 @@
+exit=0
+$ # 第 39 轮 签字人视角演练：只有 07_交付/签字/*.md 三页纸，照着命令原样敲
+pages 3 commands 12 exit0 12 rate 1.0000
+structure_fields_ok 15/15
+01_A_训练推理.md: cd 05_代码与实验/data exit=0; python.exe render_g2_signoff.py verify exit=0; python.exe retrieval_features.py selftest exit=0
+02_C_评测写作.md: cd 05_代码与实验/data exit=0; python.exe audit_doc_consistency.py run exit=0; python.exe ledger_add.py verify exit=0; python.exe run_gate.py --strict exit=0
+03_D_系统交付.md: cd 05_代码与实验/data exit=0; python.exe ledger_add.py verify exit=0; python.exe render_g2_signoff.py verify exit=0; python.exe make_trace.py --verify exit=0; python.exe run_gate.py --strict exit=0
+01_A_训练推理.md 四要素: {"能自证的命令": true, "不签的后果": true, "签字栏": true, "回传方式": true, "截止日": true}
+02_C_评测写作.md 四要素: {"能自证的命令": true, "不签的后果": true, "签字栏": true, "回传方式": true, "截止日": true}
+03_D_系统交付.md 四要素: {"能自证的命令": true, "不签的后果": true, "签字栏": true, "回传方式": true, "截止日": true}
+token_guard_status（实查于 10:47）: 3562/500000 0.0197元（小时窗口，非累计）

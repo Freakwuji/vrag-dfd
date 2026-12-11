@@ -1,0 +1,7 @@
+exit=0
+$ # 第 40 轮 B13 复核包：sample_visual_audit.py 30 → 60 张盲判 HTML + 答案 key + 指南
+sample: 60 张（fake 30 / real 30）｜跨 54 支源视频｜缺图 0｜写到 sample_n60.jsonl
+kit: 卡片 60｜缩略图 60｜导出函数 True｜泄漏 fkd_id 0 处 / 源视频 0 处｜正对照 fake_00232 在 HTML 里
+产物: 07_交付/B13复核/b13_review_60.html (43.5 KB) + key.csv (6.5 KB) + 复核指南.md
+口径说明: HTML **刻意不显示 label 与源视频名**（显示＝给人答案）；映射只在 key.csv。
+token_guard_status（实查于 11:12）: 4225/500000 0.0236元（小时窗口，非累计）

@@ -1,0 +1,68 @@
+# PROGRESS · VRAG-DFD 课程课题
+
+```
+预算：时长 30 天（12/09–01/08，答辩第 18 周）｜ GPU ≤ 150 h ｜ 评测 ≤ 2 次（预注册 1 + 最终 1）｜ 并发 ≤ 2
+数据侧：工时 ≤ 40 h ｜ GPU ≤ 12 h（仅 DA6）｜ 已用 工时 16.0 h ｜ GPU 0 h ｜ DA0✅ DA1✅(12/12) DA2✅**真实版** DA3✅**双通道+H-D2 判决** DA4🔶**骨架已建（800 条 1:1），待人工标注**（DA5–DA8 待标注/算力）
+已用：Day 0 ｜ GPU 0 h ｜ 评测 0 次 ｜ 轮次 0（排期基准已改为 30 天，见 排期_v2_四周版.md）
+```
+> 触发复审：单次训练 > 3× 预估 ｜ 连续两次改动 ΔAUC < 0.5 pt ｜ 同一报错 3 次 ｜ 剩余 < 4 天仍在调参。
+
+## 门控留痕（约束 #13：没有留痕的门控等于没做）
+
+| 门 | 要求 | 状态 | 何时 | 谁批的 | 批的什么 / 缺什么 |
+|---|---|---|---|---|---|
+| **G1** | 文献 ≥30 条、带可解析 id、`docs/literature.json` + `docs/gaps.md` | **未过** | 2026-12-09 | —（无人批） | 仅课程 95 条清单（非 API、无 id 字段）；缺 `gaps.md`；清单外 8 篇未落盘 |
+| **G2** | 测试集冻结 + 不做清单 + 降级路径 + 判决规则，四人签字 | **未过，且已失效** | 2026-12-09 | —（签字栏空） | `03-experiments.md` §8 四行签字全空；`protocol_id` 无哈希；测试集未冻结。**另：`plan.pdf` 把 Stage-3 改为 RFT/DPO、把 DF40 列为改进①，proto-v1 的 E5 对照臂与“不做清单”双双作废 → 须升 `protocol-v2` 后重过 G2** |
+| **G3** | `check_paper` 退出码 0 + 逐项对账 | **不可评** | 2026-12-09 | — | 无 `paper/`、无 `results/results.json`、无 `docs/trace.md` |
+
+## 变更日志（只追加）
+
+| 日期 | 动作 | 产物 | 备注 |
+|---|---|---|---|
+| 2026-12-09 | 建立课题目录与索引 | `README.md`、`00`–`07` 目录 | 原始材料副本；原件保留 |
+| 2026-12-09 | 读论文 + 出计划 | `03_计划/01-topic.md`、`03_计划/03-experiments.md`、`03_计划/VRAG-DFD_实验流程与四人分工.md` | S1/S3 初稿 |
+| 2026-12-09 | 核对开题报告 vs 论文原文 | `03_计划/开题报告核对清单.md`（13✔ / 7⚠️ / 0✘） | 撤回上一轮对 Stage-3 数据的误判 |
+| 2026-12-09 | 建原文摘录与防错规程 | `04_提取文本/关键原文摘录.md`、`03_计划/读论文错误档案与防错规程.md` | 含 R1–R6 规程与 12 条断言台账 |
+| 2026-12-09 | **S7 独立评审（neg + pos）** | `docs/review.md` | Decision = **Reject**（1:1 平票取保守）；11 条 blocking |
+| 2026-12-09 | **S8 对账** | `docs/evidence-check.md` | **G3 不可评**；`check_paper` exit 2（台账缺失）；`SIG_NO_P` 命中开题报告"显著"表述 |
+| 2026-12-09 | 建立本文件（约束 #13 补漏） | `PROGRESS.md` | 历史门控状态记为"未过"，不追认 |
+| 2026-12-09 | 核对 `plan.pdf`（新计划：Stage-3 改 RFT/DPO） | `03_计划/plan.pdf_核对与风险评估.md` | 3 处方法改动 / 3 处硬冲突；**proto-v1 失效**，G2 转"已失效"；RFT/DPO 偏好数据构造为最大空白 |
+| 2026-12-09 | **数据侧决策 P1–P8 全部按建议采纳生效** | `03_计划/决策/个人_知识库与数据.md`（`data-protocol-v1`） | 抽检≥85% / Type-3≥20% / 只加 CDF-v2 2,000 / 按源+视频划分且重叠剔除 / CDF-v2 200 为主 FFIW·WDF 兜底 / 承担 CLIP-LoRA / 冻版只升版本 / 交付只放清单+脚本+哈希 |
+| 2026-12-09 | 交付数据侧工具并通过冒烟测试 | `05_代码与实验/data/{data_tools.py, config.example.json, README.md}` | inventory / overlap / split / fkd-audit / fkd-score / freeze 六个子命令，exit 0 |
+| 2026-12-09 | **建立数据侧自主流程 DA0–DA8 + 4 条数据侧假设** | `03_计划/我的实验流程_数据侧.md` | H-D1 维度难度差 / H-D2 帧级划分高估 / H-D3 跨域检索退化 / H-D4 Type-3 配比效应；实测磁盘无数据 → DA3 起阻塞，DA1/DA2 可做 |
+| 2026-12-09 | **DA1 仪器校准完成（4/4 PASS）** | `05_代码与实验/data/{label_audit,leak_check,contract_lint,selfcheck}.py`、`docs/instrument-log.md` | P1 升级为 raw+κ 双指标（κ 悖论：raw=0.90 而 κ=0.000）；泄漏量测得出、AUC 高估量测不出，两者分开报 |
+| 2026-12-09 | **DA0 数据可用性核查（全盘扫描）** | `docs/data-availability.md` | 6 源全缺：无 FF++ 抽帧 / 无 FKD / 无 F-CoT / 无 CDF-v2；图像规模扫描仅 1 个无关目录，jsonl 0 命中 → DA3 起阻塞 |
+| 2026-12-09 | **DA2 划分骨架 + 冻版机制验证** | `data/splits/split_v1.json`（skeleton-no-data）、`docs/trace-data.md` | `contract_lint split` = FAIL 0 / WARN 1；`freeze` 产出 `sha256_16=8e3d2dd990973149` |
+| 2026-12-09 | **新增 I5 `fcot_stats.py`（F-CoT 配比）** | `05_代码与实验/data/fcot_stats.py` | 5 条自测：占比/外键/boost 只改 3 字段/新证据类别与样本标签相反/幂等。**修正一个真错**：原实现随机换位，可能换掉本就是错类别的证据、构不成误导；改为只替换"原本类别正确"的那条 |
+| 2026-12-09 | **新增 I6 `retrieval_eval.py`（检索骨干评估）** | `05_代码与实验/data/retrieval_eval.py` | 4 条自测：AUC 四个已知答案（含并列平均秩）/ 排除自身 / 同向堆叠异标签 top-1=0 / 跨域退化判定。口径四变体已声明（硬约束 #15）。**清理**：删掉初版遗留的 `_as_score` 占位与 `_LABELS_CACHE` 死代码 |
+| 2026-12-09 | **自主获取数据集（打通数据来源）** | `docs/data-acquisition.md`、`数据集/ffpp_c23/`、`数据集/sowaiba/`、`数据集/sujay_dfd/` | 实测：huggingface.co 不通、hf-mirror 可用但 LFS 仅 0.08 MB/s（17.9 GB 需 62 h，不可行）→ 改拿清单类小文件。已到手：FF++ 官方划分 15 KB、Sowaiba metadata 5352 对、SUJAY DFD 帧 1000 张（下载中） |
+| 2026-12-09 | **DA2/DA3 真实版：FF++ 官方划分落盘 + 双通道泄漏实测** | `data/build_split_ffpp.py`、`splits/split_v1_ffpp.json` | 360/70/70 对；视频级与**源级**重叠全为 0；判决 PASS；`sha256_16=4363b49e0a6d5ad4`。新增源级通道——自测证明源级泄漏时视频级仍为 0，两级不可互替 |
+| 2026-12-09 | **Sowaiba 配对集 identity 划分 + 一个反假设的实测** | `data/build_split_identity.py`、`splits/split_v1_identity.json` | 实测 `target_face` 重复率仅 1.0%（5352 行 / 5299 值，每身份最多 2 图）→ **该数据集不支持身份级划分**（可用身份只剩 53/5299）。结论：身份只出现一次时帧级划分天然无泄漏，这解释了小数据集上「帧级 vs 视频级」差异为 0 |
+| 2026-12-09 | **首次真实冻版** | `docs/trace-data.md` | 3 个文件带 `sha256_16`：split_v1_ffpp / split_v1_identity / manifest_v1 |
+| 2026-12-09 | **H-D2 判决：帧级 vs 视频级泄漏量（真实 223,919 帧）** | `data/frame_vs_video_split.py`、`docs/h-d2-leak.md`、`splits/h_d2_leak.json` | 视频级划分泄漏 **0.00%**（0/26880 帧，0/140 视频）；帧级随机划分泄漏 **100.00%**（31348/31348 帧，1992/1992 视频）；**Δ=+100.00 pt → H-D2 机制成立**。只算泄漏量，AUC 抬升需模型，分开报 |
+| 2026-12-09 | **发现数据溯源断裂：DFD 与 FF++ 两套命名体系** | `docs/h-d2-leak.md` §3.1 | SUJAY 索引 223,919 帧中 **DeepFakeDetection 31,919 帧（14.3%）video_id 为 DFD 命名**（`01_02__xxx__YVGY8LOK`），与 FF++ `NNN_NNN` 不兼容 → 0 帧可映射官方划分。故 H-D2 对比只覆盖 192,000 帧（85.7%） |
+| 2026-12-09 | **仪器扩到 11 件，全绿** | `data/selfcheck.py` | 新增 I8 `hf_fetch`（抓取+幂等）、I9 `build_split_ffpp`（视频级+源级双通道）、I10 `build_split_identity`（配对集 identity + source 通道）、I11 `frame_vs_video_split`（H-D2 泄漏量差）。**失败仪器数 = 0** |
+| 2026-12-09 | **FKD 骨架真实落盘：800 条 1:1（400 真 / 400 假，同人配对）** | `data/build_fkd.py`、`fkd/fkd_v1_sowaiba_400pairs.jsonl` | 真伪比 **1.00**；`contract_lint fkd` **FAIL=0**；400 组每组都同时含真与假；`region/artifact_desc` 留空标 `pending-annotation`（脚本不代填，须人工按 `docs/annotation-guide.md` 填）；`sha256_16=61f04ccc9f6c7f7a` |
+| 2026-12-09 | **配对集身份划分真实落盘** | `splits/split_v1_sowaiba.json` | 400 身份 → train 280/560 图、val 40/80、test 80/160；**通道1 交集 0，通道2 泄漏 0.0%**，判决 PASS；`sha256_16=7e1842f6984235e7` |
+| 2026-12-09 | **标注规程落盘（P1 的前置）** | `docs/annotation-guide.md` | 三维度分别标 / 六类伪影 / 写法示例（②的判据来源）/ 双盲执行步骤 / 三级处置 / **单帧无法判时序闪烁须标 N/A** |
+| 2026-12-09 | **仪器自检非确定性 → 改为零 socket 确定性自检** | `hf_fetch.py`、`docs/instrument-log.md` §12 | 现象：selfcheck 3 次跑出 `1,0,0`。定位：12 件里只有 `hf_fetch` 不稳（4 轮 `0,1,0,1`），因其自检真去抓 hf-mirror。v1 真实下载 4 次失败 2 → v2 本地 http.server 6 次失败 1 → **v3 假 requests 零 socket 10 次零失败**。顺带修 `run()` 的 `done/el` 除零（`el = max(..., 1e-6)`）。新增回归纪律第 6 条：连续 ≥5 次全 0 才算仪器已校准 |
+| 2026-12-09 | **I4 新增待标注聚合 + I12 `build_fkd`** | `contract_lint.py`、`build_fkd.py`、`selfcheck.py` | 1000 条骨架的 WARN 从 **3001 条降到 3 条**（真错误不再被淹没）；`need()` 加 `allow_empty`；契约自测 6→**7** 条；仪器 **12 件全绿** |
+| 2026-12-09 | **协议修订 P4/P5 → `data-protocol-v1.2`** | `03_计划/决策/个人_知识库与数据.md` | P4 改官方清单为准（可引可审计）+ 视频级与源级双通道；P5 跨库改 celeb-df test parquet 127 MB |
+| 2026-12-09 | **新增 I7 `ledger_add.py`（台账写入闸门）+ 建空台账** | `05_代码与实验/data/ledger_add.py`、`results/results.json` | 7 条自测；在真实台账路径实测两种拒写（log 不存在 / 口径过短+value 越界），exit=1 且未留脏数据。把硬约束 #2 从"靠自觉"变成"写不进去" |
+| 2026-12-09 | **I4 自测从计数式改为 assert + 定位信息** | `05_代码与实验/data/contract_lint.py` | 5 用例 → 6 用例（新增 fcot 外键断 + Type-3 不足），每条断言带明确失败信息 |
+| 2026-12-09 | **fkd-audit 改双人双盲版** | `data/data_tools.py`（新增 `selftest` / `fkd-merge`，`freeze --note`） | 盲法断言：盲表不含 fkd_id/label、A/B 行序不同；A/B 合并表可直接被 `label_audit` 消费（5 条端到端断言） |
+
+## 待办（按 blocking 优先级，源自 `docs/review.md` §二）
+
+| # | 待办 | 阻断项 | 状态 |
+|---|---|---|---|
+| 1 | 台账扩 `evidence_id/fkd_entry_id/prompt_hash` | B9 | ☐ |
+| 2 | proto-v1 落盘哈希 + 四人签字（过 G2） | B5 | ☐ |
+| 3 | p15 加口径声明并降级为"探索性观测" | B1/B4 | ☐ |
+| 4 | 写"效度威胁"节（7B→3B、单 seed、单卡、噪声底缺失） | B7/B10 | ☐ |
+| 5 | 补 `results.json` 骨架 + `render_tables.py` | B1 | ☐ |
+| 6 | 3 seed 造噪声底（200 帧子集即可） | B10/#17 | ☐ |
+| 7 | 最小 demo（mock → 判定+5 证据+拒绝一条）+ 录屏 | B8 | ☐ |
+| 8 | 核 2,500 视频 vs 20 源是否重叠 | B6 | ☐ |
+| 9 | E4（Stage-2 ±RAG）主实验 | B2 | ☐ |
+| 10 | G1 补齐：`literature.json`（≥30，带 id）+ `gaps.md` | G1 | ☐ |

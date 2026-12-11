@@ -1,0 +1,4 @@
+$ build_celebdf_subset.py verify
+exit=0
+
+== celebdf 子集校验：10135 条，问题 0 ==

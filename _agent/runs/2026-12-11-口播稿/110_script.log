@@ -1,0 +1,12 @@
+exit=0
+# 答辩口播稿（数据侧 90 秒）+ 数字全可追
+## build_defense_script.py selftest  exit=0
+== build_defense_script 自检 ==
+  [PASS] 正对照：稿子里 33 处数字全部落在现算集合内
+  [PASS] 正对照：链数 / 引用数 / 仪器数都直接写进稿子（不是形容词）
+  [PASS] 反向对照：把行数改成 999 → 判为野数字，拒绝出稿
+  [PASS] 反向对照：插一个无出处的小数 0.0123 → 同样拒绝
+  [PASS] 反向对照：台账行数 +1 → 旧稿当场被判过期（数字真的现算，不是常量）
+  自检全部通过
+## build_defense_script.py run  exit=0
+→ D:\My World\Study\项目\内容安全实验\课题\07_交付\答辩口播稿-数据侧.md（1076 字符，数字全部现算可追）

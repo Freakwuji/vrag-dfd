@@ -1,0 +1,23 @@
+$ cross_domain_retrieval.py run --feats D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\feats\proxy_v2.json --json-out D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\feats\h_d3_proxy_v2.json
+exit=0
+
+== H-D3 跨域检索退化（同一任务、只换查询来源）==
+  骨干 classical-proxy ｜ 维度 321 ｜ k=5 ｜ KB 800 条（real 400 / fake 400）
+  查询臂                             n     top1     top5    零假设max   p(≥obs) 超零假设
+  in_domain_sowaiba_fake        400   0.5350   1.0000    0.5525     0.300 **否**
+      空查询 0 ｜ 零假设 20 次置换：mean 0.5100 sd 0.0276
+  cross_celebdf_mirror_test_fake   1695   0.7959   0.9994    0.6201     0.000 是
+      空查询 0 ｜ 零假设 20 次置换：mean 0.4771 sd 0.0858
+  cross_celebdf_mirror_test_real     35   0.2286   1.0000    0.6857     1.000 **否**
+      空查询 0 ｜ 零假设 20 次置换：mean 0.5114 sd 0.0828
+  cross_dfd_deepfakedetection_fake   1000   0.7100   1.0000    0.6550     0.000 是
+      空查询 0 ｜ 零假设 20 次置换：mean 0.5252 sd 0.0850
+  Δ top-1（同域 − 跨域）= -17.50 pt（门槛 10 pt）
+  ⚠ 两臂 top-5 均已饱和（1.000 / 1.000）⇒ k=5 上该指标没有区分力
+  判决：不可判定：骨干在该任务上不具备区分力（至少一臂未超过置换零假设上界）
+  必须与结论同时写出的混淆：
+    · 方法变了（inswapper_128 → 目标域方法）
+    · 数据源/压缩变了（静态配对图 → 视频抽帧/不同后处理）
+    · 骨干是 classical-proxy，非 CLIP-LoRA/Effort
+  口径：知识库固定为 Sowaiba；同域最相似者一律排除同 pair（否则会检索到自己的配对图＝泄漏答案）
+  已写 D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\feats\h_d3_proxy_v2.json

@@ -1,0 +1,7 @@
+exit=0
+# 第 61 轮收尾实测
+docs/instrument-index.md：45 件（派生自 selfcheck.py 的 INSTRUMENTS，行数=件数）
+gate 失败步数 0；selfcheck 失败仪器 0（45 件）
+一致性 20 处计数声明 1.0000；哈希 123 处不符 0
+redeliver verify 全绿：31 页 23271 字符 / 152≡152；单章 3 页 26 小数
+包内清单承诺 802 逐字节 802 完整性 1.0000｜.py 73｜台账 362

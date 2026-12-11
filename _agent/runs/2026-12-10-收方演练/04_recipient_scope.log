@@ -1,0 +1,20 @@
+exit=0
+$ # 收方视角：解压 07_交付/源码包.zip 后按包内承诺逐条跑
+package_files 112  extracted_files 114
+in_package_committed_commands ledger_add.py verify exit=0; audit_doc_commands.py run exit=0; audit_doc_consistency.py run exit=0
+repo_level_selfcheck_in_package exit=9 failures=9 -> paper_numbers,feature_ablation,clip_baseline,fix_t3_40_arm,render_g2_signoff,build_demo_fixture,build_code_manifest,audit_doc_consistency,build_report_full_docx
+numeric_mismatch_failures 0（唯一红线）
+acceptance_surface = 3 条实测命令 + SHA256SUMS 逐字节；selfcheck / run_gate --strict / make_trace --verify 在运行说明里标明为仓库级检查
+token_guard_status（实查于 08:59）: hourlyTokens=7222/500000 cost=0.0397元（小时窗口非累计）
+
+CORRECTION duplicate_arcname: 上面那次打包（清单 112）里 07_交付/README.md 被写入两次，zip 里出现同名条目（zipfile UserWarning: Duplicate name），解压只保留最后一条——这是我把 TARGETS 并进 payload 时引入的。已修：payload 按包内路径去重，同名不同来源直接拒绝打包。
+measured_after_fix package_files 113 extracted_files 115 sha256sums_lines 113 duplicate_warnings 0
+in_package_committed_commands_after_fix ledger_add.py verify exit=0; audit_doc_commands.py run exit=0; audit_doc_consistency.py run exit=0
+token_guard_status（实查于 09:02）: 7222/500000 0.0397元 小时窗口非累计
+
+hash_verify（python 逐字节，绕开 PowerShell GBK 控制台）:
+  SHA256SUMS 113 条 -> 逐字节一致 113, 不符 0
+  未被哈希清单覆盖的文件: ['SHA256SUMS.txt', '运行说明.md']（前者自指必然除外；后者是打包时生成的说明文件，**是遗留小缺口，下轮补进清单**）
+  zip 条目 115, 重名条目 0
+  注：先前用 Get-Content 读 SHA256SUMS 得到的『哈希清单有但没解出来』与『不一致』全是 GBK 控制台乱码造成的假象，文件本身没问题；已改用 python 复核。
+token_guard_status（实查于 09:12）: hourlyTokens=7222/500000 cost=0.0397元（小时窗口非累计）

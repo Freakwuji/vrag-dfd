@@ -1,0 +1,20 @@
+﻿== H-D3 跨域检索退化（同一任务、只换查询来源）==
+  骨干 dry-synthetic ｜ 维度 64 ｜ k=5 ｜ KB 800 条（real 400 / fake 400）
+  查询臂                             n     top1     top5    零假设max   p(≥obs) 超零假设
+  in_domain_sowaiba_fake        400   0.4950   0.9700    0.5275     0.500 **否**
+      空查询 0 ｜ 零假设 20 次置换：mean 0.4891 sd 0.0257
+  cross_celebdf_mirror_test_fake   1695   0.5044   0.9711    0.5245     0.250 **否**
+      空查询 0 ｜ 零假设 20 次置换：mean 0.4975 sd 0.0122
+  cross_celebdf_mirror_test_real     35   0.3714   1.0000    0.6286     1.000 **否**
+      空查询 0 ｜ 零假设 20 次置换：mean 0.5086 sd 0.0655
+  cross_dfd_deepfakedetection_fake   1000   0.4930   0.9790    0.5310     0.600 **否**
+      空查询 0 ｜ 零假设 20 次置换：mean 0.4967 sd 0.0164
+  Δ top-1（同域 − 跨域）= +0.20 pt（门槛 10 pt）
+  判决：不可判定：骨干在该任务上不具备区分力（至少一臂未超过置换零假设上界）
+  必须与结论同时写出的混淆：
+    · 方法变了（inswapper_128 → 目标域方法）
+    · 数据源/压缩变了（静态配对图 → 视频抽帧/不同后处理）
+    · 骨干是 classical-proxy，非 CLIP-LoRA/Effort
+  口径：知识库固定为 Sowaiba；同域最相似者一律排除同 pair（否则会检索到自己的配对图＝泄漏答案）
+  已写 feats/_h_d3_dry.json
+exit=0

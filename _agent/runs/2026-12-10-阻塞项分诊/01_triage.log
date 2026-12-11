@@ -1,0 +1,13 @@
+﻿已补 §5.8 预注册/事后/效度威胁
+FAIL  locatable_before \内容安全实验\课题\05_代码与实验\data\results\results.json ==
+  FAIL log 文件不存在：_agent/runs/2026-12-10-阻塞项分诊/01_triage.log（数字无法追溯，拒绝入账）
+  提示：先补日志/代码哈希，再入账。台账不是草稿本。
+
+FAIL  b13_confirmed_entry \内容安全实验\课题\05_代码与实验\data\results\results.json ==
+  FAIL log 文件不存在：_agent/runs/2026-12-10-阻塞项分诊/01_triage.log（数字无法追溯，拒绝入账）
+  提示：先补日志/代码哈希，再入账。台账不是草稿本。
+
+docs/blockers-triage.md 已生成（26 行，13 条分诊，留空检查通过）
+论文局限与 §5.8 已修（局限 1/2 原本已在替现状撒谎）；分诊表的『留空即拒』内置在 build_triage 里
+exit=0
+

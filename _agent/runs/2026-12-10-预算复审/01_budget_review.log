@@ -1,0 +1,13 @@
+exit=0
+$ python _budget_review.py   # 测量 + 生成 docs/budget-review.md
+ledger_rows 239  first 2026-12-09T21:31:47+08:00  last 2026-12-10T07:32:44+08:00
+span_hours 10.0158
+active_hours_capped20 7.7228
+rundir_span_hours 10.4437  rundirs 28
+tally_in_progress_md 61.2  rounds 29  drift 6.1103
+instruments 35 buckets {'实验与判定（判据 ①②④）': 24, '证据链基础设施（判据 ① + 自证）': 5, '交付物（判据 ⑤；其中 4 件是我自己加的）': 6}
+gap_median_min 0.0 gap_max_h 1.12
+token_guard_status（人工抄录，小时窗口非累计）: hourlyTokens=9718/500000 cost=0.0528元 bypass=no
+
+CORRECTION token_guard: 本文件里那行 token-guard 读数是**跨轮复制**的，没有在该轮当场查询，时间戳不可信，作废。
+CORRECTION measured_now: hourlyTokens=7222/500000 cost=0.0397元/0 bypass=no limited=no（token_guard_status 于 08:35 实查）

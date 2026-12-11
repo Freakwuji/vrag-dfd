@@ -1,0 +1,132 @@
+{
+ "Bad Actor, Good Advisor: Exploring the Role of Large Language Models in Fake News Detection": {
+  "url": "http://export.arxiv.org/api/query?search_query=ti%3A%22Bad%20Actor%2C%20Good%20Advisor%3A%20Exploring%20the%20Role%20of%20Large%20Language%20Models%20in%20Fake%20News%20Detection%22&start=0&max_results=3",
+  "entries": [
+   {
+    "id": "http://arxiv.org/abs/2309.12247v2",
+    "title": "Bad Actor, Good Advisor: Exploring the Role of Large Language Models in Fake News Detection",
+    "published": "2023-09-21",
+    "authors": [
+     "Beizhe Hu",
+     "Qiang Sheng",
+     "Juan Cao",
+     "Yuhui Shi",
+     "Yang Li",
+     "Danding Wang",
+     "Peng Qi"
+    ]
+   }
+  ],
+  "error": null
+ },
+ "On Fake News Detection with LLM Enhanced Semantics Mining": {
+  "url": "http://export.arxiv.org/api/query?search_query=ti%3A%22On%20Fake%20News%20Detection%20with%20LLM%20Enhanced%20Semantics%20Mining%22&start=0&max_results=3",
+  "entries": [],
+  "error": null
+ },
+ "Unified Evidence Enhancement Inference Framework for Fake News Detection": {
+  "url": "http://export.arxiv.org/api/query?search_query=ti%3A%22Unified%20Evidence%20Enhancement%20Inference%20Framework%20for%20Fake%20News%20Detection%22&start=0&max_results=3",
+  "entries": [],
+  "error": null
+ },
+ "Natural Language-centered Inference Network for Multi-modal Fake News Detection": {
+  "url": "http://export.arxiv.org/api/query?search_query=ti%3A%22Natural%20Language-centered%20Inference%20Network%20for%20Multi-modal%20Fake%20News%20Detection%22&start=0&max_results=3",
+  "entries": [],
+  "error": null
+ },
+ "Generate First, Then Sample: Enhancing Fake News Detection with LLM-Augmented Reinforced Sampling": {
+  "url": "http://export.arxiv.org/api/query?search_query=ti%3A%22Generate%20First%2C%20Then%20Sample%3A%20Enhancing%20Fake%20News%20Detection%20with%20LLM-Augmented%20Reinforced%20Sampling%22&start=0&max_results=3",
+  "entries": [],
+  "error": null
+ },
+ "DRES: Fake News Detection by Dynamic Representation and Ensemble Selection": {
+  "url": "http://export.arxiv.org/api/query?search_query=ti%3A%22DRES%3A%20Fake%20News%20Detection%20by%20Dynamic%20Representation%20and%20Ensemble%20Selection%22&start=0&max_results=3",
+  "entries": [
+   {
+    "id": "http://arxiv.org/abs/2509.16893v2",
+    "title": "DRES: Fake news detection by dynamic representation and ensemble selection",
+    "published": "2025-09-21",
+    "authors": [
+     "Faramarz Farhangian",
+     "Leandro A. Ensina",
+     "George D. C. Cavalcanti",
+     "Rafael M. O. Cruz"
+    ]
+   }
+  ],
+  "error": null
+ },
+ "Cross-Domain Fake News Detection based on Dual-Granularity Adversarial Training": {
+  "url": "http://export.arxiv.org/api/query?search_query=ti%3A%22Cross-Domain%20Fake%20News%20Detection%20based%20on%20Dual-Granularity%20Adversarial%20Training%22&start=0&max_results=3",
+  "entries": [],
+  "error": null
+ },
+ "Robust Misinformation Detection by Visiting Potential Commonsense Conflict": {
+  "url": "http://export.arxiv.org/api/query?search_query=ti%3A%22Robust%20Misinformation%20Detection%20by%20Visiting%20Potential%20Commonsense%20Conflict%22&start=0&max_results=3",
+  "entries": [
+   {
+    "id": "http://arxiv.org/abs/2504.21604v1",
+    "title": "Robust Misinformation Detection by Visiting Potential Commonsense Conflict",
+    "published": "2025-04-30",
+    "authors": [
+     "Bing Wang",
+     "Ximing Li",
+     "Changchun Li",
+     "Bingrui Zhao",
+     "Bo Fu",
+     "Renchu Guan",
+     "Shengsheng Wang"
+    ]
+   }
+  ],
+  "error": null
+ },
+ "Reasoning About the Unsaid: Misinformation Detection with Omission-Aware Graph Inference": {
+  "url": "http://export.arxiv.org/api/query?search_query=ti%3A%22Reasoning%20About%20the%20Unsaid%3A%20Misinformation%20Detection%20with%20Omission-Aware%20Graph%20Inference%22&start=0&max_results=3",
+  "entries": [
+   {
+    "id": "http://arxiv.org/abs/2512.01728v1",
+    "title": "Reasoning About the Unsaid: Misinformation Detection with Omission-Aware Graph Inference",
+    "published": "2025-12-01",
+    "authors": [
+     "Zhengjia Wang",
+     "Danding Wang",
+     "Qiang Sheng",
+     "Jiaying Wu",
+     "Juan Cao"
+    ]
+   }
+  ],
+  "error": null
+ },
+ "MAGE: Machine-generated Text Detection in the Wild": {
+  "url": "http://export.arxiv.org/api/query?search_query=ti%3A%22MAGE%3A%20Machine-generated%20Text%20Detection%20in%20the%20Wild%22&start=0&max_results=3",
+  "entries": [],
+  "error": "URLError: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+ },
+ "IDLIST:2006.07397,2410.06126,2411.15633,2503.14853": {
+  "entries": [
+   {
+    "id": "2503.14853",
+    "title": "Unlocking the Capabilities of Large Vision-Language Models for Generalizable and Explainable Deepfake Detection",
+    "year": "2025"
+   },
+   {
+    "id": "2006.07397",
+    "title": "The DeepFake Detection Challenge (DFDC) Dataset",
+    "year": "2020"
+   },
+   {
+    "id": "2411.15633",
+    "title": "Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection",
+    "year": "2024"
+   },
+   {
+    "id": "2410.06126",
+    "title": "X2-DFD: A framework for eXplainable and eXtendable Deepfake Detection",
+    "year": "2024"
+   }
+  ],
+  "error": null
+ }
+}

@@ -1,0 +1,22 @@
+exit=0
+$ python audit_doc_commands.py selftest
+== audit_doc_commands 自检 ==
+  [PASS] 正对照：9 处（6 条唯一）文档命令全部可解析，其中只读真跑 5 条 exit=0、1 条只核存在性
+  [PASS] 反向对照：臆造脚本名 → 点名
+  [PASS] 反向对照：臆造子命令 → 在源码字面核对里被抓
+  [PASS] 反向对照：臆造参数同样被抓（纯静态，不会被 --help 副作用牵连）
+  [PASS] 反向对照：文档集为空/被改名 → 拒绝给出通过率（空集不算通过）
+  自检全部通过
+
+exit=0
+$ python audit_doc_commands.py run
+== 文档命令可执行性审计 ==
+  扫描 9 份文档，9 处命令 / 6 条唯一
+  可解析率 1.0000（不解析的就是文档里的假命令）
+  只读命令真跑：5 绿 / 0 不绿 / 1 条只核存在性
+
+instruments_registered 36  code_sha a23866c7580f2cff
+token_guard_status（人工抄录，小时窗口非累计）: hourlyTokens=9718/500000 cost=0.0528元 抄录于 08:30
+
+CORRECTION token_guard: 本文件里那行 token-guard 读数是**跨轮复制**的，没有在该轮当场查询，时间戳不可信，作废。
+CORRECTION measured_now: hourlyTokens=7222/500000 cost=0.0397元/0 bypass=no limited=no（token_guard_status 于 08:35 实查）

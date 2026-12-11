@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Run Manifest",
+  "type": "object",
+  "required": ["run_id", "owner", "created_at"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "owner": {"type": "string", "enum": ["P1", "P2", "P3", "P4"]},
+    "created_at": {"type": "string"},
+    "code_version": {"type": "string"},
+    "dataset": {"type": "string"},
+    "kb_version": {"type": "string"},
+    "model": {"type": "string"},
+    "config": {"type": "object"},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": true
+}

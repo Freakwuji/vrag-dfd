@@ -1,0 +1,40 @@
+﻿== build_code_manifest 自检 ==
+  [PASS] 正对照：盘上 47 个脚本全部有身份（仪器 28 / 辅助 19），哈希齐
+  [PASS] 正对照：登记表 28 件全部能在盘上找到实体文件
+  [PASS] 反向对照：脚本失去身份登记 → 构建失败（不许有黑户）
+  [PASS] 反向对照：辅助件登记了名字但用途为空 → 构建失败
+  [PASS] 反向对照：真源目录里残留 `_*.py` 一次性脚本 → 构建失败（归档不是可选项）
+  [PASS] 渲染：复验入口 + 清单 + 『不包含什么』齐备
+  自检 5 条断言全部通过
+exit=0
+
+== 源码包清单已生成 ==
+  盘上脚本 47：仪器 28 ｜ 辅助件 19（黑户 0）
+  → D:\My World\Study\项目\内容安全实验\课题\07_交付\code
+exit=0
+
+selfcheck 已登记 I29 build_code_manifest
+FAIL  code_identity \项目\内容安全实验\课题\05_代码与实验\data\results\results.json ==
+  FAIL log 文件不存在：_agent/runs/2026-12-10-源码包清单/01_code_manifest.log（数字无法追溯，拒绝入账）
+  提示：先补日志/代码哈希，再入账。台账不是草稿本。
+
+FAIL  code_orphan \项目\内容安全实验\课题\05_代码与实验\data\results\results.json ==
+  FAIL log 文件不存在：_agent/runs/2026-12-10-源码包清单/01_code_manifest.log（数字无法追溯，拒绝入账）
+  提示：先补日志/代码哈希，再入账。台账不是草稿本。
+
+FAIL  selfcheck_registered_v13 \项目\内容安全实验\课题\05_代码与实验\data\results\results.json ==
+  FAIL log 文件不存在：_agent/runs/2026-12-10-源码包清单/01_code_manifest.log（数字无法追溯，拒绝入账）
+  提示：先补日志/代码哈希，再入账。台账不是草稿本。
+
+论文仪器计数 28→29
+Traceback (most recent call last):
+  File "D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\_code_book.py", line 59, in <module>
+    io.open(D, "w", encoding="utf-8", newline="\n").write("""# B1 收尾：开题 p15 那页怎么改（给 C 直接粘贴）
+TypeError: TextIOWrapper.write() takes no keyword arguments
+exit=1
+
+== 源码包清单已生成 ==
+  盘上脚本 47：仪器 29 ｜ 辅助件 18（黑户 0）
+  → D:\My World\Study\项目\内容安全实验\课题\07_交付\code
+exit=0
+

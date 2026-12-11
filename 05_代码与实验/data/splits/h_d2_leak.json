@@ -1,0 +1,68 @@
+{
+ "n_frames": 223919,
+ "n_videos": 3000,
+ "n_groups": 2000,
+ "unmatched_originals": 0,
+ "unmapped_to_official": 31919,
+ "excluded_rate": 0.14254708175724257,
+ "by_category": {
+  "DeepFakeDetection": {
+   "n": 31919,
+   "mapped": 0
+  },
+  "Deepfakes": {
+   "n": 32000,
+   "mapped": 32000
+  },
+  "Face2Face": {
+   "n": 32000,
+   "mapped": 32000
+  },
+  "FaceShifter": {
+   "n": 32000,
+   "mapped": 32000
+  },
+  "FaceSwap": {
+   "n": 32000,
+   "mapped": 32000
+  },
+  "NeuralTextures": {
+   "n": 32000,
+   "mapped": 32000
+  },
+  "original": {
+   "n": 32000,
+   "mapped": 32000
+  }
+ },
+ "counts": {
+  "video_level": {
+   "test": 26880,
+   "train": 138240,
+   "val": 26880,
+   "unmapped": 31919
+  },
+  "frame_level": {
+   "test": 31348,
+   "train": 161223,
+   "val": 31348
+  }
+ },
+ "leak_video_level": {
+  "n_test": 26880,
+  "leak": 0,
+  "rate": 0.0,
+  "leak_videos": 0,
+  "n_test_videos": 140
+ },
+ "leak_frame_level": {
+  "n_test": 31348,
+  "leak": 31348,
+  "rate": 1.0,
+  "leak_videos": 1992,
+  "n_test_videos": 1992
+ },
+ "delta_rate": 1.0,
+ "verdict": "帧级划分泄漏显著高于视频级：Δ=100.0 pt，H-D2 的机制成立",
+ "caveat": "只统计被官方清单覆盖的帧；未被覆盖的类别（如 DeepFakeDetection，video_id 为 DFD 命名 01_02__xxx__YVGY8LOK）不参与本对比。Δ 是**泄漏量**差，不是 AUC 差——AUC 抬升需模型，与泄漏量分开报（D2 纪律）。"
+}

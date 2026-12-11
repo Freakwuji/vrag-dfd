@@ -1,0 +1,4 @@
+exit=0
+# 冷启动复验：源码包解到空目录 → 8 条命令 + redeliver render(18 步) + 越界/写盘检测
+== 冷启动 8/8 命令 exit=0 ｜越界 0 ｜真机未被写 ｜ exit=2 属预期 → 通过 ==
+仅差：宿主 office_convert 转 pdf（宿主工具，python 子进程调不到）

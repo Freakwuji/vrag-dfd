@@ -1,0 +1,31 @@
+exit=0
+== 盘上资产实测（第 48 轮）==
+== audit_asset_fkd 自检 ==
+  [PASS] 两个库：16751×1024、解析余量 0、全部单位向量
+  [PASS] 两库差异只在 real 侧：8376 条 frames→frames_all（fake 侧逐条同路径）
+  [PASS] 路径级与源级交集均为 0；480 帧全部落盘；标签 {'FF-DF': 60, 'FF-F2F': 60, 'FF-FS': 60, 'FF-NT': 60, 'FF-real': 240}
+  [PASS] 反向对照：把一条测试路径塞进库集合，交集从 0 变 1（deepfakes_detection_datasets/faceforensics++/man）
+  [PASS] 缺件判断：不存在的库目录会被判为缺失，不会返回 0 条冒充通过
+  自检全部通过
+
+== 盘上 FKD 实测 ==
+  ffpp_effort  向量 16751 × 1024 ｜尾部残留 0 ｜范数 1.0000–1.0000 ｜单位向量 True
+               标签 {'FF-NT': 2097, 'FF-FS': 2096, 'FF-DF': 2094, 'FF-F2F': 2088, 'FF-real': 8376} ｜ 源 1397 ｜ annotation 非空 16751 条 ｜ 索引 68612141 B
+               元数据路径：绝对路径 0 条 ｜相对路径 16751 条
+  ffpp_clip    向量 16751 × 1024 ｜尾部残留 0 ｜范数 1.0000–1.0000 ｜单位向量 True
+               标签 {'FF-NT': 2097, 'FF-FS': 2096, 'FF-DF': 2094, 'FF-F2F': 2088, 'FF-real': 8376} ｜ 源 1397 ｜ annotation 非空 16751 条 ｜ 索引 68612141 B
+               元数据路径：绝对路径 16751 条 ｜相对路径 0 条
+  两库路径逐条一致：False ｜不同 8376 条（其中 real 侧 8376 / 共 8376 条 real）｜frames→frames_all 8376 条
+     首处不同：
+       effort deepfakes_detection_datasets/faceforensics++/original_sequences/youtube/c23/frames/446/245.png
+       clip   deepfakes_detection_datasets/faceforensics++/original_sequences/youtube/c23/frames_all/446/245.png
+== 建库集 vs 测试集 ==
+  路径 16751 vs 480 ｜交集 0
+  源   1397 vs 40 ｜交集 0
+  测试帧落盘 480 / manifest 480 ｜标签 {'FF-DF': 60, 'FF-F2F': 60, 'FF-FS': 60, 'FF-NT': 60, 'FF-real': 240}
+—— 结论：全部对齐（可入账） ——
+
+口径：不装 faiss，直接按 IndexFlatIP 的文件布局（45 字节头 + ntotal×1024 个 float32）解析，
+  解析余量必须为 0 才算读对；两库路径比较先剥绝对前缀、再以 deepfakes_detection_datasets/ 为锚对齐。
+结论：16751×1024、全部单位向量、annotation 全非空；建库集与测试集路径级与源级交集均为 0；
+  两库差异全部落在 real 侧（frames vs frames_all，8376 条），fake 侧逐条同路径。

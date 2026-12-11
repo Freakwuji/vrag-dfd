@@ -1,0 +1,11 @@
+$ python fcot_stats.py stats --fcot D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\fcot\fcot_v1_t3_40.jsonl --fkd D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\fkd\fkd_v1_sowaiba_400pairs.jsonl
+exit=0
+
+== F-CoT 审计（P2：Type-3 >=20%，evidence_ids=5，外键 100%）==
+  条目总数        : 800
+  Type-1/2/3      : 238 / 242 / 320
+  Type-3 占比     : 40.0%
+  evidence_ids 长度错 : 0
+  外键断裂（FKD 里查不到）: 0
+  FKD 索引大小    : 800
+  判定：PASS

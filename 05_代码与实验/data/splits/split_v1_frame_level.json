@@ -1,0 +1,29 @@
+{
+ "protocol_id": "data-protocol-v1.2",
+ "created": "2026-12-09",
+ "basis": "random-frames",
+ "n_frames": 223919,
+ "counts": {
+  "test": 31348,
+  "train": 161223,
+  "val": 31348
+ },
+ "asserts": {
+  "test_train_disjoint_frames": true,
+  "train_val_disjoint_frames": true
+ },
+ "leak_audit": {
+  "verdict": "see frame_vs_video_split.py report",
+  "leak": {
+   "n_test": 31348,
+   "leak": 31348,
+   "rate": 1.0,
+   "leak_videos": 1992,
+   "n_test_videos": 1992
+  }
+ },
+ "sha256_16": {
+  "digest": "46dfff65953c0f86",
+  "scope": "canonical-json-minus-this-field"
+ }
+}

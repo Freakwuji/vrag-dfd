@@ -1,0 +1,7 @@
+exit=0
+$ python ingest_b13_judgments.py selftest
+自检 4 例：全对（acc 1.0 / det 1.0 / fa 0.0）、全反（acc 0.0 / fa 1.0）、59 行被拒、取值 2 被拒
+PASS 计数 4/4
+口径：accuracy=判对/已判（看不出不计）；detect=伪造图被判伪造；false_alarm=真图被判伪造；human_verified=accuracy（人工与金标一致率，不是模型指标）
+说明：以上数字来自**我自己合成的 csv**（正/负对照），**不是人工判定结果**——人工判定率仍 0.0000。
+token_guard_status（实查于 11:31）: 4225/500000 0.0236元（11:12 实查值；本轮未重查）

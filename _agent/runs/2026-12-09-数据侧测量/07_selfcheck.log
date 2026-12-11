@@ -1,0 +1,18 @@
+$ python selfcheck.py
+exit=0
+
+== 数据侧仪器自检 ==
+[PASS] data_tools     清点 / 重叠 / 划分 / 抽检(双盲) / 合并 / 冻版
+[PASS] label_audit    raw + Cohen's kappa + bootstrap CI
+[PASS] leak_check     帧级 vs 视频级泄漏量
+[PASS] contract_lint  split/fkd/fcot/manifest/results 契约与外键
+[PASS] fcot_stats     三类占比 / 外键 / Type-3 提到 20% 的对照版
+[PASS] retrieval_eval top-1/top-5 / 帧级与视频级 AUC / H-D3
+[PASS] ledger_add     台账写入：无 log/sha/seeds/口径 → 拒写
+[PASS] hf_fetch       hf-mirror 抓取：下载 + 幂等 skip
+[PASS] build_split_ffpp FF++ 官方划分：视频级 + 源级双通道泄漏
+[PASS] build_split_identity 配对集 identity 划分 + source 通道量化
+[PASS] frame_vs_video_split H-D2：帧级 vs 视频级泄漏量差
+[PASS] build_fkd      索引+像素 → FKD 骨架（真实存在性/1:1/id 唯一/契约兼容）
+[PASS] build_fcot     FKD → F-CoT 三类（k=5/外键/无同源泄漏/T3≥20%/对付假Type-3）
+—— 失败仪器数 = 0 ——

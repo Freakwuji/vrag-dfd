@@ -1,0 +1,13 @@
+exit=0
+1 # 一条命令重出全部交付物（第 28 轮）
+动机：重出顺序是有依赖的，而且**顺序错已经被抓过一次**（第 23 轮先打包再 make_trace → 包内 trace 缺新日志 → 空目录复验红）。
+  依赖写在人脑里，交出去就丢。写成 `redeliver.py`：12 步，顺序即依赖（trace 早于打包、门在最后）。
+【能力边界照实说】docx → pdf 只能走宿主 office_convert（MCP 工具），python 子进程调不到。
+  所以脚本不假装会转，改成校验「pdf 不比 docx 旧」。且**只要本次重渲过 docx，pdf 必然旧**——
+  于是这一步不计入脚本失败，单独标「待转」，退出码 2 与「脚本红了」分开（否则跑完永远红，人会开始无视它）。
+  → 拆成 redeliver.py render / verify / run 三个入口。
+实测：selftest 4 条（顺序约束 trace<打包、门在最后、pdf 新鲜度正负对照、步数）全过；
+  verify：机械门 exit=0、仪器自检 0 失败、整本 pdf OK（docx 16:00:23 / pdf 16:01:45）、单章 pdf OK（16:02:45）。
+过程中被自己的门抓到两次，都修了：
+  · build_code_manifest 报「黑户脚本：redeliver.py」——新脚本必须在 code_helpers.json 里写清用途，否则进不了清单（辅助件 20→21，黑户 0）；
+  · run_gate 的 trace 自证报「内容已变：redeliver.py」——改脚本后必须重跑 make_trace，这条门一直在工作。

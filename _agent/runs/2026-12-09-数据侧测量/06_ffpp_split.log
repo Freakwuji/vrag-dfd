@@ -1,0 +1,5 @@
+$ python contract_lint.py split D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\splits\split_v1_ffpp.json
+exit=0
+
+== 契约校验：split ==
+—— FAIL=0 WARN=0 ——

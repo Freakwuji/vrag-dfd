@@ -1,0 +1,16 @@
+exit=0
+# 第 72 轮：数字溯源查询（仪器 #56）
+## trace_number.py selftest exit=0
+== trace_number 自检 ==
+  [PASS] 正对照：用台账第一行的数 0.2 去追，命中自己
+  [PASS] 负对照：0.9999999 未命中，且给出最近候选（差 1e-07）
+  [PASS] 日志判据：真行日志 无 exit=0（该行需补）；不存在的日志被判「不在盘上」
+  [PASS] 正对照：1.0 与 1.0000 视为同数
+  自检全部通过
+## trace_number.py 0.7375 exit=0
+命中 1 行台账：
+  行 325｜REAL-BB/q_effort__lib_ffpp_effort/top1_acc(same_source) = 0.7375  n=480  seeds=['deterministic']
+     日志在盘（1362 B，独立 exit=0：有）
+     code_sha b4a50b158960e379｜top-1 0.7375 ｜AUC 0.8131 ｜假召回 0.7708 ｜真召回 0.7042。「same_source」= 0.7375
+  文档里：paper\main.md 3 处
+→ 结论：可追（1 行 + 日志带 exit=0）

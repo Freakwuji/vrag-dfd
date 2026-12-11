@@ -1,0 +1,55 @@
+$ paper_numbers.py
+exit=0
+
+== 论文数字（全部现算） ==
+  in_domain_sowaiba_fake                 n=400   top1=0.5350 top5=1.0000 null_mean=0.5100 null_max=0.5525 p=0.300 超=False
+  cross_celebdf_mirror_test_fake         n=1695  top1=0.7959 top5=0.9994 null_mean=0.4771 null_max=0.6201 p=0.000 超=True
+  cross_celebdf_mirror_test_real         n=35    top1=0.2286 top5=1.0000 null_mean=0.5114 null_max=0.6857 p=1.000 超=False
+  cross_dfd_deepfakedetection_fake       n=1000  top1=0.7100 top5=1.0000 null_mean=0.5252 null_max=0.6550 p=0.000 超=True
+  派生：swing=0.5673  drop_pt_dfd=-17.50  top5_saturated=False
+  审计：仪器 17 ｜ 断言 208 ｜ trace 68 ｜ 冻结 12
+
+  已写 D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\results\paper_numbers.md
+  已写 D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\results\paper_numbers.json
+**表 1 划分泄漏：视频级 vs 帧级（H-D2 机制）**
+
+| 划分方式 | 测试帧数 | 泄漏率 | 口径 |
+|---|---|---|---|
+| 官方视频级 | 26880 | 0.00 | 测试帧的源视频是否出现在训练/验证集 |
+| 帧级随机 | 31348 | 1.00 | 同一批帧改按帧随机划分 |
+| Δ（帧级−视频级） | 223919 | 1.00 | 分母=可映射帧总数 |
+
+**表 2 H-D3 四臂跨库检索（代理骨干）**
+
+| 查询臂 | n | top-1 | top-5 | 零假设均值 | 零假设上界 | p(≥观测) | 超零假设 |
+|---|---|---|---|---|---|---|---|
+| 同域（Sowaiba→Sowaiba） | 400 | 0.5350 | 1.0000 | 0.5100 | 0.5525 | 0.300 | 否 |
+| 跨库（Sowaiba→celeb-df 镜像，fake） | 1695 | 0.7959 | 0.9994 | 0.4771 | 0.6201 | 0.000 | 是 |
+| 跨库（Sowaiba→celeb-df 镜像，real） | 35 | 0.2286 | 1.0000 | 0.5114 | 0.6857 | 1.000 | 否 |
+| 跨库（Sowaiba→DFD，fake） | 1000 | 0.7100 | 1.0000 | 0.5252 | 0.6550 | 0.000 | 是 |
+
+**表 3 跨库子集实况（DA7）**
+
+| 项 | 值 | 口径 |
+|---|---|---|
+| 清洗后帧数 | 10135 | 剔除同 path 跨标签冲突后 |
+| 唯一 video_id | 37 | 目标写 200，按实报 |
+| fake 占比 | 0.9837 | fake/(real+fake)，真实只有 165 帧 |
+| 同 path 跨标签冲突 | 15 | 索引自相矛盾，整组剔除 |
+
+**表 4 审计规模**
+
+| 项 | 值 | 来源 |
+|---|---|---|
+| 已验证仪器 | 17 | `selfcheck.py` 登记条目（连续 5 次全 0） |
+| 断言总数 | 208 | 数据目录 21 个脚本行首 `assert` |
+| trace 覆盖文件 | 68 | `docs/trace.md` 表行，verify 全一致 |
+| 冻结产物 | 12 | 台账 `frozen` 数组 |
+
+**派生量（由本脚本计算，已单独入账）**
+
+| 量 | 值 | 定义 |
+|---|---|---|
+| `swing` | 0.5673 | 跨库 fake 臂与 real 臂 top-1 之差的绝对值 |
+| `drop_pt_dfd` | -17.50 | 同域 − 跨库 DFD，单位百分点（方向为负） |
+| `top5_saturated` | false | 四臂 top-5 是否全部饱和在 1 |

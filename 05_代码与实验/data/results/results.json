@@ -1,0 +1,6497 @@
+{
+ "schema": "results/v1",
+ "rows": [
+  {
+   "exp": "H-D2",
+   "arm": "video_level",
+   "dataset": "ffpp_frames",
+   "metric": "leak_rate",
+   "metric_variant": "video_level_split",
+   "value": 0.0,
+   "n": 26880,
+   "n_kind": "frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "2fd11e8a16660abc",
+   "log": "_agent\\runs\\2026-12-09-数据侧测量\\01_h_d2.log",
+   "ts": "2026-12-09T21:31:47+08:00",
+   "note": "测试帧中其源视频出现在训练/验证集的比例；官方视频级划分"
+  },
+  {
+   "exp": "H-D2",
+   "arm": "frame_level",
+   "dataset": "ffpp_frames",
+   "metric": "leak_rate",
+   "metric_variant": "frame_level_split",
+   "value": 1.0,
+   "n": 31348,
+   "n_kind": "frames",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "2fd11e8a16660abc",
+   "log": "_agent\\runs\\2026-12-09-数据侧测量\\01_h_d2.log",
+   "ts": "2026-12-09T21:31:47+08:00",
+   "note": "同一批帧改按帧随机划分；泄漏必然为 100%（每视频 32-160 帧不可能整侧落）"
+  },
+  {
+   "exp": "H-D2",
+   "arm": "delta",
+   "dataset": "ffpp_frames",
+   "metric": "leak_rate_delta",
+   "metric_variant": "frame_minus_video",
+   "value": 1.0,
+   "n": 223919,
+   "n_kind": "frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "2fd11e8a16660abc",
+   "log": "_agent\\runs\\2026-12-09-数据侧测量\\01_h_d2.log",
+   "ts": "2026-12-09T21:31:47+08:00",
+   "note": "Δ=帧级−视频级；判据 Δ≥10pt ⇒ H-D2 机制成立。仅覆盖 85.7% 帧（DFD 31,919 帧命名体系不可映射）"
+  },
+  {
+   "exp": "DA4",
+   "arm": "fkd_skeleton",
+   "dataset": "sowaiba_400pairs",
+   "metric": "fkd_real_fake_ratio",
+   "metric_variant": "ratio_fake_over_real",
+   "value": 1.0,
+   "n": 800,
+   "n_kind": "images",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "2fd11e8a16660abc",
+   "log": "_agent\\runs\\2026-12-09-数据侧测量\\02_fkd.log",
+   "ts": "2026-12-09T21:31:47+08:00",
+   "note": "FKD 骨架真伪比=1.000（400 真/400 假）；region/artifact_desc 待人工标注，未进 Stage-2"
+  },
+  {
+   "exp": "DA5",
+   "arm": "main_t3_20",
+   "dataset": "sowaiba_fcot",
+   "metric": "type3_share",
+   "metric_variant": "share_t3_20pct_main_arm",
+   "value": 0.2,
+   "n": 800,
+   "n_kind": "samples",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "2fd11e8a16660abc",
+   "log": "_agent\\runs\\2026-12-09-数据侧测量\\03_fcot_main.log",
+   "ts": "2026-12-09T21:31:47+08:00",
+   "note": "主臂：Type-1/2/3 = 320/320/160；外键断 0，同源泄漏 0；cot_text 待模型生成"
+  },
+  {
+   "exp": "DA5",
+   "arm": "control_t3_40",
+   "dataset": "sowaiba_fcot",
+   "metric": "type3_share",
+   "metric_variant": "share_t3_40pct_control_arm",
+   "value": 0.4,
+   "n": 800,
+   "n_kind": "samples",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "2fd11e8a16660abc",
+   "log": "_agent\\runs\\2026-12-09-数据侧测量\\04_fcot_t3_40.log",
+   "ts": "2026-12-09T21:31:47+08:00",
+   "note": "H-D4 对照臂：238/242/320；与主臂只差 Type-3 配比（_diff_only_expected 断言）"
+  },
+  {
+   "exp": "DA2",
+   "arm": "identity_split",
+   "dataset": "sowaiba_400pairs",
+   "metric": "source_leak_rate",
+   "metric_variant": "channel2_source_identity",
+   "value": 0.0,
+   "n": 160,
+   "n_kind": "images",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "2fd11e8a16660abc",
+   "log": "_agent\\runs\\2026-12-09-数据侧测量\\05_identity_split.log",
+   "ts": "2026-12-09T21:31:47+08:00",
+   "note": "通道2：测试假图的原料脸在 train/val 出现的比例；0.0% ⇒ 两通道均干净"
+  },
+  {
+   "exp": "DA7",
+   "arm": "celebdf_mirror",
+   "dataset": "third_party_celebdf",
+   "metric": "frames",
+   "metric_variant": "kept_after_cleaning",
+   "value": 10135.0,
+   "n": 10135,
+   "n_kind": "frames",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b3515ebd66903fed",
+   "log": "_agent\\runs\\2026-12-09-跨库与HD3\\06_celebdf_build.log",
+   "ts": "2026-12-09T21:54:50+08:00",
+   "note": "第三方 celeb-df 镜像 test 划分清洗后保留行数；剔除 15 条同 path 跨标签冲突（raw 0/1 互斥）"
+  },
+  {
+   "exp": "DA7",
+   "arm": "celebdf_mirror",
+   "dataset": "third_party_celebdf",
+   "metric": "videos",
+   "metric_variant": "unique_video_id",
+   "value": 37.0,
+   "n": 37,
+   "n_kind": "videos",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b3515ebd66903fed",
+   "log": "_agent\\runs\\2026-12-09-跨库与HD3\\06_celebdf_build.log",
+   "ts": "2026-12-09T21:54:50+08:00",
+   "note": "目标要求 200 视频，实测仅 37 —— 按实报，不凑数"
+  },
+  {
+   "exp": "DA7",
+   "arm": "celebdf_mirror",
+   "dataset": "third_party_celebdf",
+   "metric": "class_balance",
+   "metric_variant": "fake_over_total",
+   "value": 0.9837,
+   "n": 10135,
+   "n_kind": "frames",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b3515ebd66903fed",
+   "log": "_agent\\runs\\2026-12-09-跨库与HD3\\06_celebdf_build.log",
+   "ts": "2026-12-09T21:54:50+08:00",
+   "note": "标签映射按数据集卡 {'0':Fake,'1':Real} 反转成 1=fake；极端不平衡，real 仅 165"
+  },
+  {
+   "exp": "DA7",
+   "arm": "label_conflict",
+   "dataset": "third_party_celebdf",
+   "metric": "conflict_paths",
+   "metric_variant": "same_path_two_labels",
+   "value": 15.0,
+   "n": 15,
+   "n_kind": "paths",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b3515ebd66903fed",
+   "log": "_agent\\runs\\2026-12-09-跨库与HD3\\06_celebdf_build.log",
+   "ts": "2026-12-09T21:54:50+08:00",
+   "note": "索引自相矛盾的 path 数，整组剔除；不猜哪边对"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "proxy_in_domain",
+   "dataset": "sowaiba_x_sowaiba",
+   "metric": "retrieval_top1",
+   "metric_variant": "classical_proxy_inswapper_fake",
+   "value": 0.535,
+   "n": 400,
+   "n_kind": "frames",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b3515ebd66903fed",
+   "log": "_agent\\runs\\2026-12-09-跨库与HD3\\04_h_d3_run.log",
+   "ts": "2026-12-09T21:54:50+08:00",
+   "note": "同域 fake 查询 top-1 标签命中率；置换零假设 mean 0.5100 / max 0.5525 ⇒ p=0.30，未超上界"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "proxy_cross_celebdf_fake",
+   "dataset": "sowaiba_x_celebdf",
+   "metric": "retrieval_top1",
+   "metric_variant": "classical_proxy_celebdf_fake",
+   "value": 0.7959,
+   "n": 1695,
+   "n_kind": "frames",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b3515ebd66903fed",
+   "log": "_agent\\runs\\2026-12-09-跨库与HD3\\04_h_d3_run.log",
+   "ts": "2026-12-09T21:54:50+08:00",
+   "note": "跨库 fake 查询；超过零假设上界，但同域未超 ⇒ 该指标测的是域可分性而非真实性"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "proxy_cross_celebdf_real",
+   "dataset": "sowaiba_x_celebdf",
+   "metric": "retrieval_top1",
+   "metric_variant": "classical_proxy_celebdf_real",
+   "value": 0.2286,
+   "n": 35,
+   "n_kind": "frames",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b3515ebd66903fed",
+   "log": "_agent\\runs\\2026-12-09-跨库与HD3\\04_h_d3_run.log",
+   "ts": "2026-12-09T21:54:50+08:00",
+   "note": "跨库 real 查询仅 0.2286，**低于**零假设均值 ⇒ 两方向大幅摆动，证实指标被域统计主导"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "proxy_cross_dfd_fake",
+   "dataset": "sowaiba_x_dfd",
+   "metric": "retrieval_top1",
+   "metric_variant": "classical_proxy_dfd_fake",
+   "value": 0.71,
+   "n": 1000,
+   "n_kind": "frames",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b3515ebd66903fed",
+   "log": "_agent\\runs\\2026-12-09-跨库与HD3\\04_h_d3_run.log",
+   "ts": "2026-12-09T21:54:50+08:00",
+   "note": "DFD 全 fake、单类目标域；仅作对照，不参与判决"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "data_pipeline",
+   "metric": "count",
+   "metric_variant": "selfcheck_registered",
+   "value": 17.0,
+   "n": 17,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "32eaa79e85ee310b",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\01_audit_stats.log",
+   "ts": "2026-12-09T22:08:18+08:00",
+   "note": "已验证仪器数（selfcheck 登记条目）；连续 5 次全 0 退出"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "assertions",
+   "dataset": "data_pipeline",
+   "metric": "count",
+   "metric_variant": "assert_lines_in_data_scripts",
+   "value": 208.0,
+   "n": 208,
+   "n_kind": "assertions",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "32eaa79e85ee310b",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\01_audit_stats.log",
+   "ts": "2026-12-09T22:08:18+08:00",
+   "note": "数据目录 21 个脚本里行首 assert 的条数；只增不减"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "trace_files",
+   "dataset": "data_pipeline",
+   "metric": "count",
+   "metric_variant": "trace_md_table_rows",
+   "value": 68.0,
+   "n": 68,
+   "n_kind": "files",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "32eaa79e85ee310b",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\01_audit_stats.log",
+   "ts": "2026-12-09T22:08:18+08:00",
+   "note": "docs/trace.md 登记文件数；make_trace --verify 需一致"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "frozen_artifacts",
+   "dataset": "data_pipeline",
+   "metric": "count",
+   "metric_variant": "ledger_frozen_entries",
+   "value": 12.0,
+   "n": 12,
+   "n_kind": "files",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "32eaa79e85ee310b",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\01_audit_stats.log",
+   "ts": "2026-12-09T22:08:18+08:00",
+   "note": "台账 frozen 数组长度；check_paper 会逐个重算 sha256 比对"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "swing",
+   "dataset": "sowaiba_x_celebdf",
+   "metric": "top1_swing",
+   "metric_variant": "abs_fake_minus_real",
+   "value": 0.5673,
+   "n": 1730,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "32eaa79e85ee310b",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:18+08:00",
+   "note": "跨库 fake 臂与 real 臂 top-1 之差的绝对值；用于说明指标被域统计主导"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "drop_pt_dfd",
+   "dataset": "sowaiba_x_dfd",
+   "metric": "drop_pt",
+   "metric_variant": "in_domain_minus_cross",
+   "value": -17.5,
+   "n": 1400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "32eaa79e85ee310b",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:18+08:00",
+   "note": "同域 − 跨库(DFD)，单位百分点；**方向为负**，不得写成「跨域检索未退化」"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "sowaiba_x_target",
+   "metric": "retrieval_top5",
+   "metric_variant": "classical_proxy_in_domain_sowaiba_fake",
+   "value": 1.0,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:53+08:00",
+   "note": "表 2 单元格：in_domain_sowaiba_fake 臂的 retrieval_top5；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "sowaiba_x_target",
+   "metric": "null_mean",
+   "metric_variant": "classical_proxy_in_domain_sowaiba_fake",
+   "value": 0.51,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:53+08:00",
+   "note": "表 2 单元格：in_domain_sowaiba_fake 臂的 null_mean；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "sowaiba_x_target",
+   "metric": "null_max",
+   "metric_variant": "classical_proxy_in_domain_sowaiba_fake",
+   "value": 0.5525,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:53+08:00",
+   "note": "表 2 单元格：in_domain_sowaiba_fake 臂的 null_max；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "sowaiba_x_target",
+   "metric": "p_ge_observed",
+   "metric_variant": "classical_proxy_in_domain_sowaiba_fake",
+   "value": 0.3,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:53+08:00",
+   "note": "表 2 单元格：in_domain_sowaiba_fake 臂的 p_ge_observed；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "sowaiba_x_target",
+   "metric": "retrieval_top5",
+   "metric_variant": "classical_proxy_cross_celebdf_mirror_test_fake",
+   "value": 0.9994,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:53+08:00",
+   "note": "表 2 单元格：cross_celebdf_mirror_test_fake 臂的 retrieval_top5；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "sowaiba_x_target",
+   "metric": "null_mean",
+   "metric_variant": "classical_proxy_cross_celebdf_mirror_test_fake",
+   "value": 0.4771,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:53+08:00",
+   "note": "表 2 单元格：cross_celebdf_mirror_test_fake 臂的 null_mean；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "sowaiba_x_target",
+   "metric": "null_max",
+   "metric_variant": "classical_proxy_cross_celebdf_mirror_test_fake",
+   "value": 0.6201,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:53+08:00",
+   "note": "表 2 单元格：cross_celebdf_mirror_test_fake 臂的 null_max；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "sowaiba_x_target",
+   "metric": "p_ge_observed",
+   "metric_variant": "classical_proxy_cross_celebdf_mirror_test_fake",
+   "value": 0.0,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:53+08:00",
+   "note": "表 2 单元格：cross_celebdf_mirror_test_fake 臂的 p_ge_observed；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "sowaiba_x_target",
+   "metric": "retrieval_top5",
+   "metric_variant": "classical_proxy_cross_celebdf_mirror_test_real",
+   "value": 1.0,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:53+08:00",
+   "note": "表 2 单元格：cross_celebdf_mirror_test_real 臂的 retrieval_top5；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "sowaiba_x_target",
+   "metric": "null_mean",
+   "metric_variant": "classical_proxy_cross_celebdf_mirror_test_real",
+   "value": 0.5114,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:54+08:00",
+   "note": "表 2 单元格：cross_celebdf_mirror_test_real 臂的 null_mean；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "sowaiba_x_target",
+   "metric": "null_max",
+   "metric_variant": "classical_proxy_cross_celebdf_mirror_test_real",
+   "value": 0.6857,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:54+08:00",
+   "note": "表 2 单元格：cross_celebdf_mirror_test_real 臂的 null_max；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "sowaiba_x_target",
+   "metric": "p_ge_observed",
+   "metric_variant": "classical_proxy_cross_celebdf_mirror_test_real",
+   "value": 1.0,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:54+08:00",
+   "note": "表 2 单元格：cross_celebdf_mirror_test_real 臂的 p_ge_observed；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "sowaiba_x_target",
+   "metric": "retrieval_top5",
+   "metric_variant": "classical_proxy_cross_dfd_deepfakedetection_fake",
+   "value": 1.0,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:54+08:00",
+   "note": "表 2 单元格：cross_dfd_deepfakedetection_fake 臂的 retrieval_top5；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "sowaiba_x_target",
+   "metric": "null_mean",
+   "metric_variant": "classical_proxy_cross_dfd_deepfakedetection_fake",
+   "value": 0.5252,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:54+08:00",
+   "note": "表 2 单元格：cross_dfd_deepfakedetection_fake 臂的 null_mean；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "sowaiba_x_target",
+   "metric": "null_max",
+   "metric_variant": "classical_proxy_cross_dfd_deepfakedetection_fake",
+   "value": 0.655,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:54+08:00",
+   "note": "表 2 单元格：cross_dfd_deepfakedetection_fake 臂的 null_max；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "sowaiba_x_target",
+   "metric": "p_ge_observed",
+   "metric_variant": "classical_proxy_cross_dfd_deepfakedetection_fake",
+   "value": 0.0,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "0"
+   ],
+   "code_sha": "b55166cf2fd3db29",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\02_paper_numbers.log",
+   "ts": "2026-12-09T22:08:54+08:00",
+   "note": "表 2 单元格：cross_dfd_deepfakedetection_fake 臂的 p_ge_observed；零假设为 20 次标签置换的上界口径"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "data_pipeline",
+   "metric": "count",
+   "metric_variant": "selfcheck_registered_v2",
+   "value": 18.0,
+   "n": 18,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0645042d13fad4ea",
+   "log": "_agent\\runs\\2026-12-09-论文对账\\03_audit_stats_v2.log",
+   "ts": "2026-12-09T22:23:18+08:00",
+   "note": "第二轮实测：上一版 17 件，新增 paper_numbers 一件（渲染器本身也要自检），故为 18 件；自检见 04_paper_numbers_selftest.log"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "full",
+   "dataset": "proxy_v2",
+   "metric": "top1_in",
+   "metric_variant": "full_top1",
+   "value": 0.535,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:45+08:00",
+   "note": "特征族 full（321 维）单独重归一化后的检索命中率"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "full",
+   "dataset": "proxy_v2",
+   "metric": "top1_in_null_max",
+   "metric_variant": "full_null_in",
+   "value": 0.5525,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:45+08:00",
+   "note": "同一臂 20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "full",
+   "dataset": "proxy_v2",
+   "metric": "top1_dfd",
+   "metric_variant": "full_top1_dfd",
+   "value": 0.71,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:45+08:00",
+   "note": "特征族 full（321 维）单独重归一化后的检索命中率"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "full",
+   "dataset": "proxy_v2",
+   "metric": "top1_dfd_null_max",
+   "metric_variant": "full_null_dfd",
+   "value": 0.655,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:45+08:00",
+   "note": "同一臂 20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "full",
+   "dataset": "proxy_v2",
+   "metric": "top1_real",
+   "metric_variant": "full_top1_real",
+   "value": 0.2286,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:45+08:00",
+   "note": "特征族 full（321 维）单独重归一化后的检索命中率"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "full",
+   "dataset": "proxy_v2",
+   "metric": "top1_real_null_max",
+   "metric_variant": "full_null_real",
+   "value": 0.6857,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:45+08:00",
+   "note": "同一臂 20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "lbp",
+   "dataset": "proxy_v2",
+   "metric": "top1_in",
+   "metric_variant": "lbp_top1",
+   "value": 0.93,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:45+08:00",
+   "note": "特征族 lbp（256 维）单独重归一化后的检索命中率"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "lbp",
+   "dataset": "proxy_v2",
+   "metric": "top1_in_null_max",
+   "metric_variant": "lbp_null_in",
+   "value": 0.56,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:45+08:00",
+   "note": "同一臂 20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "lbp",
+   "dataset": "proxy_v2",
+   "metric": "top1_dfd",
+   "metric_variant": "lbp_top1_dfd",
+   "value": 0.993,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:45+08:00",
+   "note": "特征族 lbp（256 维）单独重归一化后的检索命中率"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "lbp",
+   "dataset": "proxy_v2",
+   "metric": "top1_dfd_null_max",
+   "metric_variant": "lbp_null_dfd",
+   "value": 0.786,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:45+08:00",
+   "note": "同一臂 20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "lbp",
+   "dataset": "proxy_v2",
+   "metric": "top1_real",
+   "metric_variant": "lbp_top1_real",
+   "value": 0.0,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:45+08:00",
+   "note": "特征族 lbp（256 维）单独重归一化后的检索命中率"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "lbp",
+   "dataset": "proxy_v2",
+   "metric": "top1_real_null_max",
+   "metric_variant": "lbp_null_real",
+   "value": 0.8286,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:45+08:00",
+   "note": "同一臂 20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "fft",
+   "dataset": "proxy_v2",
+   "metric": "top1_in",
+   "metric_variant": "fft_top1",
+   "value": 0.64,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:45+08:00",
+   "note": "特征族 fft（8 维）单独重归一化后的检索命中率"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "fft",
+   "dataset": "proxy_v2",
+   "metric": "top1_in_null_max",
+   "metric_variant": "fft_null_in",
+   "value": 0.565,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:46+08:00",
+   "note": "同一臂 20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "fft",
+   "dataset": "proxy_v2",
+   "metric": "top1_dfd",
+   "metric_variant": "fft_top1_dfd",
+   "value": 1.0,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:46+08:00",
+   "note": "特征族 fft（8 维）单独重归一化后的检索命中率"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "fft",
+   "dataset": "proxy_v2",
+   "metric": "top1_dfd_null_max",
+   "metric_variant": "fft_null_dfd",
+   "value": 0.965,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:46+08:00",
+   "note": "同一臂 20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "fft",
+   "dataset": "proxy_v2",
+   "metric": "top1_real",
+   "metric_variant": "fft_top1_real",
+   "value": 0.0,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:46+08:00",
+   "note": "特征族 fft（8 维）单独重归一化后的检索命中率"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "fft",
+   "dataset": "proxy_v2",
+   "metric": "top1_real_null_max",
+   "metric_variant": "fft_null_real",
+   "value": 0.9714,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:46+08:00",
+   "note": "同一臂 20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "sharp",
+   "dataset": "proxy_v2",
+   "metric": "top1_in",
+   "metric_variant": "sharp_top1",
+   "value": 0.705,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:46+08:00",
+   "note": "特征族 sharp（3 维）单独重归一化后的检索命中率"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "sharp",
+   "dataset": "proxy_v2",
+   "metric": "top1_in_null_max",
+   "metric_variant": "sharp_null_in",
+   "value": 0.56,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:46+08:00",
+   "note": "同一臂 20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "sharp",
+   "dataset": "proxy_v2",
+   "metric": "top1_dfd",
+   "metric_variant": "sharp_top1_dfd",
+   "value": 0.997,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:46+08:00",
+   "note": "特征族 sharp（3 维）单独重归一化后的检索命中率"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "sharp",
+   "dataset": "proxy_v2",
+   "metric": "top1_dfd_null_max",
+   "metric_variant": "sharp_null_dfd",
+   "value": 0.781,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:46+08:00",
+   "note": "同一臂 20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "sharp",
+   "dataset": "proxy_v2",
+   "metric": "top1_real",
+   "metric_variant": "sharp_top1_real",
+   "value": 0.0571,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:46+08:00",
+   "note": "特征族 sharp（3 维）单独重归一化后的检索命中率"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "sharp",
+   "dataset": "proxy_v2",
+   "metric": "top1_real_null_max",
+   "metric_variant": "sharp_null_real",
+   "value": 0.7429,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:46+08:00",
+   "note": "同一臂 20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "dim",
+   "dataset": "proxy_v2",
+   "metric": "feature_dim",
+   "metric_variant": "lbp_family_dim_of_321",
+   "value": 256.0,
+   "n": 321,
+   "n_kind": "dims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:55+08:00",
+   "note": "lbp 族的维度数；321 为描述子总维"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "dim",
+   "dataset": "proxy_v2",
+   "metric": "feature_dim",
+   "metric_variant": "fft_family_dim_of_321",
+   "value": 8.0,
+   "n": 321,
+   "n_kind": "dims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:55+08:00",
+   "note": "fft 族的维度数；321 为描述子总维"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "dim",
+   "dataset": "proxy_v2",
+   "metric": "feature_dim",
+   "metric_variant": "sharp_family_dim_of_321",
+   "value": 3.0,
+   "n": 321,
+   "n_kind": "dims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:30:55+08:00",
+   "note": "sharp 族的维度数；321 为描述子总维"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "dim",
+   "dataset": "proxy_v2",
+   "metric": "feature_dim",
+   "metric_variant": "total_concat_dim",
+   "value": 321.0,
+   "n": 321,
+   "n_kind": "dims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:31:14+08:00",
+   "note": "HSV48+LBP256+径向FFT8+锐度3+通道6 的拼接总维"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "repo",
+   "metric": "count",
+   "metric_variant": "selfcheck_registered_v3",
+   "value": 19.0,
+   "n": 19,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "dd4f47ef507883ea",
+   "log": "_agent/runs/2026-12-09-特征族消融/02_selftest.log",
+   "ts": "2026-12-09T23:38:49+08:00",
+   "note": "selfcheck.py 登记条目数；v3 加入 feature_ablation（产表 3 的数字）"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "no_chan",
+   "dataset": "proxy_v2",
+   "metric": "top1_in",
+   "metric_variant": "no_chan_top1",
+   "value": 0.825,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:40:09+08:00",
+   "note": "去掉 chan 后（其余四族、整体 L2）的同域 top-1"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "no_hsv",
+   "dataset": "proxy_v2",
+   "metric": "top1_in",
+   "metric_variant": "no_hsv_top1",
+   "value": 0.5325,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:40:09+08:00",
+   "note": "去掉 hsv 后（其余四族、整体 L2）的同域 top-1"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "dim",
+   "dataset": "proxy_v2",
+   "metric": "feature_dim",
+   "metric_variant": "no_chan_dim_of_321",
+   "value": 315.0,
+   "n": 321,
+   "n_kind": "dims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:40:09+08:00",
+   "note": "no_chan 配置的维度数"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "dim",
+   "dataset": "proxy_v2",
+   "metric": "feature_dim",
+   "metric_variant": "no_hsv_dim_of_321",
+   "value": 273.0,
+   "n": 321,
+   "n_kind": "dims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:40:09+08:00",
+   "note": "no_hsv 配置的维度数"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "dim",
+   "dataset": "proxy_v2",
+   "metric": "feature_dim",
+   "metric_variant": "hsv_family_dim_of_321",
+   "value": 48.0,
+   "n": 321,
+   "n_kind": "dims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:40:29+08:00",
+   "note": "hsv 族的维度数；321 为描述子总维"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "dim",
+   "dataset": "proxy_v2",
+   "metric": "feature_dim",
+   "metric_variant": "chan_family_dim_of_321",
+   "value": 6.0,
+   "n": 321,
+   "n_kind": "dims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "171a7dc506168671",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:40:29+08:00",
+   "note": "chan 族的维度数；321 为描述子总维"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "proxy_v2",
+   "metric": "top1",
+   "metric_variant": "blocknorm_in",
+   "value": 0.7875,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:38+08:00",
+   "note": "每族等权归一化（blocknorm）后的 top-1 命中率"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "proxy_v2",
+   "metric": "top5",
+   "metric_variant": "blocknorm_in",
+   "value": 0.99,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:38+08:00",
+   "note": "同口径 top-5"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "proxy_v2",
+   "metric": "null_mean",
+   "metric_variant": "blocknorm_in",
+   "value": 0.4996,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:38+08:00",
+   "note": "20 次标签置换的 top-1 均值"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "blocknorm_in",
+   "value": 0.5725,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:38+08:00",
+   "note": "20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "proxy_v2",
+   "metric": "p_ge_obs",
+   "metric_variant": "blocknorm_in",
+   "value": 0.0,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:38+08:00",
+   "note": "置换检验 p（观测≥置换）"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "proxy_v2",
+   "metric": "top1",
+   "metric_variant": "blocknorm_celebdf_fake",
+   "value": 0.9581,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:38+08:00",
+   "note": "每族等权归一化（blocknorm）后的 top-1 命中率"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "proxy_v2",
+   "metric": "top5",
+   "metric_variant": "blocknorm_celebdf_fake",
+   "value": 1.0,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:39+08:00",
+   "note": "同口径 top-5"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "proxy_v2",
+   "metric": "null_mean",
+   "metric_variant": "blocknorm_celebdf_fake",
+   "value": 0.495,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:39+08:00",
+   "note": "20 次标签置换的 top-1 均值"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "blocknorm_celebdf_fake",
+   "value": 0.682,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:39+08:00",
+   "note": "20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "proxy_v2",
+   "metric": "p_ge_obs",
+   "metric_variant": "blocknorm_celebdf_fake",
+   "value": 0.0,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:39+08:00",
+   "note": "置换检验 p（观测≥置换）"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "proxy_v2",
+   "metric": "top1",
+   "metric_variant": "blocknorm_celebdf_real",
+   "value": 0.0571,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:39+08:00",
+   "note": "每族等权归一化（blocknorm）后的 top-1 命中率"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "proxy_v2",
+   "metric": "top5",
+   "metric_variant": "blocknorm_celebdf_real",
+   "value": 0.4857,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:39+08:00",
+   "note": "同口径 top-5"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "proxy_v2",
+   "metric": "null_mean",
+   "metric_variant": "blocknorm_celebdf_real",
+   "value": 0.5086,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:39+08:00",
+   "note": "20 次标签置换的 top-1 均值"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "blocknorm_celebdf_real",
+   "value": 1.0,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:39+08:00",
+   "note": "20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "proxy_v2",
+   "metric": "p_ge_obs",
+   "metric_variant": "blocknorm_celebdf_real",
+   "value": 1.0,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:39+08:00",
+   "note": "置换检验 p（观测≥置换）"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "proxy_v2",
+   "metric": "top1",
+   "metric_variant": "blocknorm_dfd_fake",
+   "value": 0.987,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:39+08:00",
+   "note": "每族等权归一化（blocknorm）后的 top-1 命中率"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "proxy_v2",
+   "metric": "top5",
+   "metric_variant": "blocknorm_dfd_fake",
+   "value": 1.0,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:39+08:00",
+   "note": "同口径 top-5"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "proxy_v2",
+   "metric": "null_mean",
+   "metric_variant": "blocknorm_dfd_fake",
+   "value": 0.5323,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:40+08:00",
+   "note": "20 次标签置换的 top-1 均值"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "blocknorm_dfd_fake",
+   "value": 0.751,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:40+08:00",
+   "note": "20 次标签置换的 top-1 上界"
+  },
+  {
+   "exp": "H-D3",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "proxy_v2",
+   "metric": "p_ge_obs",
+   "metric_variant": "blocknorm_dfd_fake",
+   "value": 0.0,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fb00800b9706e147",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:47:40+08:00",
+   "note": "置换检验 p（观测≥置换）"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "energy",
+   "dataset": "proxy_v2",
+   "metric": "share",
+   "metric_variant": "chan_share_of_321",
+   "value": 0.9949,
+   "n": 321,
+   "n_kind": "dims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:53:38+08:00",
+   "note": "321 维原口径（整条一次 L2）下通道统计 6 维占的能量份额"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "energy",
+   "dataset": "proxy_v2",
+   "metric": "share",
+   "metric_variant": "lbp_share_of_321",
+   "value": 1e-06,
+   "n": 321,
+   "n_kind": "dims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:53:38+08:00",
+   "note": "同口径下 LBP 纹理 256 维占的能量份额（=0.0001%）"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "energy",
+   "dataset": "proxy_v2",
+   "metric": "ratio",
+   "metric_variant": "max_over_min_share",
+   "value": 848215.9,
+   "n": 321,
+   "n_kind": "dims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:53:38+08:00",
+   "note": "最大族/最小族能量份额比值"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "swing",
+   "dataset": "proxy_v2",
+   "metric": "top1_swing",
+   "metric_variant": "blocknorm_abs_fake_minus_real",
+   "value": 0.901,
+   "n": 1730,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:53:38+08:00",
+   "note": "blocknorm 口径下跨库 fake 与 real 两臂的绝对落差"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "drop_pt_dfd",
+   "dataset": "proxy_v2",
+   "metric": "drop_pt",
+   "metric_variant": "blocknorm_in_minus_cross",
+   "value": -19.95,
+   "n": 1400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:53:39+08:00",
+   "note": "blocknorm 口径下同域减跨域 DFD（百分点）；负值=跨域更高"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "blocknorm_no_chan",
+   "dataset": "proxy_v2",
+   "metric": "top1_in",
+   "metric_variant": "blocknorm_no_chan_top1",
+   "value": 0.8075,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:54:25+08:00",
+   "note": "每族等权 + 去掉通道统计族的同域 top-1"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "no_chan",
+   "dataset": "proxy_v2",
+   "metric": "retrieval_top1",
+   "metric_variant": "no_chan_top1",
+   "value": 0.825,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:40+08:00",
+   "note": "no_chan 配置下 in_domain_sowaiba_fake 臂 top-1"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "no_chan",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "no_chan_null_in",
+   "value": 0.565,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:40+08:00",
+   "note": "no_chan 配置下 in_domain_sowaiba_fake 臂的置换零假设上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "no_chan",
+   "dataset": "proxy_v2",
+   "metric": "retrieval_top1",
+   "metric_variant": "no_chan_top1_dfd",
+   "value": 0.999,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:40+08:00",
+   "note": "no_chan 配置下 cross_dfd_deepfakedetection_fake 臂 top-1"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "no_chan",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "no_chan_null_dfd",
+   "value": 0.964,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:40+08:00",
+   "note": "no_chan 配置下 cross_dfd_deepfakedetection_fake 臂的置换零假设上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "no_chan",
+   "dataset": "proxy_v2",
+   "metric": "retrieval_top1",
+   "metric_variant": "no_chan_top1_real",
+   "value": 0.0,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:40+08:00",
+   "note": "no_chan 配置下 cross_celebdf_mirror_test_real 臂 top-1"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "no_chan",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "no_chan_null_real",
+   "value": 0.8857,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:40+08:00",
+   "note": "no_chan 配置下 cross_celebdf_mirror_test_real 臂的置换零假设上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "blocknorm",
+   "dataset": "proxy_v2",
+   "metric": "retrieval_top1",
+   "metric_variant": "blocknorm_top1",
+   "value": 0.7875,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:40+08:00",
+   "note": "blocknorm 配置下 in_domain_sowaiba_fake 臂 top-1"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "blocknorm",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "blocknorm_null_in",
+   "value": 0.5725,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:41+08:00",
+   "note": "blocknorm 配置下 in_domain_sowaiba_fake 臂的置换零假设上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "blocknorm",
+   "dataset": "proxy_v2",
+   "metric": "retrieval_top1",
+   "metric_variant": "blocknorm_top1_dfd",
+   "value": 0.987,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:41+08:00",
+   "note": "blocknorm 配置下 cross_dfd_deepfakedetection_fake 臂 top-1"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "blocknorm",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "blocknorm_null_dfd",
+   "value": 0.751,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:41+08:00",
+   "note": "blocknorm 配置下 cross_dfd_deepfakedetection_fake 臂的置换零假设上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "blocknorm",
+   "dataset": "proxy_v2",
+   "metric": "retrieval_top1",
+   "metric_variant": "blocknorm_top1_real",
+   "value": 0.0571,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:41+08:00",
+   "note": "blocknorm 配置下 cross_celebdf_mirror_test_real 臂 top-1"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "blocknorm",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "blocknorm_null_real",
+   "value": 1.0,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:41+08:00",
+   "note": "blocknorm 配置下 cross_celebdf_mirror_test_real 臂的置换零假设上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "dim",
+   "dataset": "proxy_v2",
+   "metric": "feature_dim",
+   "metric_variant": "blocknorm_dim_of_321",
+   "value": 321.0,
+   "n": 321,
+   "n_kind": "dims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:41+08:00",
+   "note": "blocknorm 配置的维度数"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "blocknorm_no_chan",
+   "dataset": "proxy_v2",
+   "metric": "retrieval_top1",
+   "metric_variant": "blocknorm_no_chan_top1",
+   "value": 0.8075,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:41+08:00",
+   "note": "blocknorm_no_chan 配置下 in_domain_sowaiba_fake 臂 top-1"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "blocknorm_no_chan",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "blocknorm_no_chan_null_in",
+   "value": 0.58,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:41+08:00",
+   "note": "blocknorm_no_chan 配置下 in_domain_sowaiba_fake 臂的置换零假设上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "blocknorm_no_chan",
+   "dataset": "proxy_v2",
+   "metric": "retrieval_top1",
+   "metric_variant": "blocknorm_no_chan_top1_dfd",
+   "value": 0.991,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:42+08:00",
+   "note": "blocknorm_no_chan 配置下 cross_dfd_deepfakedetection_fake 臂 top-1"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "blocknorm_no_chan",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "blocknorm_no_chan_null_dfd",
+   "value": 0.729,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:42+08:00",
+   "note": "blocknorm_no_chan 配置下 cross_dfd_deepfakedetection_fake 臂的置换零假设上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "blocknorm_no_chan",
+   "dataset": "proxy_v2",
+   "metric": "retrieval_top1",
+   "metric_variant": "blocknorm_no_chan_top1_real",
+   "value": 0.0286,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:42+08:00",
+   "note": "blocknorm_no_chan 配置下 cross_celebdf_mirror_test_real 臂 top-1"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "blocknorm_no_chan",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "blocknorm_no_chan_null_real",
+   "value": 0.9429,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:42+08:00",
+   "note": "blocknorm_no_chan 配置下 cross_celebdf_mirror_test_real 臂的置换零假设上界"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "dim",
+   "dataset": "proxy_v2",
+   "metric": "feature_dim",
+   "metric_variant": "blocknorm_no_chan_dim_of_321",
+   "value": 315.0,
+   "n": 321,
+   "n_kind": "dims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0493286e13bee80b",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-09T23:55:42+08:00",
+   "note": "blocknorm_no_chan 配置的维度数"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "proxy_v2",
+   "metric": "z_vs_null",
+   "metric_variant": "blocknorm_z_in",
+   "value": 6.92,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "05cf7f39f270b219",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-10T00:24:44+08:00",
+   "note": "每族等权口径下观测相对 20 次标签置换分布的 sd 倍数"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "proxy_v2",
+   "metric": "null_sd",
+   "metric_variant": "blocknorm_nulls_d_in",
+   "value": 0.0416,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "05cf7f39f270b219",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "同臂置换零假设的标准差（决定「低于均值」能说多硬）"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "proxy_v2",
+   "metric": "z_vs_null",
+   "metric_variant": "blocknorm_z_celebdf_fake",
+   "value": 3.68,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "05cf7f39f270b219",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "每族等权口径下观测相对 20 次标签置换分布的 sd 倍数"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "proxy_v2",
+   "metric": "null_sd",
+   "metric_variant": "blocknorm_nulls_d_celebdf_fake",
+   "value": 0.126,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "05cf7f39f270b219",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "同臂置换零假设的标准差（决定「低于均值」能说多硬）"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "proxy_v2",
+   "metric": "z_vs_null",
+   "metric_variant": "blocknorm_z_celebdf_real",
+   "value": -2.49,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "05cf7f39f270b219",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "每族等权口径下观测相对 20 次标签置换分布的 sd 倍数"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "proxy_v2",
+   "metric": "null_sd",
+   "metric_variant": "blocknorm_nulls_d_celebdf_real",
+   "value": 0.1815,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "05cf7f39f270b219",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "同臂置换零假设的标准差（决定「低于均值」能说多硬）"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "proxy_v2",
+   "metric": "z_vs_null",
+   "metric_variant": "blocknorm_z_dfd_fake",
+   "value": 3.36,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "05cf7f39f270b219",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "每族等权口径下观测相对 20 次标签置换分布的 sd 倍数"
+  },
+  {
+   "exp": "H-D3-ABL",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "proxy_v2",
+   "metric": "null_sd",
+   "metric_variant": "blocknorm_nulls_d_dfd_fake",
+   "value": 0.1354,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "05cf7f39f270b219",
+   "log": "_agent/runs/2026-12-09-特征族消融/01_ablation.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "同臂置换零假设的标准差（决定「低于均值」能说多硬）"
+  },
+  {
+   "exp": "DRY",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "proxy_v2",
+   "metric": "retrieval_top1",
+   "metric_variant": "dry_top1_in",
+   "value": 0.495,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "34117cb25dddfb53",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "伪嵌入负对照（与标签无关）在同一协议下的 top-1"
+  },
+  {
+   "exp": "DRY",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "dry_null_max_in",
+   "value": 0.5275,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "34117cb25dddfb53",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "伪嵌入负对照的置换零假设上界"
+  },
+  {
+   "exp": "DRY",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "proxy_v2",
+   "metric": "z_vs_null",
+   "metric_variant": "dry_z_in",
+   "value": 0.23,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "34117cb25dddfb53",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "伪嵌入负对照的 sd 倍数——随机骨干能低到多少，这就是基线"
+  },
+  {
+   "exp": "DRY",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "proxy_v2",
+   "metric": "retrieval_top1",
+   "metric_variant": "dry_top1_celebdf_fake",
+   "value": 0.5044,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "34117cb25dddfb53",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "伪嵌入负对照（与标签无关）在同一协议下的 top-1"
+  },
+  {
+   "exp": "DRY",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "dry_null_max_celebdf_fake",
+   "value": 0.5245,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "34117cb25dddfb53",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "伪嵌入负对照的置换零假设上界"
+  },
+  {
+   "exp": "DRY",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "proxy_v2",
+   "metric": "z_vs_null",
+   "metric_variant": "dry_z_celebdf_fake",
+   "value": 0.57,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "34117cb25dddfb53",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "伪嵌入负对照的 sd 倍数——随机骨干能低到多少，这就是基线"
+  },
+  {
+   "exp": "DRY",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "proxy_v2",
+   "metric": "retrieval_top1",
+   "metric_variant": "dry_top1_celebdf_real",
+   "value": 0.3714,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "34117cb25dddfb53",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "伪嵌入负对照（与标签无关）在同一协议下的 top-1"
+  },
+  {
+   "exp": "DRY",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "dry_null_max_celebdf_real",
+   "value": 0.6286,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "34117cb25dddfb53",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "伪嵌入负对照的置换零假设上界"
+  },
+  {
+   "exp": "DRY",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "proxy_v2",
+   "metric": "z_vs_null",
+   "metric_variant": "dry_z_celebdf_real",
+   "value": -2.09,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "34117cb25dddfb53",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log",
+   "ts": "2026-12-10T00:24:45+08:00",
+   "note": "伪嵌入负对照的 sd 倍数——随机骨干能低到多少，这就是基线"
+  },
+  {
+   "exp": "DRY",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "proxy_v2",
+   "metric": "retrieval_top1",
+   "metric_variant": "dry_top1_dfd_fake",
+   "value": 0.493,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "34117cb25dddfb53",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log",
+   "ts": "2026-12-10T00:24:46+08:00",
+   "note": "伪嵌入负对照（与标签无关）在同一协议下的 top-1"
+  },
+  {
+   "exp": "DRY",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "dry_null_max_dfd_fake",
+   "value": 0.531,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "34117cb25dddfb53",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log",
+   "ts": "2026-12-10T00:24:46+08:00",
+   "note": "伪嵌入负对照的置换零假设上界"
+  },
+  {
+   "exp": "DRY",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "proxy_v2",
+   "metric": "z_vs_null",
+   "metric_variant": "dry_z_dfd_fake",
+   "value": -0.23,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "34117cb25dddfb53",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log",
+   "ts": "2026-12-10T00:24:46+08:00",
+   "note": "伪嵌入负对照的 sd 倍数——随机骨干能低到多少，这就是基线"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "data_pipeline",
+   "metric": "count",
+   "metric_variant": "selfcheck_registered_v4",
+   "value": 20.0,
+   "n": 20,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "da68e18d79b8ea02",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/04_i20_register.log",
+   "ts": "2026-12-10T00:31:36+08:00",
+   "note": "登记 I20（clip_baseline）后的仪器总数；自检 20/20 全绿"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "inswapper",
+   "dataset": "proxy_v2",
+   "metric": "margin_auc",
+   "metric_variant": "hd1_auc_inswapper",
+   "value": 0.517,
+   "n": 800,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:52+08:00",
+   "note": "k=5 近邻边际分数（到 fake 参照 − 到 real 参照）的 AUC，video 级留一，30 轮下采样"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "inswapper",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "hd1_nullmax_inswapper",
+   "value": 0.5616,
+   "n": 800,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "标签置换零假设上界（同协议同轮数）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "inswapper",
+   "dataset": "proxy_v2",
+   "metric": "p_ge_obs",
+   "metric_variant": "hd1_p_inswapper",
+   "value": 0.233,
+   "n": 800,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "置换检验 p（打乱标签后 ≥ 观测的比例）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "wavtolip",
+   "dataset": "proxy_v2",
+   "metric": "margin_auc",
+   "metric_variant": "hd1_auc_wavtolip",
+   "value": 0.6729,
+   "n": 1150,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "k=5 近邻边际分数（到 fake 参照 − 到 real 参照）的 AUC，video 级留一，30 轮下采样"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "wavtolip",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "hd1_nullmax_wavtolip",
+   "value": 0.6121,
+   "n": 1150,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "标签置换零假设上界（同协议同轮数）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "wavtolip",
+   "dataset": "proxy_v2",
+   "metric": "p_ge_obs",
+   "metric_variant": "hd1_p_wavtolip",
+   "value": 0.0,
+   "n": 1150,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "置换检验 p（打乱标签后 ≥ 观测的比例）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "faceswap",
+   "dataset": "proxy_v2",
+   "metric": "margin_auc",
+   "metric_variant": "hd1_auc_faceswap",
+   "value": 0.5877,
+   "n": 235,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "k=5 近邻边际分数（到 fake 参照 − 到 real 参照）的 AUC，video 级留一，30 轮下采样"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "faceswap",
+   "dataset": "proxy_v2",
+   "metric": "null_max",
+   "metric_variant": "hd1_nullmax_faceswap",
+   "value": 0.5672,
+   "n": 235,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "标签置换零假设上界（同协议同轮数）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "faceswap",
+   "dataset": "proxy_v2",
+   "metric": "p_ge_obs",
+   "metric_variant": "hd1_p_faceswap",
+   "value": 0.0,
+   "n": 235,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "置换检验 p（打乱标签后 ≥ 观测的比例）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "inswapper_minus_wavtolip",
+   "dataset": "proxy_v2",
+   "metric": "auc_diff",
+   "metric_variant": "hd1_diff_inswapper_minus_wavtolip",
+   "value": -0.1559,
+   "n": 1950,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "两维度的 AUC 差（各自独立重采样 30 轮的均值相减）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "inswapper_minus_wavtolip",
+   "dataset": "proxy_v2",
+   "metric": "ci_lo",
+   "metric_variant": "hd1_difflo_inswapper_minus_wavtolip",
+   "value": -0.1724,
+   "n": 1950,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "AUC 差的 95% CI 下界（独立 bootstrap 2000 次）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "inswapper_minus_wavtolip",
+   "dataset": "proxy_v2",
+   "metric": "ci_hi",
+   "metric_variant": "hd1_diffhi_inswapper_minus_wavtolip",
+   "value": -0.139,
+   "n": 1950,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "AUC 差的 95% CI 上界（独立 bootstrap 2000 次）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "inswapper_minus_faceswap",
+   "dataset": "proxy_v2",
+   "metric": "auc_diff",
+   "metric_variant": "hd1_diff_inswapper_minus_faceswap",
+   "value": -0.0707,
+   "n": 1035,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "两维度的 AUC 差（各自独立重采样 30 轮的均值相减）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "inswapper_minus_faceswap",
+   "dataset": "proxy_v2",
+   "metric": "ci_lo",
+   "metric_variant": "hd1_difflo_inswapper_minus_faceswap",
+   "value": -0.0823,
+   "n": 1035,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "AUC 差的 95% CI 下界（独立 bootstrap 2000 次）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "inswapper_minus_faceswap",
+   "dataset": "proxy_v2",
+   "metric": "ci_hi",
+   "metric_variant": "hd1_diffhi_inswapper_minus_faceswap",
+   "value": -0.059,
+   "n": 1035,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "AUC 差的 95% CI 上界（独立 bootstrap 2000 次）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "wavtolip_minus_faceswap",
+   "dataset": "proxy_v2",
+   "metric": "auc_diff",
+   "metric_variant": "hd1_diff_wavtolip_minus_faceswap",
+   "value": 0.0852,
+   "n": 1385,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "两维度的 AUC 差（各自独立重采样 30 轮的均值相减）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "wavtolip_minus_faceswap",
+   "dataset": "proxy_v2",
+   "metric": "ci_lo",
+   "metric_variant": "hd1_difflo_wavtolip_minus_faceswap",
+   "value": 0.0715,
+   "n": 1385,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:53+08:00",
+   "note": "AUC 差的 95% CI 下界（独立 bootstrap 2000 次）"
+  },
+  {
+   "exp": "H-D1",
+   "arm": "wavtolip_minus_faceswap",
+   "dataset": "proxy_v2",
+   "metric": "ci_hi",
+   "metric_variant": "hd1_diffhi_wavtolip_minus_faceswap",
+   "value": 0.0984,
+   "n": 1385,
+   "n_kind": "frames",
+   "seeds": [
+    "0-29"
+   ],
+   "code_sha": "413dadccdc8dd68b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/01_dims.log",
+   "ts": "2026-12-10T00:40:54+08:00",
+   "note": "AUC 差的 95% CI 上界（独立 bootstrap 2000 次）"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "data_pipeline",
+   "metric": "count",
+   "metric_variant": "selfcheck_registered_v5",
+   "value": 21.0,
+   "n": 21,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b51698fbbd01e23b",
+   "log": "_agent/runs/2026-12-10-H-D1维度难度/02_selfcheck21.log",
+   "ts": "2026-12-10T00:45:12+08:00",
+   "note": "登记 I21（dim_difficulty）后的仪器总数；自检 21/21"
+  },
+  {
+   "exp": "DA6",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "clip_vit_b32",
+   "metric": "retrieval_top1",
+   "metric_variant": "clip_top1_in",
+   "value": 0.7575,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "真骨干 CLIP ViT-B/32（512 维，逐条 L2），KB 与协议与代理骨干完全相同"
+  },
+  {
+   "exp": "DA6",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "clip_vit_b32",
+   "metric": "z_vs_null",
+   "metric_variant": "clip_z_in",
+   "value": 7.7465,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "观测与置换均值之差 / 置换标准差（正=高于随机，负=低于随机）"
+  },
+  {
+   "exp": "DA6",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "clip_vit_b32",
+   "metric": "null_sd",
+   "metric_variant": "clip_nullsd_in",
+   "value": 0.0342,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "20 次标签置换下 top-1 的标准差（35 条查询的臂天然更宽）"
+  },
+  {
+   "exp": "DA6",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "clip_vit_b32",
+   "metric": "p_ge_obs",
+   "metric_variant": "clip_p_in",
+   "value": 0.0,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "置换检验 p（打乱标签后 ≥ 观测的比例）"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "clip_vit_b32",
+   "metric": "retrieval_top1",
+   "metric_variant": "clip_top1_celebdf_fake",
+   "value": 0.9245,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "真骨干 CLIP ViT-B/32（512 维，逐条 L2），KB 与协议与代理骨干完全相同"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "clip_vit_b32",
+   "metric": "z_vs_null",
+   "metric_variant": "clip_z_celebdf_fake",
+   "value": 3.054,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "观测与置换均值之差 / 置换标准差（正=高于随机，负=低于随机）"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "clip_vit_b32",
+   "metric": "null_sd",
+   "metric_variant": "clip_nullsd_celebdf_fake",
+   "value": 0.141,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "20 次标签置换下 top-1 的标准差（35 条查询的臂天然更宽）"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_celebdf_mirror_test_fake",
+   "dataset": "clip_vit_b32",
+   "metric": "p_ge_obs",
+   "metric_variant": "clip_p_celebdf_fake",
+   "value": 0.0,
+   "n": 1695,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "置换检验 p（打乱标签后 ≥ 观测的比例）"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "clip_vit_b32",
+   "metric": "retrieval_top1",
+   "metric_variant": "clip_top1_celebdf_real",
+   "value": 0.1429,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "真骨干 CLIP ViT-B/32（512 维，逐条 L2），KB 与协议与代理骨干完全相同"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "clip_vit_b32",
+   "metric": "z_vs_null",
+   "metric_variant": "clip_z_celebdf_real",
+   "value": -2.1658,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "观测与置换均值之差 / 置换标准差（正=高于随机，负=低于随机）"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "clip_vit_b32",
+   "metric": "null_sd",
+   "metric_variant": "clip_nullsd_celebdf_real",
+   "value": 0.157,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "20 次标签置换下 top-1 的标准差（35 条查询的臂天然更宽）"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "clip_vit_b32",
+   "metric": "p_ge_obs",
+   "metric_variant": "clip_p_celebdf_real",
+   "value": 1.0,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "置换检验 p（打乱标签后 ≥ 观测的比例）"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "clip_vit_b32",
+   "metric": "retrieval_top1",
+   "metric_variant": "clip_top1_dfd_fake",
+   "value": 0.991,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "真骨干 CLIP ViT-B/32（512 维，逐条 L2），KB 与协议与代理骨干完全相同"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "clip_vit_b32",
+   "metric": "z_vs_null",
+   "metric_variant": "clip_z_dfd_fake",
+   "value": 2.2353,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:56+08:00",
+   "note": "观测与置换均值之差 / 置换标准差（正=高于随机，负=低于随机）"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "clip_vit_b32",
+   "metric": "null_sd",
+   "metric_variant": "clip_nullsd_dfd_fake",
+   "value": 0.2431,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:57+08:00",
+   "note": "20 次标签置换下 top-1 的标准差（35 条查询的臂天然更宽）"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "clip_vit_b32",
+   "metric": "p_ge_obs",
+   "metric_variant": "clip_p_dfd_fake",
+   "value": 0.0,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:57+08:00",
+   "note": "置换检验 p（打乱标签后 ≥ 观测的比例）"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_dfd_deepfakedetection_fake",
+   "dataset": "clip_vit_b32",
+   "metric": "drop_pt",
+   "metric_variant": "clip_drop_pt_dfd",
+   "value": -23.35,
+   "n": 1000,
+   "n_kind": "queries",
+   "seeds": [
+    "0（20 次标签置换）"
+   ],
+   "code_sha": "2f0daa51a48042ad",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log",
+   "ts": "2026-12-10T01:35:57+08:00",
+   "note": "同域 − 跨域 DFD 的 top-1 差（百分点；负=跨域更高）"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "clip_vit_b32",
+   "dataset": "feats",
+   "metric": "n_samples",
+   "metric_variant": "clip_n_samples",
+   "value": 3530.0,
+   "n": 3530,
+   "n_kind": "assets",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "91503204f0b3c86c",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/05_clip_build.log",
+   "ts": "2026-12-10T01:43:10+08:00",
+   "note": "CLIP 嵌入产物的规模（构建日志末行 3530 × 512，缺图 0；两次重跑逐位相同）"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "clip_vit_b32",
+   "dataset": "feats",
+   "metric": "dim",
+   "metric_variant": "clip_dim",
+   "value": 512.0,
+   "n": 512,
+   "n_kind": "assets",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "91503204f0b3c86c",
+   "log": "_agent/runs/2026-12-10-CLIP骨干/05_clip_build.log",
+   "ts": "2026-12-10T01:43:10+08:00",
+   "note": "CLIP 嵌入产物的规模（构建日志末行 3530 × 512，缺图 0；两次重跑逐位相同）"
+  },
+  {
+   "exp": "H-D4",
+   "arm": "t3_20",
+   "dataset": "fcot_v1",
+   "metric": "conflict_mean",
+   "metric_variant": "hd4_conflict_t3_20",
+   "value": 0.2,
+   "n": 800,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b7377fdefb30f51a",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log",
+   "ts": "2026-12-10T02:10:04+08:00",
+   "note": "冲突证据 = 证据 label 与该实例 gold label 不同；两臂同为 800 条"
+  },
+  {
+   "exp": "H-D4",
+   "arm": "t3_40",
+   "dataset": "fcot_v1",
+   "metric": "conflict_mean",
+   "metric_variant": "hd4_conflict_t3_40",
+   "value": 0.4,
+   "n": 800,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b7377fdefb30f51a",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log",
+   "ts": "2026-12-10T02:10:04+08:00",
+   "note": "冲突证据 = 证据 label 与该实例 gold label 不同；两臂同为 800 条"
+  },
+  {
+   "exp": "H-D4",
+   "arm": "type3",
+   "dataset": "fcot_v1",
+   "metric": "conflict_mean",
+   "metric_variant": "hd4_conflict_type3",
+   "value": 1.0,
+   "n": 160,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b7377fdefb30f51a",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log",
+   "ts": "2026-12-10T02:10:04+08:00",
+   "note": "Type-3 每条实例恰好混入 1 条反标签证据（设计如此）"
+  },
+  {
+   "exp": "H-D4",
+   "arm": "type12",
+   "dataset": "fcot_v1",
+   "metric": "conflict_mean",
+   "metric_variant": "hd4_conflict_type12",
+   "value": 0.0,
+   "n": 320,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b7377fdefb30f51a",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log",
+   "ts": "2026-12-10T02:10:04+08:00",
+   "note": "Type-1/2 的证据全部与标签一致"
+  },
+  {
+   "exp": "H-D4",
+   "arm": "null",
+   "dataset": "fcot_v1",
+   "metric": "random_conflict_mean",
+   "metric_variant": "hd4_null_random",
+   "value": 2.5,
+   "n": 798,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b7377fdefb30f51a",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log",
+   "ts": "2026-12-10T02:10:04+08:00",
+   "note": "实际被引用证据池 1:1 时，随机抽 5 条的期望冲突条数"
+  },
+  {
+   "exp": "H-D4",
+   "arm": "pool",
+   "dataset": "fcot_v1",
+   "metric": "n_referenced",
+   "metric_variant": "hd4_pool_referenced",
+   "value": 798.0,
+   "n": 798,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b7377fdefb30f51a",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log",
+   "ts": "2026-12-10T02:10:04+08:00",
+   "note": "F-CoT 实际引用的 FKD 条目数（盘上另有 1000 条 fake 未被引用）"
+  },
+  {
+   "exp": "H-D4",
+   "arm": "pool",
+   "dataset": "fcot_v1",
+   "metric": "share_fake",
+   "metric_variant": "hd4_pool_share_fake",
+   "value": 0.5,
+   "n": 798,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b7377fdefb30f51a",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log",
+   "ts": "2026-12-10T02:10:04+08:00",
+   "note": "被引用池的 fake 占比"
+  },
+  {
+   "exp": "H-D4",
+   "arm": "arms",
+   "dataset": "fcot_v1",
+   "metric": "jaccard",
+   "metric_variant": "hd4_jaccard_samples",
+   "value": 1.0,
+   "n": 800,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b7377fdefb30f51a",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log",
+   "ts": "2026-12-10T02:10:04+08:00",
+   "note": "两臂 sample_id 集合的 Jaccard"
+  },
+  {
+   "exp": "H-D4",
+   "arm": "t3_40",
+   "dataset": "fcot_v1",
+   "metric": "template_mismatch",
+   "metric_variant": "hd4_tmpl_mismatch_t3_40",
+   "value": 160.0,
+   "n": 800,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b7377fdefb30f51a",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log",
+   "ts": "2026-12-10T02:10:04+08:00",
+   "note": "cot_type 与 prompt_template 不配对的条数（缺陷）"
+  },
+  {
+   "exp": "H-D4",
+   "arm": "t3_20",
+   "dataset": "fcot_v1",
+   "metric": "template_mismatch",
+   "metric_variant": "hd4_tmpl_mismatch_t3_20",
+   "value": 0.0,
+   "n": 800,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b7377fdefb30f51a",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log",
+   "ts": "2026-12-10T02:10:04+08:00",
+   "note": "同一检查在基线臂为 0"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "selfcheck",
+   "metric": "selfcheck_registered",
+   "metric_variant": "selfcheck_registered_v6",
+   "value": 22.0,
+   "n": 22,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "273cb6eb3bfa93c0",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log",
+   "ts": "2026-12-10T02:13:04+08:00",
+   "note": "登记 fcot_h_d4 之后（它在入账前抓出 40% 臂 160 条模板错配）"
+  },
+  {
+   "exp": "H-D4",
+   "arm": "t3_40_fix",
+   "dataset": "fcot_v1",
+   "metric": "template_mismatch",
+   "metric_variant": "hd4_tmpl_mismatch_fix",
+   "value": 0.0,
+   "n": 800,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "378a7e1928b4b096",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/02_fix_t3_40_arm.log",
+   "ts": "2026-12-10T02:14:12+08:00",
+   "note": "修复臂复测：cot_type 与 prompt_template 不配对条数（与缺陷检查同一个函数）"
+  },
+  {
+   "exp": "H-D4",
+   "arm": "t3_40_fix",
+   "dataset": "fcot_v1",
+   "metric": "prompt_rewritten",
+   "metric_variant": "hd4_prompt_rewritten",
+   "value": 160.0,
+   "n": 800,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "378a7e1928b4b096",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/02_fix_t3_40_arm.log",
+   "ts": "2026-12-10T02:14:12+08:00",
+   "note": "修复臂相对缺陷臂改写了提示词的条数；样本/标签/证据/类型分布逐条断言未变"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "selfcheck",
+   "metric": "selfcheck_registered",
+   "metric_variant": "selfcheck_registered_v7",
+   "value": 23.0,
+   "n": 23,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "3b9c7fee3a4bf1ee",
+   "log": "_agent/runs/2026-12-10-H-D4配比前提/02_fix_t3_40_arm.log",
+   "ts": "2026-12-10T02:14:12+08:00",
+   "note": "登记 fix_t3_40_arm 之后（修复臂的不变量断言纳入每次自检）"
+  },
+  {
+   "exp": "DA4",
+   "arm": "prior",
+   "dataset": "fkd_v1",
+   "metric": "n_entries",
+   "metric_variant": "da4_n_entries",
+   "value": 800.0,
+   "n": 800,
+   "n_kind": "entries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "3368ec06f00c0a81",
+   "log": "_agent/runs/2026-12-10-DA4先验标注/01_annotate_fkd.log",
+   "ts": "2026-12-10T02:35:21+08:00",
+   "note": "FKD 400 配对文件条目数（400 真 / 400 假，保持不变）"
+  },
+  {
+   "exp": "DA4",
+   "arm": "prior",
+   "dataset": "fkd_v1",
+   "metric": "region_artifact_coverage",
+   "metric_variant": "da4_coverage",
+   "value": 1.0,
+   "n": 800,
+   "n_kind": "entries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "3368ec06f00c0a81",
+   "log": "_agent/runs/2026-12-10-DA4先验标注/01_annotate_fkd.log",
+   "ts": "2026-12-10T02:35:21+08:00",
+   "note": "region 与 artifact_desc 均非空的条目占比（先验填充）"
+  },
+  {
+   "exp": "DA4",
+   "arm": "prior",
+   "dataset": "fkd_v1",
+   "metric": "human_verified_rate",
+   "metric_variant": "da4_human_verified",
+   "value": 0.0,
+   "n": 800,
+   "n_kind": "entries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "3368ec06f00c0a81",
+   "log": "_agent/runs/2026-12-10-DA4先验标注/01_annotate_fkd.log",
+   "ts": "2026-12-10T02:35:21+08:00",
+   "note": "自认 human-verified 的比例；冒充断言保证这个 0 不会假装变 1"
+  },
+  {
+   "exp": "DA4",
+   "arm": "prior",
+   "dataset": "fkd_v1",
+   "metric": "missing_image_rate",
+   "metric_variant": "da4_missing_image",
+   "value": 0.0,
+   "n": 800,
+   "n_kind": "entries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "3368ec06f00c0a81",
+   "log": "_agent/runs/2026-12-10-DA4先验标注/01_annotate_fkd.log",
+   "ts": "2026-12-10T02:35:21+08:00",
+   "note": "image_path 在盘上找不到的比例（逐条 os.path.exists 实测）"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "selfcheck",
+   "metric": "selfcheck_registered",
+   "metric_variant": "selfcheck_registered_v8",
+   "value": 24.0,
+   "n": 24,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "151adbb21edd9977",
+   "log": "_agent/runs/2026-12-10-DA4先验标注/01_annotate_fkd.log",
+   "ts": "2026-12-10T02:35:44+08:00",
+   "note": "登记 annotate_fkd 之后（先验冒充 human-verified 的反向断言纳入每次自检）"
+  },
+  {
+   "exp": "DA5",
+   "arm": "t3_40_fix_cot",
+   "dataset": "fcot_v1",
+   "metric": "n_instances",
+   "metric_variant": "cot_n_instances",
+   "value": 800.0,
+   "n": 800,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "acf6afbac1677bcd",
+   "log": "_agent/runs/2026-12-10-DA5推理链/01_cot_chains.log",
+   "ts": "2026-12-10T03:08:27+08:00",
+   "note": "证据接地链条数（修复臂 800 条全量生成）"
+  },
+  {
+   "exp": "DA5",
+   "arm": "t3_40_fix_cot",
+   "dataset": "fcot_v1",
+   "metric": "n_evidence_cited",
+   "metric_variant": "cot_n_quotes",
+   "value": 4000.0,
+   "n": 800,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "acf6afbac1677bcd",
+   "log": "_agent/runs/2026-12-10-DA5推理链/01_cot_chains.log",
+   "ts": "2026-12-10T03:08:27+08:00",
+   "note": "链中引用的证据条目总数（800 × 5）"
+  },
+  {
+   "exp": "DA5",
+   "arm": "t3_40_fix_cot",
+   "dataset": "fcot_v1",
+   "metric": "grounded_quote_rate",
+   "metric_variant": "cot_grounded_rate",
+   "value": 1.0,
+   "n": 4000,
+   "n_kind": "quotes",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "acf6afbac1677bcd",
+   "log": "_agent/runs/2026-12-10-DA5推理链/01_cot_chains.log",
+   "ts": "2026-12-10T03:08:27+08:00",
+   "note": "引用文本能在对应 fkd_id 的 artifact_desc 里逐字找到的比例（全量校验，非抽样）"
+  },
+  {
+   "exp": "DA5",
+   "arm": "t3_40_fix_cot",
+   "dataset": "fcot_v1",
+   "metric": "n_type3_conflict_id",
+   "metric_variant": "cot_type3_conflict",
+   "value": 320.0,
+   "n": 320,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "acf6afbac1677bcd",
+   "log": "_agent/runs/2026-12-10-DA5推理链/01_cot_chains.log",
+   "ts": "2026-12-10T03:08:27+08:00",
+   "note": "Type-3 链中标注出的干扰证据数（每条恰好 1 个）"
+  },
+  {
+   "exp": "DA5",
+   "arm": "t3_40_fix_cot",
+   "dataset": "fcot_v1",
+   "metric": "cot_chars_mean",
+   "metric_variant": "cot_chars_mean",
+   "value": 788.445,
+   "n": 800,
+   "n_kind": "instances",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "acf6afbac1677bcd",
+   "log": "_agent/runs/2026-12-10-DA5推理链/01_cot_chains.log",
+   "ts": "2026-12-10T03:08:28+08:00",
+   "note": "链平均字符数"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "selfcheck",
+   "metric": "selfcheck_registered",
+   "metric_variant": "selfcheck_registered_v9",
+   "value": 25.0,
+   "n": 25,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "990bfe382bccdd00",
+   "log": "_agent/runs/2026-12-10-DA5推理链/01_cot_chains.log",
+   "ts": "2026-12-10T03:08:28+08:00",
+   "note": "登记 build_cot_chains 之后"
+  },
+  {
+   "exp": "B13",
+   "arm": "vision",
+   "dataset": "fkd_v1",
+   "metric": "n_audited",
+   "metric_variant": "b13_n_audited",
+   "value": 12.0,
+   "n": 12,
+   "n_kind": "images",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "bcca237382c87c56",
+   "log": "_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log",
+   "ts": "2026-12-10T03:38:57+08:00",
+   "note": "跨视频分层目视抽检条数（fake 6 / real 6，固定种子 20261210）"
+  },
+  {
+   "exp": "B13",
+   "arm": "vision",
+   "dataset": "fkd_v1",
+   "metric": "fake_any_artifact_rate",
+   "metric_variant": "b13_fake_detect",
+   "value": 0.3333,
+   "n": 6,
+   "n_kind": "images",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "bcca237382c87c56",
+   "log": "_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log",
+   "ts": "2026-12-10T03:38:57+08:00",
+   "note": "伪造条目中被目视报出至少一类伪影的比例（Wilson CI 见 summary）"
+  },
+  {
+   "exp": "B13",
+   "arm": "vision",
+   "dataset": "fkd_v1",
+   "metric": "real_false_alarm_rate",
+   "metric_variant": "b13_false_alarm",
+   "value": 0.0,
+   "n": 6,
+   "n_kind": "images",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "bcca237382c87c56",
+   "log": "_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log",
+   "ts": "2026-12-10T03:38:57+08:00",
+   "note": "真实条目被报出伪影的比例（这是目视通道的特异度上界）"
+  },
+  {
+   "exp": "B13",
+   "arm": "vision",
+   "dataset": "fkd_v1",
+   "metric": "fisher_one_sided_p",
+   "metric_variant": "b13_fisher_p",
+   "value": 0.2273,
+   "n": 12,
+   "n_kind": "images",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "bcca237382c87c56",
+   "log": "_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log",
+   "ts": "2026-12-10T03:38:57+08:00",
+   "note": "fake vs real『任一伪影』的 Fisher 单侧精确检验，未达 0.05"
+  },
+  {
+   "exp": "B13",
+   "arm": "vision",
+   "dataset": "fkd_v1",
+   "metric": "C_prior_unseen_rate",
+   "metric_variant": "b13_C_unseen",
+   "value": 1.0,
+   "n": 6,
+   "n_kind": "images",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "bcca237382c87c56",
+   "log": "_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log",
+   "ts": "2026-12-10T03:38:57+08:00",
+   "note": "C 类（色温/光照不一致）先验声称但目视从未观察到的比例"
+  },
+  {
+   "exp": "B13",
+   "arm": "vision",
+   "dataset": "fkd_v1",
+   "metric": "AB_prior_unseen_rate",
+   "metric_variant": "b13_AB_unseen",
+   "value": 0.6667,
+   "n": 6,
+   "n_kind": "images",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "bcca237382c87c56",
+   "log": "_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log",
+   "ts": "2026-12-10T03:38:58+08:00",
+   "note": "A/B 类先验声称但本批未观察到的比例（≠不存在，n=6）"
+  },
+  {
+   "exp": "B13",
+   "arm": "vision",
+   "dataset": "fkd_v1",
+   "metric": "status_upgraded_rate",
+   "metric_variant": "b13_upgraded_rate",
+   "value": 0.0025,
+   "n": 800,
+   "n_kind": "images",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "bcca237382c87c56",
+   "log": "_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log",
+   "ts": "2026-12-10T03:38:58+08:00",
+   "note": "被抬升为 visual-confirmed-partial 的条目比例（2/800）"
+  },
+  {
+   "exp": "B13",
+   "arm": "vision",
+   "dataset": "fkd_v1",
+   "metric": "n_visual_confirmed",
+   "metric_variant": "b13_confirmed_n",
+   "value": 2.0,
+   "n": 12,
+   "n_kind": "images",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "bcca237382c87c56",
+   "log": "_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log",
+   "ts": "2026-12-10T03:38:58+08:00",
+   "note": "目视确认的伪造条目数"
+  },
+  {
+   "exp": "B13",
+   "arm": "instruments",
+   "dataset": "fkd_v1",
+   "metric": "selfcheck_registered",
+   "metric_variant": "selfcheck_registered_v10",
+   "value": 26.0,
+   "n": 26,
+   "n_kind": "images",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "990bfe382bccdd00",
+   "log": "_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log",
+   "ts": "2026-12-10T03:38:58+08:00",
+   "note": "登记 visual_audit_fkd 之后"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "selfcheck",
+   "metric": "selfcheck_registered",
+   "metric_variant": "selfcheck_registered_v11",
+   "value": 27.0,
+   "n": 27,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b46b072537b7b5c3",
+   "log": "_agent/runs/2026-12-10-G2会签页/01_g2_signoff.log",
+   "ts": "2026-12-10T03:47:15+08:00",
+   "note": "登记 render_g2_signoff 之后（会签页必须先核对盘上哈希才允许生成）"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "ledger",
+   "dataset": "results_json",
+   "metric": "locatable_field_rate",
+   "metric_variant": "locatable_before",
+   "value": 0.0,
+   "n": 213,
+   "n_kind": "rows",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "17d81189134f6c79",
+   "log": "_agent/runs/2026-12-10-阻塞项分诊/00_locatable_measure.log",
+   "ts": "2026-12-10T04:08:15+08:00",
+   "note": "evidence_id/fkd_entry_id/prompt_hash 三个条目级可定位字段填充率实测 0.0000；现有行全为聚合量，条目级定位由链文件 cot_quotes 的 4000 处逐字引用承担（B9 部分关账）"
+  },
+  {
+   "exp": "B13",
+   "arm": "vision",
+   "dataset": "fkd_v1",
+   "metric": "n_confirmed_rows",
+   "metric_variant": "b13_confirmed_entry",
+   "value": 0.0025,
+   "n": 800,
+   "n_kind": "entries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "17d81189134f6c79",
+   "log": "_agent/runs/2026-12-10-阻塞项分诊/00_locatable_measure.log",
+   "ts": "2026-12-10T04:08:15+08:00",
+   "note": "示范行：条目级可定位字段确实可用，这里填被目视确认的 FKD 条目 id",
+   "fkd_entry_id": "fkd_be60c266"
+  },
+  {
+   "exp": "B8",
+   "arm": "demo_fixture",
+   "dataset": "fkd_v1",
+   "metric": "citation_resolvable_rate",
+   "metric_variant": "demo_citation",
+   "value": 1.0,
+   "n": 3,
+   "n_kind": "samples",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "8784ba70ce5ed9a4",
+   "log": "_agent/runs/2026-12-10-demo输入包/01_demo_fixture.log",
+   "ts": "2026-12-10T04:28:35+08:00",
+   "note": "3 个 demo 样本的引用 id 全部可在 evidence.json 解析（链内引用 ⊆ 证据集）"
+  },
+  {
+   "exp": "B8",
+   "arm": "demo_fixture",
+   "dataset": "fkd_v1",
+   "metric": "prior_declaration_rate",
+   "metric_variant": "demo_prior",
+   "value": 1.0,
+   "n": 3,
+   "n_kind": "samples",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "8784ba70ce5ed9a4",
+   "log": "_agent/runs/2026-12-10-demo输入包/01_demo_fixture.log",
+   "ts": "2026-12-10T04:28:35+08:00",
+   "note": "每条链都带独立的先验自陈句（缺一句即拒绝装配整个包）"
+  },
+  {
+   "exp": "B8",
+   "arm": "demo_fixture",
+   "dataset": "fkd_v1",
+   "metric": "type3_rejection_criteria_rate",
+   "metric_variant": "demo_reject",
+   "value": 1.0,
+   "n": 1,
+   "n_kind": "samples",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "8784ba70ce5ed9a4",
+   "log": "_agent/runs/2026-12-10-demo输入包/01_demo_fixture.log",
+   "ts": "2026-12-10T04:28:35+08:00",
+   "note": "Type-3 样本 1/1 都有点名到具体干扰证据 id 的『必须拒绝』判据（不是写一句『要会拒绝』了事）"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "selfcheck",
+   "metric": "selfcheck_registered",
+   "metric_variant": "selfcheck_registered_v12",
+   "value": 28.0,
+   "n": 28,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b0b56a1c971e1099",
+   "log": "_agent/runs/2026-12-10-demo输入包/01_demo_fixture.log",
+   "ts": "2026-12-10T04:28:35+08:00",
+   "note": "登记 build_demo_fixture 之后（demo 判据由脚本生成，不靠答辩前临时商量）"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "code_manifest",
+   "dataset": "data_scripts",
+   "metric": "script_identified_rate",
+   "metric_variant": "code_identity",
+   "value": 1.0,
+   "n": 47,
+   "n_kind": "scripts",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "a94cee18b9afc53c",
+   "log": "_agent/runs/2026-12-10-源码包清单/01_code_manifest.log",
+   "ts": "2026-12-10T04:49:59+08:00",
+   "note": "data/ 下 47 个脚本全部有身份（仪器或写明用途的辅助件）"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "code_manifest",
+   "dataset": "data_scripts",
+   "metric": "orphan_script_rate",
+   "metric_variant": "code_orphan",
+   "value": 0.0,
+   "n": 47,
+   "n_kind": "scripts",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "a94cee18b9afc53c",
+   "log": "_agent/runs/2026-12-10-源码包清单/01_code_manifest.log",
+   "ts": "2026-12-10T04:49:59+08:00",
+   "note": "黑户脚本率实测 0.0000；此前 19 个辅助脚本（含 run_gate、freeze_ledger、5 个入账批次）全是黑户，已逐个登记用途"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "selfcheck",
+   "metric": "selfcheck_registered",
+   "metric_variant": "selfcheck_registered_v13",
+   "value": 29.0,
+   "n": 29,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "c8ddcca85716ead9",
+   "log": "_agent/runs/2026-12-10-源码包清单/01_code_manifest.log",
+   "ts": "2026-12-10T04:49:59+08:00",
+   "note": "登记 build_code_manifest 之后（交付包不许有黑户脚本；一次性脚本残留也算黑户）"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "docs",
+   "dataset": "consistency",
+   "metric": "claim_consistency_rate",
+   "metric_variant": "doc_claims",
+   "value": 0.6923,
+   "n": 13,
+   "n_kind": "claims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "de25289100baf5ce",
+   "log": "_agent/runs/2026-12-10-文档一致性审计/02_doc_audit_after_fix.log",
+   "ts": "2026-12-10T05:11:32+08:00",
+   "note": "13 处计数声明与盘上实测相符；变更日志行不参与（它记的是当时不是现在）"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "docs",
+   "dataset": "consistency",
+   "metric": "stale_negation_count",
+   "metric_variant": "doc_stale",
+   "value": 0.0,
+   "n": 4,
+   "n_kind": "checks",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "de25289100baf5ce",
+   "log": "_agent/runs/2026-12-10-文档一致性审计/02_doc_audit_after_fix.log",
+   "ts": "2026-12-10T05:11:32+08:00",
+   "note": "『产物已存在却仍写未完成』的句子数；已知四类（F-CoT 正文 / FKD 标注 / G3 不可评 / 交付目录为空）"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "selfcheck",
+   "metric": "selfcheck_registered",
+   "metric_variant": "selfcheck_registered_v14",
+   "value": 30.0,
+   "n": 30,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "a7a9881928da03c0",
+   "log": "_agent/runs/2026-12-10-文档一致性审计/02_doc_audit_after_fix.log",
+   "ts": "2026-12-10T05:11:32+08:00",
+   "note": "登记 audit_doc_consistency 之后（专抓散文里过期的数字与说谎的否定句）"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "docs",
+   "dataset": "consistency",
+   "metric": "claim_consistency_rate",
+   "metric_variant": "doc_claims_recheck",
+   "value": 0.6923,
+   "n": 13,
+   "n_kind": "claims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "753fd6462042cb11",
+   "log": "_agent/runs/2026-12-10-文档一致性审计/03_doc_audit_recheck.log",
+   "ts": "2026-12-10T05:12:42+08:00",
+   "note": "把变更日志小节与带轮次快照（含缩进续行）判为历史区域后复测：现存声明全部与盘上一致"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "docs",
+   "dataset": "consistency",
+   "metric": "claim_consistency_rate",
+   "metric_variant": "doc_claims_final",
+   "value": 1.0,
+   "n": 8,
+   "n_kind": "claims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "c002bb81eb89a787",
+   "log": "_agent/runs/2026-12-10-文档一致性审计/04_doc_audit_final.log",
+   "ts": "2026-12-10T05:14:26+08:00",
+   "note": "历史=带日期或「第 N 轮」的行及其缩进续行；排除后现存声明与盘上实测全部一致"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "code_manifest",
+   "dataset": "data_scripts",
+   "metric": "syntax_ok_rate",
+   "metric_variant": "code_syntax",
+   "value": 1.0,
+   "n": 49,
+   "n_kind": "scripts",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "2df009f0e8df2e84",
+   "log": "_agent/runs/2026-12-10-语法门与报告供料/01_syntax_gate.log",
+   "ts": "2026-12-10T05:26:20+08:00",
+   "note": "内存编译全部脚本（含无 selftest 的辅助件）：ASCII 引号写进中文串这类错误当场失败"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "report_docx",
+   "dataset": "data_chapter",
+   "metric": "number_traceable_rate",
+   "metric_variant": "docx_trace",
+   "value": 1.0,
+   "n": 47,
+   "n_kind": "decimals",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "028cc986037d43b1",
+   "log": "_agent/runs/2026-12-10-报告docx/01_report_docx.log",
+   "ts": "2026-12-10T05:51:54+08:00",
+   "note": "报告数据侧章节正文的每个小数都反核回台账（三候选同 check_paper 口径）；章节号与日期已剥离"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "selfcheck",
+   "metric": "selfcheck_registered",
+   "metric_variant": "selfcheck_registered_v15",
+   "value": 31.0,
+   "n": 31,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "c28fcf2b955f9b56",
+   "log": "_agent/runs/2026-12-10-报告docx/01_report_docx.log",
+   "ts": "2026-12-10T05:51:54+08:00",
+   "note": "登记 build_report_docx 之后（报告里的数字必须由脚本从台账取）"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "deck_data",
+   "dataset": "data_pages",
+   "metric": "number_traceable_rate",
+   "metric_variant": "deck_trace",
+   "value": 1.0,
+   "n": 41,
+   "n_kind": "decimals",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "49f52873a7249685",
+   "log": "_agent/runs/2026-12-10-答辩数据侧页/02_deck_final.log",
+   "ts": "2026-12-10T06:07:17+08:00",
+   "note": "答辩数据侧页正文每个小数反核台账；与报告共用同一套取值口径（同一个 traceability 函数）"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "selfcheck",
+   "metric": "selfcheck_registered",
+   "metric_variant": "selfcheck_registered_v16",
+   "value": 32.0,
+   "n": 32,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "78423ad8f6c9739f",
+   "log": "_agent/runs/2026-12-10-答辩数据侧页/02_deck_final.log",
+   "ts": "2026-12-10T06:07:17+08:00",
+   "note": "登记 build_deck_data_pages 之后（报告与答辩不许各自养一套数字口径）"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "p15",
+   "dataset": "deliverables",
+   "metric": "p15_citation_compliance_rate",
+   "metric_variant": "p15_compliance",
+   "value": 1.0,
+   "n": 3,
+   "n_kind": "artifacts",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "87fcad6fa18a734e",
+   "log": "_agent/runs/2026-12-10-p15引用门/01_p15_gate.log",
+   "ts": "2026-12-10T06:27:36+08:00",
+   "note": "清单 4 条报告值扫 3 份成品，命中 0 处；我们的交付物不引用 p15，所以这里是空真——B1 的另一半（别人的 ppt 页）不在扫描范围，不得据此判已消"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "p15",
+   "dataset": "deliverables",
+   "metric": "p15_citation_compliance_rate",
+   "metric_variant": "selfcheck_registered_v17",
+   "value": 33.0,
+   "n": 33,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "1583c33ab88f5ccf",
+   "log": "_agent/runs/2026-12-10-p15引用门/01_p15_gate.log",
+   "ts": "2026-12-10T06:27:36+08:00",
+   "note": "登记 audit_p15_citation 之后（把「有主张无痕迹」从纸面承诺变成机械门）"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "handoff",
+   "dataset": "supply_skeleton",
+   "metric": "handoff_coverage_rate",
+   "metric_variant": "handoff_cover",
+   "value": 0.6966,
+   "n": 234,
+   "n_kind": "rows",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "787815a9f70ee073",
+   "log": "_agent/runs/2026-12-10-交接骨架/01_handoff.log",
+   "ts": "2026-12-10T06:46:59+08:00",
+   "note": "台账里被至少一个角色章节引用的行占比；未覆盖的是数据侧自用行（自检/门控/审计），不需要别人写"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "report_full",
+   "dataset": "main_md",
+   "metric": "conversion_parity",
+   "metric_variant": "conversion_parity",
+   "value": 1.0,
+   "n": 295,
+   "n_kind": "decimals",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "e98cf25944124882",
+   "log": "_agent/runs/2026-12-10-整本报告/03_full_docx_recheck.log",
+   "ts": "2026-12-10T07:12:53+08:00",
+   "note": "报告由 paper/main.md 渲染；md 与 docx 的小数集合双向比对无增无删。这道门管「转换不改数」，数字本身对不对仍由 paper_numbers 管"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "report_full",
+   "dataset": "main_md",
+   "metric": "conversion_parity",
+   "metric_variant": "selfcheck_registered_v18",
+   "value": 34.0,
+   "n": 34,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "aa8b466e8a647d12",
+   "log": "_agent/runs/2026-12-10-整本报告/03_full_docx_recheck.log",
+   "ts": "2026-12-10T07:12:53+08:00",
+   "note": "登记 build_report_full_docx 之后（整本报告不另写一遍正文，只从 markdown 渲染）"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "code_package",
+   "dataset": "deliverables",
+   "metric": "package_integrity_rate",
+   "metric_variant": "selfcheck_registered_v19",
+   "value": 35.0,
+   "n": 35,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "5a435d067dfde72b",
+   "log": "_agent/runs/2026-12-10-源码包/05_package_final.log",
+   "ts": "2026-12-10T07:31:46+08:00",
+   "note": "登记 build_code_package 之后（此前 07_交付/code/ 只有清单与 README，源码本体不在交付位）"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "code_package",
+   "dataset": "deliverables",
+   "metric": "package_integrity_rate",
+   "metric_variant": "package_integrity",
+   "value": 1.0,
+   "n": 93,
+   "n_kind": "files",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "6453ecc1e18d9931",
+   "log": "_agent/runs/2026-12-10-源码包/06_package_book.log",
+   "ts": "2026-12-10T07:32:44+08:00",
+   "note": "包内 93 个文件（53 个 .py + 台账 + 台账引用的全部日志）逐字节回开核对；收方视角：解压后包内 ledger_add.py verify exit=0"
+  },
+  {
+   "exp": "BUDGET",
+   "arm": "budget_review",
+   "dataset": "project_log",
+   "metric": "wallclock_hours",
+   "metric_variant": "ledger_ts_span",
+   "value": 10.0158,
+   "n": 239,
+   "n_kind": "bookings",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "a8631891b07a0592",
+   "log": "_agent/runs/2026-12-10-预算复审/01_budget_review.log",
+   "ts": "2026-12-10T07:47:24+08:00",
+   "note": "首笔 12-09 21:31 → 末笔 12-10 07:32 的实测跨度（工时的可核对下界）"
+  },
+  {
+   "exp": "BUDGET",
+   "arm": "budget_review",
+   "dataset": "project_log",
+   "metric": "wallclock_hours",
+   "metric_variant": "active_capped20",
+   "value": 7.7228,
+   "n": 238,
+   "n_kind": "gaps",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "a8631891b07a0592",
+   "log": "_agent/runs/2026-12-10-预算复审/01_budget_review.log",
+   "ts": "2026-12-10T07:47:24+08:00",
+   "note": "相邻入账间隔逐个封顶 20 分钟再求和；扣掉夜间等额度窗口的近似投入"
+  },
+  {
+   "exp": "BUDGET",
+   "arm": "budget_review",
+   "dataset": "project_log",
+   "metric": "wallclock_hours",
+   "metric_variant": "tally_over_measured",
+   "value": 6.1103,
+   "n": 29,
+   "n_kind": "rounds",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "a8631891b07a0592",
+   "log": "_agent/runs/2026-12-10-预算复审/01_budget_review.log",
+   "ts": "2026-12-10T07:47:24+08:00",
+   "note": "作废的每轮 +1 h 累计 61.2 h ÷ 实测跨度 = 虚高倍数；旧口径无任何证据支持"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "code_package",
+   "dataset": "deliverables",
+   "metric": "package_integrity_rate",
+   "metric_variant": "package_integrity_refresh",
+   "value": 1.0,
+   "n": 97,
+   "n_kind": "files",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "6453ecc1e18d9931",
+   "log": "_agent/runs/2026-12-10-预算复审/02_package_refresh.log",
+   "ts": "2026-12-10T07:49:14+08:00",
+   "note": "登记 I35 后重打：清单此时才把自己算进去（53→54 个 .py），包里 MANIFEST 与代码同版；解压复跑包内 verify exit=0"
+  },
+  {
+   "exp": "G2",
+   "arm": "role_pages",
+   "dataset": "signoff",
+   "metric": "item_coverage_rate",
+   "metric_variant": "split_v1",
+   "value": 1.0,
+   "n": 9,
+   "n_kind": "items",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "3dbec632ff3ded39",
+   "log": "_agent/runs/2026-12-10-签字页拆分/03_signoff_book.log",
+   "ts": "2026-12-10T08:09:46+08:00",
+   "note": "3 份个人签字页 × 3 件确认事项；每项在个人页与主会签页双向都在（拆分不丢条目，反向对照：ROLES 删一个角色他的条目确实消失）"
+  },
+  {
+   "exp": "G2",
+   "arm": "role_pages",
+   "dataset": "signoff",
+   "metric": "command_pass_rate",
+   "metric_variant": "guard_v1",
+   "value": 1.0,
+   "n": 6,
+   "n_kind": "commands",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "3dbec632ff3ded39",
+   "log": "_agent/runs/2026-12-10-签字页拆分/03_signoff_book.log",
+   "ts": "2026-12-10T08:09:47+08:00",
+   "note": "签字页承诺给 A/C/D 的每条命令，写盘前都真的跑过且 exit=0；本轮就是这道门抓到两条根本不存在的 --verify 命令和一个臆造的 feats/probe_v2.json"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "doc_commands",
+   "dataset": "docs",
+   "metric": "command_resolvable_rate",
+   "metric_variant": "static_v1",
+   "value": 1.0,
+   "n": 9,
+   "n_kind": "doc_commands",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "a23866c7580f2cff",
+   "log": "_agent/runs/2026-12-10-文档命令审计/02_register_book.log",
+   "ts": "2026-12-10T08:30:50+08:00",
+   "note": "扫描 9 份交付/论文/签字文档围栏块里的 9 处命令（6 条唯一），全部可解析（脚本存在 + 参数名字面出现在源码里）。反向对照：臆造脚本名/子命令/参数三种都被点名，文档集为空则拒绝给通过率"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "doc_commands",
+   "dataset": "docs",
+   "metric": "read_only_green_rate",
+   "metric_variant": "exec_whitelist_v1",
+   "value": 1.0,
+   "n": 5,
+   "n_kind": "commands",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "a23866c7580f2cff",
+   "log": "_agent/runs/2026-12-10-文档命令审计/02_register_book.log",
+   "ts": "2026-12-10T08:30:50+08:00",
+   "note": "显式白名单里 5 条只读命令真跑：5 绿 / 0 不绿；另有 1 条会写盘或会反向调用本审计，只核存在性不执行（审计不能改写被审计的文件）。不绿只表示当时 trace 未重跑，不表示文档写错"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "doc_commands",
+   "dataset": "docs",
+   "metric": "command_resolvable_rate",
+   "metric_variant": "static_v2",
+   "value": 1.0,
+   "n": 34,
+   "n_kind": "doc_command_mentions",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "25c0cbc2b40af78b",
+   "log": "_agent/runs/2026-12-10-文档命令审计/03_doc_commands_full_coverage.log",
+   "ts": "2026-12-10T08:33:51+08:00",
+   "note": "9 份文档里 34 处 python 提法 100% 解析、全部可解析（脚本存在 + 参数名字面在源码里）。取代 static_v1：v1 只读围栏块（9/34）却报 1.0000，是空转门；v1 保留作错账留痕。现在的非空转保证是断言「解析数 == 提法总数」，漏读直接报错"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "doc_commands",
+   "dataset": "docs",
+   "metric": "read_only_green_rate",
+   "metric_variant": "exec_whitelist_v2",
+   "value": 1.0,
+   "n": 5,
+   "n_kind": "commands",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "25c0cbc2b40af78b",
+   "log": "_agent/runs/2026-12-10-文档命令审计/03_doc_commands_full_coverage.log",
+   "ts": "2026-12-10T08:33:51+08:00",
+   "note": "显式白名单 5 条只读命令真跑全绿；另 8 条会写盘或会反向调用本审计，只核存在性不执行（审计不能改写被审计的文件）。不绿只表示当时状态，不表示文档写错"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "code_package",
+   "dataset": "deliverables",
+   "metric": "recipient_command_pass_rate",
+   "metric_variant": "in_package_v2",
+   "value": 1.0,
+   "n": 3,
+   "n_kind": "commands",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "4edd5235d4355771",
+   "log": "_agent/runs/2026-12-10-收方演练/04_recipient_scope.log",
+   "ts": "2026-12-10T08:59:32+08:00",
+   "note": "解压后跑包内承诺的 3 条命令：ledger_add verify / audit_doc_commands run / audit_doc_consistency run 全 exit=0，再加 SHA256SUMS 逐字节。本轮把论文正文与图、docs、全部交付 md、PROGRESS、清单辅助件写进打包合同（合同名单 = 文档命令审计 TARGETS，两边共用一份）；此前包内 selfcheck 红 10 件，是第 32 轮给包加了新门却没保证门在收方环境也过。并撤掉本轮自己写的过度承诺「包内 selfcheck 必须全绿」（没跑过就落笔），包内验收面收缩为 3 条实测命令；红线单独核对：数值不一致 = 0"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "code_package",
+   "dataset": "deliverables",
+   "metric": "recipient_command_pass_rate",
+   "metric_variant": "in_package_v3",
+   "value": 1.0,
+   "n": 3,
+   "n_kind": "commands",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "10f8e45f0d08c9de",
+   "log": "_agent/runs/2026-12-10-收方演练/04_recipient_scope.log",
+   "ts": "2026-12-10T09:02:28+08:00",
+   "note": "修掉 zip 重名条目后重打：清单 113 文件、解压 115、SHA256SUMS 113 行、重名告警 0；包内承诺 3 条命令全部 exit=0。v2 那次 07_交付/README.md 被写两次（zipfile Duplicate name 告警），解压只留一条、清单数与实收数不一致——已加「包内路径唯一，同名不同来源拒绝打包」硬断言"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "code_package",
+   "dataset": "deliverables",
+   "metric": "hash_coverage",
+   "metric_variant": "readme_included_v1",
+   "value": 1.0,
+   "n": 114,
+   "n_kind": "files_hashed",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "29d1df66f7673833",
+   "log": "_agent/runs/2026-12-10-哈希覆盖/01_hash_coverage.log",
+   "ts": "2026-12-10T09:06:34+08:00",
+   "note": "哈希覆盖率 = (zip 条目 - 1 个自指文件) / 应覆盖文件：SHA256SUMS 114 条全部逐字节一致，zip 115 条目、重名 0、未覆盖仅剩自指的 SHA256SUMS.txt。上一版把「运行说明.md」漏在清单外——收方是照它跑复验的，没有哈希的说明书就是包里唯一改动了也没人能查的文件"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "report_pdf",
+   "dataset": "deliverables",
+   "metric": "number_survival_rate",
+   "metric_variant": "docx_to_pdf_v1",
+   "value": 0.8707,
+   "n": 147,
+   "n_kind": "decimals",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "e98cf25944124882",
+   "log": "_agent/runs/2026-12-10-报告PDF/01_pdf_convert.log",
+   "ts": "2026-12-10T09:46:02+08:00",
+   "note": "报告 PDF 已生成（26 页，引擎 fitz）；docx 的 147 个唯一小数在 PDF 文本里可找到 147 个中的 128 个。页数按 PDF 实测，不用 docx 侧估值——LibreOffice  substituted 了 Courier 字体，分页与 Word 端可能不同"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "report_pdf",
+   "dataset": "deliverables",
+   "metric": "number_survival_rate",
+   "metric_variant": "docx_to_pdf_v2",
+   "value": 1.0,
+   "n": 149,
+   "n_kind": "decimals",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "e6b62a237d24e58c",
+   "log": "_agent/runs/2026-12-10-报告PDF/01_pdf_convert.log",
+   "ts": "2026-12-10T10:09:53+08:00",
+   "note": "PDF 版报告已交付（26 页）。数字存活率按**同一口径**两侧核对：docx 侧与 PDF 侧都用'保留空白 + 边界正则'，正对照 0.5350 命中、负对照 0.98765 缺席。v1 的 0.8707 与中间一次的 0.5906 都是**度量假象**（压空白把相邻单元格拼成一个 / 整词带标点），PDF 从未丢数——两次错都留在日志里不删"
+  },
+  {
+   "exp": "G2",
+   "arm": "signoff_pages",
+   "dataset": "deliverables",
+   "metric": "signer_selfservice_rate",
+   "metric_variant": "dryrun_v1",
+   "value": 1.0,
+   "n": 12,
+   "n_kind": "commands",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "3dbec632ff3ded39",
+   "log": "_agent/runs/2026-12-10-签字人演练/01_signer_dryrun.log",
+   "ts": "2026-12-10T10:46:08+08:00",
+   "note": "签字人视角演练：3 页 A/C/D 签字页里的 12 条命令原样敲，全部 exit=0；四要素（能自证的命令/不签的后果/签字栏/回传方式与截止日）15/15 齐全。意思是签字摩擦只剩「人肯花五分钟」，不需要来问我"
+  },
+  {
+   "exp": "B13",
+   "arm": "review_kit",
+   "dataset": "sowaiba_fkd",
+   "metric": "kit_coverage",
+   "metric_variant": "n60_v1",
+   "value": 1.0,
+   "n": 60,
+   "n_kind": "images",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "8f476799feb570e2",
+   "log": "_agent/runs/2026-12-10-B13复核包/01_kit.log",
+   "ts": "2026-12-10T11:06:42+08:00",
+   "note": "B13 复核包：60 张待审图（fake/real 各 30、跨 54 支视频、缺图 0）做成单页盲判 HTML，点「假/真/看不出」后一键导出 csv；HTML 不含 label 与源视频名（正对照确认图片路径已进页、泄漏检查 fkd_id 0 处 / 视频名 0 处）。**这一步只是把人工成本压到十分钟，人工判定率仍是 0.0000，B13 未关账**"
+  },
+  {
+   "exp": "B13",
+   "arm": "review_kit",
+   "dataset": "sowaiba_fkd",
+   "metric": "ingest_selftest_pass_rate",
+   "metric_variant": "controls_v1",
+   "value": 1.0,
+   "n": 4,
+   "n_kind": "cases",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "cd1209a7850a4013",
+   "log": "_agent/runs/2026-12-10-B13复核包/02_ingest.log",
+   "ts": "2026-12-10T11:27:27+08:00",
+   "note": "复核包回收端 `ingest_b13_judgments.py` 自检 4/4：正对照两条（全对→acc 1.0/det 1.0/fa 0.0；全反→acc 0.0/fa 1.0）、负对照两条（59 行被拒、取值 2 被拒）。**这不是人工判定结果**，人工判定率仍 0.0000、B13 未关账；它只保证「人一旦判完，回来的 csv 能被正确并账、且不会被部分数据糊弄」"
+  },
+  {
+   "exp": "HANDOFF",
+   "arm": "coldstart",
+   "dataset": "card_v2",
+   "metric": "step_pass_rate",
+   "metric_variant": "from_pp_cwd",
+   "value": 1.0,
+   "n": 5,
+   "n_kind": "commands",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "77682076c7bd5956",
+   "log": "_agent/runs/2026-12-10-冷启动演练/01_coldstart.log",
+   "ts": "2026-12-10T13:08:37+08:00",
+   "note": "冷启动演练（cwd=Program Practise、只读接管卡、命令逐条原样敲）：首跑 **0/5**——相对 `cd` 扑空、**行尾注释被 argparse 当成参数**；改绝对路径+注释提行后 3/5——余下两条红是**排序**（卡在 trace 覆盖内，改卡后未重建 trace）；trace 重建后 **5/5 exit=0**，连跑两遍一致"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "recipient_docs",
+   "dataset": "deliverables",
+   "metric": "command_pass_rate",
+   "metric_variant": "stranger_cwd",
+   "value": 1.0,
+   "n": 14,
+   "n_kind": "commands",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "d47cc51d104e4f5f",
+   "log": "_agent/runs/2026-12-10-收方文档复演/01_docs_dryrun.log",
+   "ts": "2026-12-10T13:26:32+08:00",
+   "note": "把第 46 轮的缺陷类（相对 cd / 行尾注释 / 续行符）扫到其余收方文档：3 份签字页 + B13 复核指南 + H-D4 供料单，共 14 条可执行命令，从陌生人 cwd（Program Practise）逐条照抄，**14 条 exit=0**。首轮 14/15，抓到我自己的第三个错：**powershell 代码块里写了反斜杠续行**（PowerShell 只认反引号），照抄必报 rc=2"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "handoff_cover",
+   "dataset": "deliverables",
+   "metric": "handoff_coverage_rate",
+   "metric_variant": "ledger259_recount",
+   "value": 0.6988,
+   "n": 259,
+   "n_kind": "ledger_rows",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "96ffc8104e83a42e",
+   "log": "_agent/runs/2026-12-10-供料骨架重渲/01_resnapshot.log",
+   "ts": "2026-12-10T13:34:20+08:00",
+   "note": "重算口径：交接骨架停在 234 行时的 0.6966 已过期；台账长到 259 行后重渲为 181/259 = 0.6988。**分母变了所以不是「覆盖率下降/上升」，是同一条算式的两次快照**；顺手把生成器加上「即时重算值 vs 入账快照值」页脚，避免下一个人拿旧值当现值"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "code_package",
+   "dataset": "deliverables",
+   "metric": "package_integrity_rate",
+   "metric_variant": "with_b13_kit",
+   "value": 1.0,
+   "n": 128,
+   "n_kind": "files",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "52ff74d24478b73e",
+   "log": "_agent/runs/2026-12-10-源码包重建/01_package.log",
+   "ts": "2026-12-10T13:40:39+08:00",
+   "note": "重建源码包：把 B13 复核五件套（盲判页/key/复核指南/预注册阈值/预写结论）纳入完整性清单，并重算全部哈希（上一版封于第 33 轮，此后签字页与骨架已改，包内字节与盘上不一致）。实测 128 个文件逐字节一致、包内重名 0、.py 55 个、台账 260 行、冻结 18"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "report_full",
+   "dataset": "data_chapter",
+   "metric": "pdf_number_survival",
+   "metric_variant": "after_sec59",
+   "value": 1.0,
+   "n": 151,
+   "n_kind": "decimals",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "64e04dc2ab857598",
+   "log": "_agent/runs/2026-12-10-报告59节/01_sec59.log",
+   "ts": "2026-12-10T13:51:00+08:00",
+   "note": "报告补 §5.9（预注册阈值/盲判页/预写结论三分支/供料骨架/复核五件套进包）后重出 docx+pdf：docx 小数 parity 307/307，PDF 27 页，md 151 个小数在 PDF 里全命中；正对照 0.5350 命中、负对照 0.98765 未命中；§5.9 新增的 0.0000/0.6966 都能追回台账，判据阈值刻意写成「六成/两成/6 张」以免出现没有日志背书的数"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "b13_kit",
+   "dataset": "deliverables",
+   "metric": "persistence_selftest",
+   "metric_variant": "resume_after_reload",
+   "value": 1.0,
+   "n": 4,
+   "n_kind": "assertions",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "ee1550a9c5eb18ca",
+   "log": "_agent/runs/2026-12-10-盲判页加固/01_kit_persist.log",
+   "ts": "2026-12-10T13:57:48+08:00",
+   "note": "盲判页加固：原件无本地存储，60 张判到一半刷新即全丢（探针实测 localStorage 0 处）。改为判定自动存 localStorage + 载入 restore() + 带确认的清空；Node 最小 DOM 桩验证恢复三类判定、未判卡不被污染、新判写回、清空生效（4 条断言全过）；盲性未破：fkd_id/source_video 各 0 处，img 60、pick 按钮 180"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "b13_kit",
+   "dataset": "deliverables",
+   "metric": "workflow_e2e_pass_rate",
+   "metric_variant": "page_export_to_ingest",
+   "value": 1.0,
+   "n": 3,
+   "n_kind": "legs",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "8dd5e97fde26a88c",
+   "log": "_agent/runs/2026-12-10-C流程端到端/01_e2e.log",
+   "ts": "2026-12-10T14:01:08+08:00",
+   "note": "按 C 的真实流程端到端：① 页面 60 个 file:/// 图片路径解编码查盘缺失 0；② 用页面真实导出格式造 csv（未判留空）→ 判分器拒收并点名 #55，**这是故意的门**；③ 满 60 条 csv 被接受（n_judged 60）。修法是把规矩显性化（页面导出前提示未判数量 + 指南写明必须判满），不放松判分器。合成判定不入账，仅验证通道"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "g2_signoff",
+   "dataset": "deliverables",
+   "metric": "no_env_anchor_pass_rate",
+   "metric_variant": "certutil_copy_paste",
+   "value": 1.0,
+   "n": 3,
+   "n_kind": "pages",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "f48e936054c0b68e",
+   "log": "_agent/runs/2026-12-10-签字页免环境锚点/01_anchor.log",
+   "ts": "2026-12-10T14:11:14+08:00",
+   "note": "三份签字页新增「不装 Python 也能核的三处」：件数（表应有 18 行）、certutil 抽查一个哈希、确认项条数。生成器在出页前自己跑 certutil 与台账比对，对不上拒绝生成；页内命令逐字符复制执行 exit=0，摘要与 docs/g2-signoff.md §1 首行一致。动机：原来三页验证手段全是命令行，机器没环境的人只剩盲签——盲签让 G2 表面 4/4 而无人核过"
+  },
+  {
+   "exp": "DATA",
+   "arm": "fcot_t3_02",
+   "dataset": "fcot_instructions",
+   "metric": "type3_ratio",
+   "metric_variant": "fcot_v1",
+   "value": 0.2,
+   "n": 800,
+   "n_kind": "rows",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "7154b08d3cc40091",
+   "log": "_agent/runs/2026-12-10-HD4臂映射/01_arm_map.log",
+   "ts": "2026-12-10T14:14:32+08:00",
+   "note": "供料单臂映射实测：fcot_v1.jsonl 的 cot_type 分布 1:320/2:320/3:160，Type-3 占 0.2000 → 这是 T3=0.2 臂"
+  },
+  {
+   "exp": "DATA",
+   "arm": "fcot_t3_04",
+   "dataset": "fcot_instructions",
+   "metric": "type3_ratio",
+   "metric_variant": "fcot_v1_t3_40_fix_cot",
+   "value": 0.4,
+   "n": 800,
+   "n_kind": "rows",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "7154b08d3cc40091",
+   "log": "_agent/runs/2026-12-10-HD4臂映射/01_arm_map.log",
+   "ts": "2026-12-10T14:14:32+08:00",
+   "note": "供料单臂映射实测：修复臂 cot_type 分布 1:238/2:242/3:320，Type-3 占 0.4000；四个文件里唯一带 cot_text/cot_conflict，故 T3=0.4 主判据用这一个"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "g2_signoff",
+   "dataset": "deliverables",
+   "metric": "role_page_coverage",
+   "metric_variant": "with_role_b",
+   "value": 1.0,
+   "n": 4,
+   "n_kind": "pages",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "1521a090a81ef30c",
+   "log": "_agent/runs/2026-12-10-G2补B页/01_role_b.log",
+   "ts": "2026-12-10T14:16:29+08:00",
+   "note": "G2 要 4/4 但签字目录只有 A/C/D 三份，B（检索/重排）从未被给过签字页——4/4 在物料层面就不可能达成。补 04_B_检索重排.md：确认项落在检索骨干 CLIP ViT-B/32、6 维特征族 + Blocknorm 归一化口径、H-D3 判据不得与 H-D2 泄漏混谈；页内命令由 check_commands() 出页前实测"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "g2_signoff",
+   "dataset": "deliverables",
+   "metric": "single_anchor_block_rate",
+   "metric_variant": "no_duplicate_block",
+   "value": 1.0,
+   "n": 4,
+   "n_kind": "pages",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "ebec25a9173a16b5",
+   "log": "_agent/runs/2026-12-10-盲判页进度/01_dup_fix.log",
+   "ts": "2026-12-10T14:39:02+08:00",
+   "note": "签字页的免环境核对块被插了三遍（split_pages 里连续三次 L += no_env_block）。修成一处，并在 selftest 加「恰好一次」断言：上轮只断言「存在」，所以三份重复照样全绿。四页复查锚点/certutil/签字栏各 1"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "report_chapter",
+   "dataset": "deliverables",
+   "metric": "pdf_decimal_survival",
+   "metric_variant": "chapter_after_section59",
+   "value": 1.0,
+   "n": 33,
+   "n_kind": "decimals",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "9ccda3df3aebfa67",
+   "log": "_agent/runs/2026-12-10-单章与pptx体检/01_chapter_pdf.log",
+   "ts": "2026-12-10T14:40:59+08:00",
+   "note": "数据侧单章 docx→pdf：33 个小数全部在 pdf 里存活（正对照 0.0000 命中、负对照 0.98765 不命中）。第一次比对报缺 6 个，是我挖 document.xml 标签时未留分隔符把相邻两段粘成假数——挖标签必须留空格，否则量的是自己的正则"
+  },
+  {
+   "exp": "B13",
+   "arm": "review_ui",
+   "dataset": "b13_pilot60",
+   "metric": "keyboard_path_pass_rate",
+   "metric_variant": "keys_1_2_3_arrows",
+   "value": 1.0,
+   "n": 5,
+   "n_kind": "key_actions",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "02d3ce794de35195",
+   "log": "_agent/runs/2026-12-10-盲判页键盘/01_keys.log",
+   "ts": "2026-12-10T14:43:15+08:00",
+   "note": "盲判页加键盘（1/2/3 判定、←→ 换图、判完自动跳下一张未判），与鼠标点击共用同一个 pick() 与同一个 localStorage 键，盲判性未变（fkd_id/source_video 命中 0、60 张图、180 个 pick 按钮）。node DOM 桩跑 5 次按键全符合预期"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "code_package",
+   "dataset": "deliverables",
+   "metric": "sign_pages_in_package_rate",
+   "metric_variant": "dir_enumerated",
+   "value": 1.0,
+   "n": 4,
+   "n_kind": "pages",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "f87b11b17a535517",
+   "log": "_agent/runs/2026-12-10-封版新鲜度/01_freshness.log",
+   "ts": "2026-12-10T14:50:17+08:00",
+   "note": "包内曾缺 07_交付/签字/04_B_检索重排.md：打包清单与 audit_doc_commands.TARGETS 都写死 01/02/03，于是第 4 个人的页既没被审计也没被打包。两处都改成按目录/显式补齐，重建后四份签字页全在包内"
+  },
+  {
+   "exp": "B13",
+   "arm": "review_ui",
+   "dataset": "b13_pilot60",
+   "metric": "self_contained_image_rate",
+   "metric_variant": "relative_neutral_names",
+   "value": 1.0,
+   "n": 60,
+   "n_kind": "images",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "6503abe35f4d4779",
+   "log": "_agent/runs/2026-12-10-复核包不变式/01_selfcontained.log",
+   "ts": "2026-12-10T14:56:15+08:00",
+   "note": "盲判页原用 60 个 file:/// 绝对路径（另 60 个同路径 href）并带 fake_/real_ 文件名：换机器全裂、且文件名泄标签。改为 images/01..60.jpg 相对路径 + 中性名，先证「第 i 张=盲编号 i」再动 src。回查相对 src/href 各 60、file:/// 残留 0、src 无 fake/real、盲判字段命中 0"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "report_full",
+   "dataset": "deliverables",
+   "metric": "pdf_decimal_survival",
+   "metric_variant": "after_fence_cleanup",
+   "value": 1.0,
+   "n": 151,
+   "n_kind": "decimals",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "cecf57657c3a45b7",
+   "log": "_agent/runs/2026-12-10-正文口径复查/01_fence.log",
+   "ts": "2026-12-10T15:03:59+08:00",
+   "note": "正文两处改口径：页眉写死的「36 件」改为以 MANIFEST 条目数为准；§七复现命令块去掉行尾注释（行尾注释会让 audit_doc_commands 整行不解析，这五条此前从未被审计）。重出 docx+pdf 后小数全存活"
+  },
+  {
+   "exp": "B13",
+   "arm": "review_ui",
+   "dataset": "b13_pilot60",
+   "metric": "guide_page_agreement_rate",
+   "metric_variant": "keyboard_progress_resume",
+   "value": 1.0,
+   "n": 8,
+   "n_kind": "claims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "507e06adfab82556",
+   "log": "_agent/runs/2026-12-10-指南与页面一致/01_guide.log",
+   "ts": "2026-12-10T15:06:03+08:00",
+   "note": "复核指南补「怎么判最快」（键盘 1/2/3、←/→、已判 N/60、断点续做、换机器前先导出），并逐条核「指南承诺的动作页面里真有」8 项。说明书落后于工具，等于让收方用最慢的方式干完"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "inventory",
+   "dataset": "deliverables",
+   "metric": "deterministic_render_rate",
+   "metric_variant": "two_runs_byte_identical",
+   "value": 1.0,
+   "n": 10,
+   "n_kind": "deliverables",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "9086bb72cb554940",
+   "log": "_agent/runs/2026-12-10-交付物清单/01_inventory.log",
+   "ts": "2026-12-10T15:10:39+08:00",
+   "note": "新增 07_交付/交付物清单.md：十件交付物的体积/pdf 页数/sha16/重出命令全部现算。同一进程渲染两遍逐字节一致（第一版自检用 subprocess 跑自己导致自递归无限增殖，已改）"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "blockers",
+   "dataset": "deliverables",
+   "metric": "blockers_listed_rate",
+   "metric_variant": "four_items_with_command",
+   "value": 1.0,
+   "n": 4,
+   "n_kind": "blockers",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "9bffb90b63e8e57b",
+   "log": "_agent/runs/2026-12-10-阻塞清单/01_blockers.log",
+   "ts": "2026-12-10T15:13:13+08:00",
+   "note": "新增 07_交付/阻塞清单.md：②③④⑤四条各写 谁/做什么/卡在哪一句命令/现算读数。过程中三个读数都因「怎么算」错而显示错（0.0 被当 falsy、覆盖率正则漏星号、章节正则命中标题本身），修正后才得到 0.0000 / 196-276-0.7101 / 两节皆缺"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "docs",
+   "dataset": "deliverables",
+   "metric": "cross_page_conflict_count",
+   "metric_variant": "four_quantities",
+   "value": 0.0,
+   "n": 4,
+   "n_kind": "quantities",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "6524cb4564c89bd3",
+   "log": "_agent/runs/2026-12-10-跨页口径/01_crosspage.log",
+   "ts": "2026-12-10T15:14:48+08:00",
+   "note": "跨页扫描四类量（台账行数/交接覆盖率/已签页数/人工判定率）：抓到 1 处真冲突（README 写 G2 1/4，现算应为 0/4）；README 改为指向阻塞清单后 0 冲突。快照值须显式标注，否则算冲突"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "ledger",
+   "dataset": "all_rows",
+   "metric": "exit0_traceable_rate",
+   "metric_variant": "full_log_scan",
+   "value": 1.0,
+   "n": 278,
+   "n_kind": "rows",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "43f65c7a9925879e",
+   "log": "_agent/runs/2026-12-10-日志exit覆盖率/01_exit.log",
+   "ts": "2026-12-10T15:17:22+08:00",
+   "note": "① 的实测：278/278 行的日志都写着 exit=0（读完整日志，不只看前 4000 字符）；并在台账副本上跑正负对照，确认 verify 对 exit=2 的日志会拒收（exit=1 且报出退出码）。首算时把 log 路径当相对 data/ 解析，278 行全判不存在（0.0000），是解析错不是数据错"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "package",
+   "dataset": "cold_dir",
+   "metric": "cold_repro_pass_rate",
+   "metric_variant": "extract_then_five_commands",
+   "value": 1.0,
+   "n": 5,
+   "n_kind": "commands",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "999a544da23ae04b",
+   "log": "_agent/runs/2026-12-10-空目录复现/01_cold.log",
+   "ts": "2026-12-10T15:34:18+08:00",
+   "note": "把源码包解到全新空目录后照报告 §七 跑五条命令：selfcheck/make_trace/ledger/paper_numbers/run_gate 全 exit=0。起点是 4 条红（9 件仪器失败）：包内只有脚本没有输入（splits/fcot/fkd/results/docs/03_计划/_agent 日志）；另修打包脚本 wanted 消费顺序（写在追加之前，后加的件从没进包）与 trace 对外部数据集指针的口径"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "readme",
+   "dataset": "docs",
+   "metric": "entry_claim_agreement",
+   "metric_variant": "readme_vs_paper_vs_ledger",
+   "value": 1.0,
+   "n": 5,
+   "n_kind": "commands",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "1fd0f504a1ce51da",
+   "log": "_agent/runs/2026-12-10-入口写实测/01_readme.log",
+   "ts": "2026-12-10T15:35:45+08:00",
+   "note": "交付 README 新增「这个包能自己站住吗（已实测）」小节，写明空目录五条命令全 exit=0 与四轮补齐的经过；并核「README 说的五条 = 报告 §七 说的五条 = 台账实测的那五条」，三处一致"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "readme",
+   "dataset": "docs",
+   "metric": "stale_handwritten_count",
+   "metric_variant": "after_fix",
+   "value": 0.0,
+   "n": 4,
+   "n_kind": "sign_pages",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "8d04b787b2c7354e",
+   "log": "_agent/runs/2026-12-10-交付表残留数/01_readme.log",
+   "ts": "2026-12-10T15:40:45+08:00",
+   "note": "交付表残留「已签 1、余 3」（现算 0/4）已删，改为指向阻塞清单；三件事表补「大概要多久」（2 分钟/人、8–12 分钟判 60 张、跑臂照抄命令）。同页第二处手写读数漂移"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "doc_consistency",
+   "dataset": "docs",
+   "metric": "consistency_rate",
+   "metric_variant": "with_sign_filled_rule",
+   "value": 1.0,
+   "n": 6,
+   "n_kind": "claims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b3297c5f1bc81893",
+   "log": "_agent/runs/2026-12-10-会签份数入审计/01_audit.log",
+   "ts": "2026-12-10T15:45:21+08:00",
+   "note": "文档一致性审计新增 sign_filled 规则（签字栏真被填的页数），纳入 8 个文件的机械比对：真实文档 6 处声明全一致；正对照绿、两个负对照（已签 1/4 与旧式「已签 1、余 3」）各抓 1 条。同时把 README 里「红 9 件仪器」这句歧义表述改成「9 项报红」（审计器把它误读成仪器件数）"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "b13_kit",
+   "dataset": "sowaiba_60",
+   "metric": "kit_invariant_match_rate",
+   "metric_variant": "key_vs_page_vs_images",
+   "value": 1.0,
+   "n": 60,
+   "n_kind": "images",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "707ed18839a6abfc",
+   "log": "_agent/runs/2026-12-10-派工包再核/01_kit.log",
+   "ts": "2026-12-10T15:50:05+08:00",
+   "note": "派工包三处自洽：key.csv 60 行（label=1 伪造 30 / label=0 真实 30、源视频 54）、盲判页 60 张图与 images/ 60 个文件一一对应（去扩展名后完全相等）、键盘 1/2/3 与断点续做与导出都在；判分器在盘上"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "report",
+   "dataset": "docs",
+   "metric": "section_hookup_ok",
+   "metric_variant": "negative_and_positive_control",
+   "value": 1.0,
+   "n": 2,
+   "n_kind": "sections",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "62650667213aa823",
+   "log": "_agent/runs/2026-12-10-BD接入口/01_hookup.log",
+   "ts": "2026-12-10T15:53:34+08:00",
+   "note": "整本生成器接受 paper/section-b_检索.md 与 section-d_系统.md 两个可选文件；负对照=不拼任何东西时渲染文本与改动前逐段一致（342 段、307 小数、表 1–7、图 1 不变），正对照=塞一节含 0.1234 的 markdown 后段落增加且该数原样存活。docx/pdf 哈希每次重建都变（内嵌时间戳），不能用哈希证「没改」"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "redeliver",
+   "dataset": "docs",
+   "metric": "one_command_redeliver_ok",
+   "metric_variant": "render_verify_split",
+   "value": 1.0,
+   "n": 12,
+   "n_kind": "steps",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "1fa26a41fff27c17",
+   "log": "_agent/runs/2026-12-10-redeliver一条命令/01_redeliver.log",
+   "ts": "2026-12-10T16:04:42+08:00",
+   "note": "redeliver.py 一条命令重出全部交付物：12 步顺序即依赖（trace 早于打包、门在最后），docx→pdf 走宿主 office_convert 故改为校验 pdf 不比 docx 旧并以退出码 2 单独标「待转」；verify 实测：机械门 0、仪器自检 0 失败、两份 pdf 均 OK"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "blockers",
+   "dataset": "docs",
+   "metric": "blocker_items_actionable_rate",
+   "metric_variant": "who_what_command_present",
+   "value": 1.0,
+   "n": 4,
+   "n_kind": "items",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "8278166353581c81",
+   "log": "_agent/runs/2026-12-10-阻塞清单补命令/01_blockers.log",
+   "ts": "2026-12-10T16:09:35+08:00",
+   "note": "阻塞清单四条逐条核「谁/做什么/卡在哪句命令」：②导出+判分命令、③verify 命令、④ledger 命令、⑤确切文件名 section-b_检索.md/section-d_系统.md + redeliver.py run；另补「每件事做完之后会怎样」一节"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "watch",
+   "dataset": "docs",
+   "metric": "arrival_probe_agreement",
+   "metric_variant": "probe_vs_blocker_sheet",
+   "value": 1.0,
+   "n": 2,
+   "n_kind": "readings",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "52d4f6e9c3186eb9",
+   "log": "_agent/runs/2026-12-10-到件探针/01_watch.log",
+   "ts": "2026-12-10T16:13:56+08:00",
+   "note": "新增只读到件探针 watch_deliveries.py（②③④⑤ 四件到没到 + 下一步命令，无到件退出码 0、有到件 2）；首版按 exp 含 H-D4 数出 12 行属误判（那是数据侧构造验证 seeds=deterministic），判据改为 seeds 非 deterministic 后 A 侧 0 行；并机器核验探针读数与阻塞清单同口径一致"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "review",
+   "dataset": "docs",
+   "metric": "review_items_classified_rate",
+   "metric_variant": "disposed_partial_human",
+   "value": 1.0,
+   "n": 13,
+   "n_kind": "items",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "59dea1ee50b146f0",
+   "log": "_agent/runs/2026-12-10-B项处置/01_disposition.log",
+   "ts": "2026-12-10T17:30:24+08:00",
+   "note": "B1–B13 逐条给出处置：已处置 8（每条附现算证据）、部分 1（B9 缺 evidence_id/prompt_hash）、需他人 4（B2/B3 要 A 的 GPU 与 ckpt、B11 要 C 在引言改口、B13 要人判 60 张），每条都写了谁与哪句命令"
+  },
+  {
+   "exp": "DATA",
+   "arm": "evidence_index",
+   "dataset": "fkd_v1",
+   "metric": "evidence_locatable_rate",
+   "metric_variant": "evidence_id_plus_prompt_hash",
+   "value": 1.0,
+   "n": 800,
+   "n_kind": "samples",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b41a83e02e44cae6",
+   "log": "_agent/runs/2026-12-10-证据定位索引/01_index.log",
+   "ts": "2026-12-10T17:48:00+08:00",
+   "note": "B9 剩下一半：800 样本每条都有 evidence_id（去重 800/800 无碰撞）与 prompt_hash（唯一 3 个=Type-1/2/3），4000 条引用全部能在 FKD 800 条里找到（悬空 0）；负对照改坏一条则报悬空 1 且 exit=1"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "doc_consistency",
+   "dataset": "docs",
+   "metric": "consistency_rate",
+   "metric_variant": "audited_files_10_negative_control",
+   "value": 1.0,
+   "n": 8,
+   "n_kind": "claims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "bfed8d85c9e2c1db",
+   "log": "_agent/runs/2026-12-10-现算页入审计/01_audit.log",
+   "ts": "2026-12-10T18:06:57+08:00",
+   "note": "审计目标 8→10 个文件（新增阻塞清单与复核处置表两张现算页），8 处计数声明一致率 1.0000；并修掉审计「永远 exit 0」的缺陷（此前计数不符只打印不失败）；负对照把已签 0/4 改成 1/4 → 一致率 0.8750 且 exit=1，还原后哈希相同"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "redeliver",
+   "dataset": "package",
+   "metric": "cold_write_locality_rate",
+   "metric_variant": "no_writeback_to_author_machine",
+   "value": 1.0,
+   "n": 14,
+   "n_kind": "steps",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "2fe400c73eda580f",
+   "log": "_agent/runs/2026-12-10-冷启动扩到7条/01_cold.log",
+   "ts": "2026-12-10T18:38:12+08:00",
+   "note": "冷目录跑 redeliver 14 步：越界写盘 0 条、真机阻塞清单与交付物清单哈希不变（修前实测 2 步写回真机，因 _blockers/_inventory 写死课题根）；另 7/7 冷命令 exit=0，含本轮新增 disposition 与 evidence_index 两个脚本"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "human_paths",
+   "dataset": "b13_and_g2",
+   "metric": "rehearsal_pass_rate",
+   "metric_variant": "synthetic_11_checks",
+   "value": 1.0,
+   "n": 11,
+   "n_kind": "checks",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "a50f5c9c6fba80f1",
+   "log": "_agent/runs/2026-12-10-人力路径演练/01_rehearse.log",
+   "ts": "2026-12-10T18:49:03+08:00",
+   "note": "人做完之后机器接不接得住：B13 回收端 3 种判定 + 4 种坏输入全按预期（59 行被拒、重复/非法取值/表头错都被挡）；G2 四页填好报 4/4、空表报 0/4、还原后哈希全同。演练本身不入台账（合成判定），并抓出 verify 不看签字栏的真缺陷（已加 signstatus）"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "deck_numbers",
+   "dataset": "pptx",
+   "metric": "deck_number_traceable_rate",
+   "metric_variant": "ledger_plus_reasoned_constants",
+   "value": 1.0,
+   "n": 27,
+   "n_kind": "tokens",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "497407554608de8c",
+   "log": "_agent/runs/2026-12-10-答辩页数字审计/01_deck.log",
+   "ts": "2026-12-10T19:07:29+08:00",
+   "note": "答辩页 27 个数字 token 全部可溯源（台账 value/n、差值或写明理由的口径常量如 0.05/95%CI/60 张）；负对照塞入 0.4321 报查无出处且 exit=1；审计自身的千位逗号/路径数字/%g 语料过宽三处错已修"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "docx_mirror",
+   "dataset": "report",
+   "metric": "docx_md_structure_match_rate",
+   "metric_variant": "headings_tables_figures",
+   "value": 1.0,
+   "n": 31,
+   "n_kind": "items",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "44d171f7980769cb",
+   "log": "_agent/runs/2026-12-10-docx镜像审计/01_mirror.log",
+   "ts": "2026-12-10T19:28:29+08:00",
+   "note": "报告 docx 与 paper/main.md 结构逐项对齐：标题 23/23、表格 7/7（表头文本比对）、插图 1/1，共 31 项全中；负对照删 1 节 + 1 表报缺节缺表各 1。装在 docx 生成之后、机械门之前"
+  },
+  {
+   "exp": "HANDOFF",
+   "arm": "skeleton",
+   "dataset": "ledger_rows",
+   "metric": "handoff_coverage_rate",
+   "metric_variant": "role_sections_v2",
+   "value": 0.9424,
+   "n": 295,
+   "n_kind": "rows",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "059669d3cef296cb",
+   "log": "_agent/runs/2026-12-10-供料骨架补漏/01_handoff.log",
+   "ts": "2026-12-10T19:48:28+08:00",
+   "note": "供料骨架补漏：原 SECTIONS 漏掉 H-D3 全组 42 行（B 要写的跨库检索每个数）、DA7 4 行、H-D4 12 行、G2 3 行，覆盖率 0.7216→0.9424；剩余 17 行确为数据侧自用（FKD/F-CoT 规模、子集规模、交接自身、证据索引）"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "b13_kit",
+   "dataset": "review_60",
+   "metric": "label_order_runs",
+   "metric_variant": "shuffled_seed20261210",
+   "value": 33.0,
+   "n": 60,
+   "n_kind": "cards",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "f65189cbeb88247d",
+   "log": "_agent/runs/2026-12-10-盲判顺序/01_order.log",
+   "ts": "2026-12-10T20:10:20+08:00",
+   "note": "盲判页顺序打散：修前 runs=2 / 最长同标签段 30（源 jsonl 前 30 假后 30 真，判到一半就看得出），修后 runs=33 / 最长段 6 / 相邻同源视频 0 / fake 30 real 30 / 源视频 54；60 张图与标签未改，只改摆法"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "b13_kit",
+   "dataset": "review_60",
+   "metric": "kit_hardening_present",
+   "metric_variant": "persist_keys_reset_hash",
+   "value": 1.0,
+   "n": 4,
+   "n_kind": "features",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "50992ec8bced2136",
+   "log": "_agent/runs/2026-12-10-复核包回装/01_reinstall.log",
+   "ts": "2026-12-10T20:29:32+08:00",
+   "note": "复核包四项加固（断点续判/键盘/清空重判/摆法指纹）全部由出页器生成并断言；第 39 轮重建页面曾把前三项丢掉，本版写进出页器后重建不会再丢"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "b13_ingest",
+   "dataset": "review_60",
+   "metric": "stale_kit_reject_rate",
+   "metric_variant": "hash_mismatch_or_missing",
+   "value": 1.0,
+   "n": 3,
+   "n_kind": "negative_controls",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "50992ec8bced2136",
+   "log": "_agent/runs/2026-12-10-复核包回装/01_reinstall.log",
+   "ts": "2026-12-10T20:29:32+08:00",
+   "note": "回收端三条负对照全拒：旧页面指纹对不上 / 无指纹列（默认拒，可 --allow-no-hash 放行）/ 表头错；摆法指纹 434f1fa071bd 由 60 张 fkd_id:label 序列哈希而来"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "b13_kit",
+   "dataset": "review_60",
+   "metric": "kit_image_match_rate",
+   "metric_variant": "packaged_vs_source_sha",
+   "value": 1.0,
+   "n": 60,
+   "n_kind": "images",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "bb5fa1118805b511",
+   "log": "_agent/runs/2026-12-10-复核包可移植/01_portable.log",
+   "ts": "2026-12-10T20:36:37+08:00",
+   "note": "复核包 images/NN.jpg 与 key.csv 第 NN 行源图逐张同哈希 60/60；打散前做的旧副本与当前顺序只对上 2/60，已重做"
+  },
+  {
+   "exp": "DELIV",
+   "arm": "b13_kit",
+   "dataset": "review_60",
+   "metric": "kit_abs_path_refs",
+   "metric_variant": "html_file_url",
+   "value": 0.0,
+   "n": 120,
+   "n_kind": "refs_before",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "bb5fa1118805b511",
+   "log": "_agent/runs/2026-12-10-复核包可移植/01_portable.log",
+   "ts": "2026-12-10T20:36:37+08:00",
+   "note": "页面绝对路径引用 120→0：图改为包内 images/ 相对路径，整个文件夹拷到别人电脑即可判；原有盲性检查只抓 fkd_id/源视频名，抓不到绝对路径这个洞"
+  },
+  {
+   "exp": "B13",
+   "arm": "branch_decider",
+   "dataset": "review_60",
+   "metric": "branch_classify_pass_rate",
+   "metric_variant": "three_branches_plus_boundaries",
+   "value": 1.0,
+   "n": 8,
+   "n_kind": "cases",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "78cd358a0e8bb6fb",
+   "log": "_agent/runs/2026-12-10-B13结账器/01_branch.log",
+   "ts": "2026-12-10T20:43:35+08:00",
+   "note": "结账器自检 8/8：三分支 + 五个阈值边界（18/6/6 判有效；detect 差一张、误报超一点、看不出超一张判证据不足；误报过半判分不出）。阈值取自 11:50 预注册，B/C 仅是措辞分界且在输出里明示"
+  },
+  {
+   "exp": "B13",
+   "arm": "prereg_doc",
+   "dataset": "review_60",
+   "metric": "doc_branch_table_match_rate",
+   "metric_variant": "recomputed_vs_written",
+   "value": 1.0,
+   "n": 3,
+   "n_kind": "branches",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "78cd358a0e8bb6fb",
+   "log": "_agent/runs/2026-12-10-B13结账器/01_branch.log",
+   "ts": "2026-12-10T20:43:35+08:00",
+   "note": "预写结论三分支表的 3 组数字与现算逐一相等（58/2/0.8276/0.7000/0.1000 等）；表是人看的，本轮把它接进可复算"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "doc_consistency",
+   "dataset": "docs",
+   "metric": "consistency_rate",
+   "metric_variant": "claim_kinds_v3",
+   "value": 1.0,
+   "n": 14,
+   "n_kind": "claims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "c8eb30484d0d93d6",
+   "log": "_agent/runs/2026-12-10-散文里的会签人数/01_claims.log",
+   "ts": "2026-12-10T20:58:37+08:00",
+   "note": "扫描 10 个文件、14 处计数声明（新增会签人数与交接覆盖率快照两类），一致率 1.0000"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "doc_consistency",
+   "dataset": "docs",
+   "metric": "drift_caught",
+   "metric_variant": "sign_pages_and_snapshot",
+   "value": 2.0,
+   "n": 2,
+   "n_kind": "claims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "c8eb30484d0d93d6",
+   "log": "_agent/runs/2026-12-10-散文里的会签人数/01_claims.log",
+   "ts": "2026-12-10T20:58:37+08:00",
+   "note": "新增两类规则当轮抓到两处真实漂移：论文写「三人去签」而盘上 4 份签字页；「交接覆盖率快照 0.6966」而台账最新 0.9424。已改句子，非放宽正则"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "doc_consistency",
+   "dataset": "docs",
+   "metric": "hash_claim_match_rate",
+   "metric_variant": "sign_pages_and_code_readme",
+   "value": 1.0,
+   "n": 112,
+   "n_kind": "hash_claims",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fe454626ff3c2a16",
+   "log": "_agent/runs/2026-12-10-签字页进审计/01_hashscope.log",
+   "ts": "2026-12-10T21:12:16+08:00",
+   "note": "文档里 112 处 16 位哈希逐个对盘上现算的哈希核对（白名单=盘上脚本/配置 ∪ 冻结表 ∪ trace ∪ 已重算证明的文本常量），不符 0；含四份签字页与交付 README 的脚本哈希列"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "code_readme",
+   "dataset": "docs",
+   "metric": "stale_code_hashes_caught",
+   "metric_variant": "manifest_not_in_chain",
+   "value": 8.0,
+   "n": 8,
+   "n_kind": "readme_rows",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "fe454626ff3c2a16",
+   "log": "_agent/runs/2026-12-10-签字页进审计/01_hashscope.log",
+   "ts": "2026-12-10T21:12:16+08:00",
+   "note": "接上哈希核对后当轮抓到交付 README 里 8 个脚本 sha256_16 已过期（清单只在手动跑时更新，不在重出链里）；已把「源码清单」插进 redeliver（17 步），位于 trace 与打包之前"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "doc_commands",
+   "dataset": "docs",
+   "metric": "resolvable_rate",
+   "metric_variant": "blockers_disposition_inventory",
+   "value": 1.0,
+   "n": 80,
+   "n_kind": "mentions",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "a129e34bc2947d9a",
+   "log": "_agent/runs/2026-12-10-命令覆盖到阻塞清单/01_cmds.log",
+   "ts": "2026-12-10T21:24:32+08:00",
+   "note": "15 份文档、80 处 python 提法全部解析（32 条唯一命令）；新增覆盖阻塞清单/复核处置表/交付物清单三张人照着做的表"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "doc_commands",
+   "dataset": "docs",
+   "metric": "fake_commands_caught",
+   "metric_variant": "b6_b10",
+   "value": 2.0,
+   "n": 2,
+   "n_kind": "commands",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "a129e34bc2947d9a",
+   "log": "_agent/runs/2026-12-10-命令覆盖到阻塞清单/01_cmds.log",
+   "ts": "2026-12-10T21:24:32+08:00",
+   "note": "新覆盖当轮抓到两条照抄跑不通的命令：B6 写 audit_splits.py（该脚本不存在，实为 build_split_ffpp.py selftest）、B10 写 audit_stats.py run（该脚本无子命令）；已在生成器里改，重渲后 1.0000"
+  },
+  {
+   "exp": "RETR",
+   "arm": "feature_ablation",
+   "dataset": "proxy_v2",
+   "metric": "chan_energy_share",
+   "metric_variant": "proxy_v2_321d",
+   "value": 0.994877,
+   "n": 3530,
+   "n_kind": "samples",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "47dbcb756643d524",
+   "log": "_agent/runs/2026-12-10-正文小数溯源/01_derive.log",
+   "ts": "2026-12-10T21:39:35+08:00",
+   "note": "通道族(6/321 维)占 L2 能量 0.994877：正文「99.49%」的出处；由 feats/proxy_v2.json 现算（不是抄日志）——特征 3530 条、逐维平方和后按 GROUPS 切片求和"
+  },
+  {
+   "exp": "RETR",
+   "arm": "feature_ablation",
+   "dataset": "proxy_v2",
+   "metric": "lbp_energy_share",
+   "metric_variant": "proxy_v2_321d",
+   "value": 1e-06,
+   "n": 3530,
+   "n_kind": "samples",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "47dbcb756643d524",
+   "log": "_agent/runs/2026-12-10-正文小数溯源/01_derive.log",
+   "ts": "2026-12-10T21:39:35+08:00",
+   "note": "LBP 族(256 维)只占 0.000001 = 0.0001%：正文「256 维 LBP 只剩 0.0001%」的出处，同上现算"
+  },
+  {
+   "exp": "DA6",
+   "arm": "in_domain_sowaiba_fake",
+   "dataset": "DA6",
+   "metric": "null_mean",
+   "metric_variant": "clip_nullmean_in",
+   "value": 0.4927,
+   "n": 400,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "47dbcb756643d524",
+   "log": "_agent/runs/2026-12-10-正文小数溯源/01_derive.log",
+   "ts": "2026-12-10T21:39:35+08:00",
+   "note": "CLIP 检索同域臂置换零假设均值（20 次置换）：正文「置换均值 0.4927」的出处，回读 2026-12-10-CLIP骨干/06_clip_retrieval.log 并校验 mean/sd 同串出现"
+  },
+  {
+   "exp": "DA6",
+   "arm": "cross_celebdf_mirror_test_real",
+   "dataset": "DA6",
+   "metric": "null_mean",
+   "metric_variant": "clip_nullmean_celebdf_real",
+   "value": 0.4829,
+   "n": 35,
+   "n_kind": "queries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "47dbcb756643d524",
+   "log": "_agent/runs/2026-12-10-正文小数溯源/01_derive.log",
+   "ts": "2026-12-10T21:39:36+08:00",
+   "note": "CLIP 检索 real 臂置换零假设均值（20 次置换）：正文「均值 0.4829」的出处；该臂 z=-2.1658 早已入账，均值此前漏登"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "body_numbers",
+   "dataset": "paper_main.md",
+   "metric": "decimal_trace_rate",
+   "metric_variant": "main_md_v1",
+   "value": 1.0,
+   "n": 134,
+   "n_kind": "decimals",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "bd2d351b5924ddfa",
+   "log": "_agent/runs/2026-12-10-正文小数溯源/03_body_numbers.log",
+   "ts": "2026-12-10T21:54:30+08:00",
+   "note": "正文 134 个不同小数全部可溯源：平写/百分写/计数/Wilson 端点/百分点差/sd 倍数/倍数之差七类判定；编造 0.4321 与符号混用均被判红"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "body_numbers",
+   "dataset": "paper_main.md",
+   "metric": "unbooked_readings_found",
+   "metric_variant": "energy_and_null_means",
+   "value": 4.0,
+   "n": 4,
+   "n_kind": "values",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "bd2d351b5924ddfa",
+   "log": "_agent/runs/2026-12-10-正文小数溯源/03_body_numbers.log",
+   "ts": "2026-12-10T21:54:30+08:00",
+   "note": "新仪器第一次跑就查出 4 个「日志里有、台账里没有」的读数：通道族能量占比 0.994877、LBP 族 0.000001、CLIP 检索置换均值 0.4927 与 0.4829；已由 01_derive.log 现算/回读后补入台账"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "instruments",
+   "dataset": "05_代码与实验/data",
+   "metric": "instrument_count",
+   "metric_variant": "after_body_numbers",
+   "value": 37.0,
+   "n": 37,
+   "n_kind": "instruments",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "bd2d351b5924ddfa",
+   "log": "_agent/runs/2026-12-10-正文小数溯源/02_da1_5x.log",
+   "ts": "2026-12-10T21:54:30+08:00",
+   "note": "仪器由 36 增到 37（新增正文数字溯源器）；DA1 连跑 5 次 selfcheck 全 exit=0 后才改 PROGRESS 里的 36/36 为 37/37——改数字不改证据不行"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "delivery_numbers",
+   "dataset": "07_交付",
+   "metric": "pdf_md_decimal_match_rate",
+   "metric_variant": "full_report_pdf_vs_md",
+   "value": 1.0,
+   "n": 134,
+   "n_kind": "decimals",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "8c03751baaff803d",
+   "log": "_agent/runs/2026-12-10-pdf数字核对/01_delivery_numbers.log",
+   "ts": "2026-12-10T22:19:44+08:00",
+   "note": "整本 pdf（28 页）抽回的 134 个小数与 paper/main.md 双向相等：转换没吞、没改、没把负号弄丢。违反项为 0 才允许交付"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "delivery_numbers",
+   "dataset": "07_交付",
+   "metric": "section_pdf_untraced_decimals",
+   "metric_variant": "section_docx_pdf",
+   "value": 0.0,
+   "n": 26,
+   "n_kind": "decimals",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "8c03751baaff803d",
+   "log": "_agent/runs/2026-12-10-pdf数字核对/01_delivery_numbers.log",
+   "ts": "2026-12-10T22:19:44+08:00",
+   "note": "数据侧单章 pdf（3 页）的 26 个小数逐个按七类判定溯源到台账，溯源不上 0 个；它不来自 main.md，所以不拿集合相等去比"
+  },
+  {
+   "exp": "AUDIT",
+   "arm": "delivery_numbers",
+   "dataset": "07_交付",
+   "metric": "self_inflicted_scope_errors",
+   "metric_variant": "fixed_same_round",
+   "value": 2.0,
+   "n": 2,
+   "n_kind": "errors",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "8c03751baaff803d",
+   "log": "_agent/runs/2026-12-10-pdf数字核对/01_delivery_numbers.log",
+   "ts": "2026-12-10T22:19:45+08:00",
+   "note": "这台仪器第一版自己犯的两个口径错误：拿整本门槛卡单章、拿集合相等比非同一份渲染；正对照当场变红才发现，当轮就改成「整本比集合 / 单章比出处」"
+  },
+  {
+   "exp": "ASSET",
+   "arm": "fkd_ffpp",
+   "dataset": "knowledge_base/ffpp_effort",
+   "metric": "index_vectors",
+   "metric_variant": "built_lib_v1",
+   "value": 16751.0,
+   "n": 16751,
+   "n_kind": "vectors",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "e19a6f787a961dfa",
+   "log": "_agent/runs/2026-12-10-资产到货核对/01_assets.log",
+   "ts": "2026-12-10T22:43:40+08:00",
+   "note": "盘上库本体：16751×1024、全部单位向量（范数 1.0000）、解析余量 0；标签 FF-real 8376 / FF-NT 2097 / FF-FS 2096 / FF-DF 2094 / FF-F2F 2088；源 1397 个"
+  },
+  {
+   "exp": "ASSET",
+   "arm": "fkd_ffpp",
+   "dataset": "knowledge_base/ffpp_effort",
+   "metric": "annotation_nonempty_rate",
+   "metric_variant": "built_lib_v1",
+   "value": 1.0,
+   "n": 16751,
+   "n_kind": "vectors",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "e19a6f787a961dfa",
+   "log": "_agent/runs/2026-12-10-资产到货核对/01_assets.log",
+   "ts": "2026-12-10T22:43:40+08:00",
+   "note": "库内元数据 annotation 字段 16751 条全非空（真库实测，不是抽样）；注意这仍是方法先验来源，见正文局限第 1 条"
+  },
+  {
+   "exp": "ASSET",
+   "arm": "leak",
+   "dataset": "data_test_frames",
+   "metric": "fkd_test_path_overlap",
+   "metric_variant": "path_level",
+   "value": 0.0,
+   "n": 480,
+   "n_kind": "test_frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "e19a6f787a961dfa",
+   "log": "_agent/runs/2026-12-10-资产到货核对/01_assets.log",
+   "ts": "2026-12-10T22:43:40+08:00",
+   "note": "建库集 16751 条路径与测试集 480 条路径求交：0 条；源级 1397 vs 40 求交也为 0；480 帧全部落盘（manifest 480 行，FF-real 240）"
+  },
+  {
+   "exp": "ASSET",
+   "arm": "fkd_ffpp",
+   "dataset": "knowledge_base",
+   "metric": "cross_lib_real_path_diff",
+   "metric_variant": "frames_vs_frames_all",
+   "value": 8376.0,
+   "n": 8376,
+   "n_kind": "vectors",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "e19a6f787a961dfa",
+   "log": "_agent/runs/2026-12-10-资产到货核对/01_assets.log",
+   "ts": "2026-12-10T22:43:40+08:00",
+   "note": "两库 fake 侧 8375 条路径逐条相同，real 侧 8376 条指向不同目录（frames vs frames_all）——「同源」只到数量/标签/fake 路径这一级，文件级同源无法在无图像机器上证明"
+  },
+  {
+   "exp": "ASSET",
+   "arm": "fkd_ffpp",
+   "dataset": "knowledge_base/ffpp_clip",
+   "metric": "abs_path_rate",
+   "metric_variant": "built_lib_v1",
+   "value": 1.0,
+   "n": 16751,
+   "n_kind": "vectors",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "e19a6f787a961dfa",
+   "log": "_agent/runs/2026-12-10-资产到货核对/01_assets.log",
+   "ts": "2026-12-10T22:43:40+08:00",
+   "note": "ffpp_clip 元数据全部是绝对路径 d:/vrag&llm-dfd/data/images/…（换机器即断），ffpp_effort 全部相对路径；交接给 P3 必须提示"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_effort__lib_ffpp_effort",
+   "dataset": "ffpp_c23_test480",
+   "metric": "top1_acc",
+   "metric_variant": "same_source",
+   "value": 0.7375,
+   "n": 480,
+   "n_kind": "test_frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:06:54+08:00",
+   "note": "top-1 0.7375 ｜AUC 0.8131 ｜假召回 0.7708 ｜真召回 0.7042。「same_source」= 0.7375"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_effort__lib_ffpp_effort",
+   "dataset": "ffpp_c23_test480",
+   "metric": "auc",
+   "metric_variant": "same_source",
+   "value": 0.8131,
+   "n": 480,
+   "n_kind": "test_frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:06:54+08:00",
+   "note": "AUC（fake 为正类，按 top-1 的 假最大相似度−真最大相似度 计算）｜same_source"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_effort__lib_ffpp_clip",
+   "dataset": "ffpp_c23_test480",
+   "metric": "top1_acc",
+   "metric_variant": "cross_source",
+   "value": 0.6354,
+   "n": 480,
+   "n_kind": "test_frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:06:54+08:00",
+   "note": "top-1 0.6354 ｜AUC 0.8008 ｜假召回 0.8792 ｜真召回 0.3917。「cross_source」= 0.6354"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_effort__lib_ffpp_clip",
+   "dataset": "ffpp_c23_test480",
+   "metric": "auc",
+   "metric_variant": "cross_source",
+   "value": 0.8008,
+   "n": 480,
+   "n_kind": "test_frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:06:54+08:00",
+   "note": "AUC（fake 为正类，按 top-1 的 假最大相似度−真最大相似度 计算）｜cross_source"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_clip_l14__lib_ffpp_effort",
+   "dataset": "ffpp_c23_test480",
+   "metric": "top1_acc",
+   "metric_variant": "cross_source",
+   "value": 0.5979,
+   "n": 480,
+   "n_kind": "test_frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:06:54+08:00",
+   "note": "top-1 0.5979 ｜AUC 0.6251 ｜假召回 0.4125 ｜真召回 0.7833。「cross_source」= 0.5979"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_clip_l14__lib_ffpp_effort",
+   "dataset": "ffpp_c23_test480",
+   "metric": "auc",
+   "metric_variant": "cross_source",
+   "value": 0.6251,
+   "n": 480,
+   "n_kind": "test_frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:06:54+08:00",
+   "note": "AUC（fake 为正类，按 top-1 的 假最大相似度−真最大相似度 计算）｜cross_source"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_clip_l14__lib_ffpp_clip",
+   "dataset": "ffpp_c23_test480",
+   "metric": "top1_acc",
+   "metric_variant": "same_source",
+   "value": 0.5625,
+   "n": 480,
+   "n_kind": "test_frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:06:54+08:00",
+   "note": "top-1 0.5625 ｜AUC 0.6206 ｜假召回 0.6417 ｜真召回 0.4833。「same_source」= 0.5625"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_clip_l14__lib_ffpp_clip",
+   "dataset": "ffpp_c23_test480",
+   "metric": "auc",
+   "metric_variant": "same_source",
+   "value": 0.6206,
+   "n": 480,
+   "n_kind": "test_frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:06:54+08:00",
+   "note": "AUC（fake 为正类，按 top-1 的 假最大相似度−真最大相似度 计算）｜same_source"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "null_control",
+   "dataset": "ffpp_c23_test480",
+   "metric": "label_shuffle_top1_mean",
+   "metric_variant": "200_permutations",
+   "value": 0.5022,
+   "n": 200,
+   "n_kind": "permutations",
+   "seeds": [
+    "rng0"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:06:54+08:00",
+   "note": "把查询标签打乱 200 次后 top-1 的均值 0.5022、95% 区间 [0.4583, 0.5459]：预测侧没有偷看真值（负对照）"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_effort__lib_ffpp_effort",
+   "dataset": "ffpp_c23_test480",
+   "metric": "recall_fake",
+   "metric_variant": "same_source",
+   "value": 0.7708,
+   "n": 240,
+   "n_kind": "queries_of_that_side",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:09:08+08:00",
+   "note": "假侧命中率（240 条 fake 查询里被判成 fake 的比例）｜k=1 邻居投票｜same_source"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_effort__lib_ffpp_effort",
+   "dataset": "ffpp_c23_test480",
+   "metric": "recall_real",
+   "metric_variant": "same_source",
+   "value": 0.7042,
+   "n": 240,
+   "n_kind": "queries_of_that_side",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:09:08+08:00",
+   "note": "真侧命中率（240 条 real 查询里被判成 real 的比例）｜k=1 邻居投票｜same_source"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_effort__lib_ffpp_clip",
+   "dataset": "ffpp_c23_test480",
+   "metric": "recall_fake",
+   "metric_variant": "cross_source",
+   "value": 0.8792,
+   "n": 240,
+   "n_kind": "queries_of_that_side",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:09:08+08:00",
+   "note": "假侧命中率（240 条 fake 查询里被判成 fake 的比例）｜k=1 邻居投票｜cross_source"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_effort__lib_ffpp_clip",
+   "dataset": "ffpp_c23_test480",
+   "metric": "recall_real",
+   "metric_variant": "cross_source",
+   "value": 0.3917,
+   "n": 240,
+   "n_kind": "queries_of_that_side",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:09:08+08:00",
+   "note": "真侧命中率（240 条 real 查询里被判成 real 的比例）｜k=1 邻居投票｜cross_source"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_clip_l14__lib_ffpp_effort",
+   "dataset": "ffpp_c23_test480",
+   "metric": "recall_fake",
+   "metric_variant": "cross_source",
+   "value": 0.4125,
+   "n": 240,
+   "n_kind": "queries_of_that_side",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:09:08+08:00",
+   "note": "假侧命中率（240 条 fake 查询里被判成 fake 的比例）｜k=1 邻居投票｜cross_source"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_clip_l14__lib_ffpp_effort",
+   "dataset": "ffpp_c23_test480",
+   "metric": "recall_real",
+   "metric_variant": "cross_source",
+   "value": 0.7833,
+   "n": 240,
+   "n_kind": "queries_of_that_side",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:09:09+08:00",
+   "note": "真侧命中率（240 条 real 查询里被判成 real 的比例）｜k=1 邻居投票｜cross_source"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_clip_l14__lib_ffpp_clip",
+   "dataset": "ffpp_c23_test480",
+   "metric": "recall_fake",
+   "metric_variant": "same_source",
+   "value": 0.6417,
+   "n": 240,
+   "n_kind": "queries_of_that_side",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:09:09+08:00",
+   "note": "假侧命中率（240 条 fake 查询里被判成 fake 的比例）｜k=1 邻居投票｜same_source"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "q_clip_l14__lib_ffpp_clip",
+   "dataset": "ffpp_c23_test480",
+   "metric": "recall_real",
+   "metric_variant": "same_source",
+   "value": 0.4833,
+   "n": 240,
+   "n_kind": "queries_of_that_side",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/03_table.log",
+   "ts": "2026-12-10T23:09:09+08:00",
+   "note": "真侧命中率（240 条 real 查询里被判成 real 的比例）｜k=1 邻居投票｜same_source"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "gap_same_minus_cross",
+   "dataset": "ffpp_c23_test480",
+   "metric": "top1_gap_effort_same_minus_cross",
+   "metric_variant": "k1_neighbor_vote_v1",
+   "value": 0.1021,
+   "n": 480,
+   "n_kind": "test_frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/04_gap.log",
+   "ts": "2026-12-10T23:09:45+08:00",
+   "note": "Effort 查询：同源库 top-1 − 错配库 top-1 = 0.1021（同源更好）"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "gap_same_minus_cross",
+   "dataset": "ffpp_c23_test480",
+   "metric": "top1_gap_clip_same_minus_cross",
+   "metric_variant": "k1_neighbor_vote_v1",
+   "value": 0.0354,
+   "n": 480,
+   "n_kind": "test_frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/04_gap.log",
+   "ts": "2026-12-10T23:09:45+08:00",
+   "note": "纯净 CLIP 查询：同源库 top-1 − 错配库 top-1 = 0.0354（负值：错配反而更高，所以「同源更好」不是普适规律）"
+  },
+  {
+   "exp": "REAL-BB",
+   "arm": "gap_same_minus_cross",
+   "dataset": "ffpp_c23_test480",
+   "metric": "top1_gap_clip_same_minus_cross",
+   "metric_variant": "k1_neighbor_vote_v1_signed_fix",
+   "value": -0.0354,
+   "n": 480,
+   "n_kind": "test_frames",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b4a50b158960e379",
+   "log": "_agent/runs/2026-12-10-真权重复现/04_gap.log",
+   "ts": "2026-12-10T23:09:56+08:00",
+   "note": "符号更正：同源 0.5625 − 错配 0.5979 = −0.0354（负值＝错配反而更高）；上一行 0.0354 是绝对值，方向读反了"
+  },
+  {
+   "exp": "FKD-MANIFEST",
+   "arm": "ffpp_effort",
+   "dataset": "ffpp_c23_fkd",
+   "metric": "entries",
+   "metric_variant": "on_disk",
+   "value": 16751.0,
+   "n": 16751,
+   "n_kind": "library_entries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0207ba0a58f58453",
+   "log": "_agent/runs/2026-12-10-真权重复现/05_manifest.log",
+   "ts": "2026-12-10T23:43:18+08:00",
+   "note": "建库条目数（与 metadata 条数、标签和三者一致）"
+  },
+  {
+   "exp": "FKD-MANIFEST",
+   "arm": "ffpp_effort",
+   "dataset": "ffpp_c23_fkd",
+   "metric": "sources",
+   "metric_variant": "on_disk",
+   "value": 1397.0,
+   "n": 16751,
+   "n_kind": "library_entries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0207ba0a58f58453",
+   "log": "_agent/runs/2026-12-10-真权重复现/05_manifest.log",
+   "ts": "2026-12-10T23:43:18+08:00",
+   "note": "源（video_id）去重数"
+  },
+  {
+   "exp": "FKD-MANIFEST",
+   "arm": "ffpp_effort",
+   "dataset": "ffpp_c23_fkd",
+   "metric": "annotation_nonempty",
+   "metric_variant": "on_disk",
+   "value": 16751.0,
+   "n": 16751,
+   "n_kind": "library_entries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0207ba0a58f58453",
+   "log": "_agent/runs/2026-12-10-真权重复现/05_manifest.log",
+   "ts": "2026-12-10T23:43:18+08:00",
+   "note": "annotation 字段非空条数"
+  },
+  {
+   "exp": "FKD-MANIFEST",
+   "arm": "ffpp_effort",
+   "dataset": "ffpp_c23_fkd",
+   "metric": "overlap_paths_with_test",
+   "metric_variant": "on_disk",
+   "value": 0.0,
+   "n": 16751,
+   "n_kind": "library_entries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0207ba0a58f58453",
+   "log": "_agent/runs/2026-12-10-真权重复现/05_manifest.log",
+   "ts": "2026-12-10T23:43:18+08:00",
+   "note": "与 480 帧测试集的路径级交集"
+  },
+  {
+   "exp": "FKD-MANIFEST",
+   "arm": "ffpp_effort",
+   "dataset": "ffpp_c23_fkd",
+   "metric": "overlap_sources_with_test",
+   "metric_variant": "on_disk",
+   "value": 0.0,
+   "n": 16751,
+   "n_kind": "library_entries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0207ba0a58f58453",
+   "log": "_agent/runs/2026-12-10-真权重复现/05_manifest.log",
+   "ts": "2026-12-10T23:43:18+08:00",
+   "note": "与 480 帧测试集的源级交集"
+  },
+  {
+   "exp": "FKD-MANIFEST",
+   "arm": "lib_diff",
+   "dataset": "ffpp_c23_fkd",
+   "metric": "path_set_symmetric_diff",
+   "metric_variant": "on_disk",
+   "value": 16752.0,
+   "n": 16751,
+   "n_kind": "library_entries",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "0207ba0a58f58453",
+   "log": "_agent/runs/2026-12-10-真权重复现/05_manifest.log",
+   "ts": "2026-12-10T23:43:18+08:00",
+   "note": "两库路径集合对称差：fake 侧逐条相同，real 侧 8376 条不同（每条两边各算一次）"
+  },
+  {
+   "exp": "HANDOFF-READY",
+   "arm": "P3",
+   "dataset": "ffpp_c23_fkd",
+   "metric": "checks_passed",
+   "metric_variant": "on_disk",
+   "value": 11.0,
+   "n": 11,
+   "n_kind": "checks",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "ec44cbd8eebc0db0",
+   "log": "_agent/runs/2026-12-11-交接就绪/12_handoff.log",
+   "ts": "2026-12-11T00:53:37+08:00",
+   "note": "P3 侧 11 项全通过（库两条目/元数据/单位向量、提取器两件）"
+  },
+  {
+   "exp": "HANDOFF-READY",
+   "arm": "A",
+   "dataset": "ffpp_c23_fkd",
+   "metric": "checks_passed",
+   "metric_variant": "on_disk",
+   "value": 7.0,
+   "n": 7,
+   "n_kind": "checks",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "ec44cbd8eebc0db0",
+   "log": "_agent/runs/2026-12-11-交接就绪/12_handoff.log",
+   "ts": "2026-12-11T00:53:37+08:00",
+   "note": "A 侧 7 项全通过（4 份冻结件 sha16 对账 + 11 个入账参数名 + arm 已登记）"
+  },
+  {
+   "exp": "B13-BATCH",
+   "arm": "batches",
+   "dataset": "ffpp_c23_fkd",
+   "metric": "count",
+   "metric_variant": "on_disk",
+   "value": 3.0,
+   "n": 60,
+   "n_kind": "images",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "2d8dbe7aeb268b69",
+   "log": "_agent/runs/2026-12-11-B13拆批/20_batches.log",
+   "ts": "2026-12-11T01:23:20+08:00",
+   "note": "B13 拆成 3 批 × 20 张：同种子 20261210、同打散顺序，伪造数 13/7/10"
+  },
+  {
+   "exp": "B13-BATCH",
+   "arm": "per_batch",
+   "dataset": "ffpp_c23_fkd",
+   "metric": "count",
+   "metric_variant": "on_disk",
+   "value": 20.0,
+   "n": 60,
+   "n_kind": "images",
+   "seeds": [
+    "20261210"
+   ],
+   "code_sha": "2d8dbe7aeb268b69",
+   "log": "_agent/runs/2026-12-11-B13拆批/20_batches.log",
+   "ts": "2026-12-11T01:23:20+08:00",
+   "note": "每人只需判 20 张；merge 按 kit_hash 认批，串批/重复/缺批拒收"
+  },
+  {
+   "exp": "HANDOFF-READY",
+   "arm": "P3-readme",
+   "dataset": "ffpp_c23_fkd",
+   "metric": "checks_passed",
+   "metric_variant": "on_disk",
+   "value": 5.0,
+   "n": 5,
+   "n_kind": "checks",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b7bc4eac58a705b6",
+   "log": "_agent/runs/2026-12-11-库里说明/30_readme.log",
+   "ts": "2026-12-11T01:35:21+08:00",
+   "note": "README 三组合计 5 项全过（路径/命令/小数/大整数 逐条可核）"
+  },
+  {
+   "exp": "HANDOFF-READY",
+   "arm": "P3-readme",
+   "dataset": "ffpp_c23_fkd",
+   "metric": "manifest_bytes",
+   "metric_variant": "on_disk",
+   "value": 4881.0,
+   "n": 4881,
+   "n_kind": "checks",
+   "seeds": [
+    "deterministic"
+   ],
+   "code_sha": "b7bc4eac58a705b6",
+   "log": "_agent/runs/2026-12-11-库里说明/30_readme.log",
+   "ts": "2026-12-11T01:35:21+08:00",
+   "note": "manifest 路径改为项目根相对真实路径后重算字节数"
+  },
+  {
+   "exp": "COLD-START",
+   "arm": "commands",
+   "dataset": "source_package",
+   "metric": "exit0_count",
+   "metric_variant": "run_7b",
+   "value": 8.0,
+   "n": 8,
+   "n_kind": "commands",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "e3bfef4f430806cf",
+   "log": "_agent/runs/2026-12-11-库里说明/32_cold8.log",
+   "ts": "2026-12-11T01:56:06+08:00",
+   "note": "冷目录解压源码包后 8 条命令逐条 exit=0（selfcheck/make_trace/ledger_add/paper_numbers/run_gate/render_review_disposition/build_evidence_index/audit_deck_numbers）"
+  },
+  {
+   "exp": "COLD-START",
+   "arm": "outside_writes",
+   "dataset": "source_package",
+   "metric": "path_count",
+   "metric_variant": "run_7b",
+   "value": 0.0,
+   "n": 8,
+   "n_kind": "commands",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "e3bfef4f430806cf",
+   "log": "_agent/runs/2026-12-11-库里说明/32_cold8.log",
+   "ts": "2026-12-11T01:56:15+08:00",
+   "note": "冷跑不许写回作者真机：输出里出现的不在临时根下的绝对路径条数；检测器带负对照（能抓到已知越界）"
+  },
+  {
+   "exp": "QA",
+   "arm": "defense_qa",
+   "dataset": "project",
+   "metric": "n_questions",
+   "metric_variant": "qa_v1_three_section",
+   "value": 10.0,
+   "n": 10,
+   "n_kind": "questions",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "8d0b7357d7c2318b",
+   "log": "_agent/runs/2026-12-11-答辩问答/40_qa.log",
+   "ts": "2026-12-11T02:14:16+08:00",
+   "note": "答辩问答-数据侧：10 问，每问口答/依据/别踩三段；小数 9 个全部可追回台账（1.0000）；Q10 两个数由审计器现算"
+  },
+  {
+   "exp": "HANDOFF",
+   "arm": "coverage",
+   "dataset": "ledger_rows",
+   "metric": "handoff_coverage_rate",
+   "metric_variant": "ownership_all_roles",
+   "value": 1.0,
+   "n": 359,
+   "n_kind": "rows",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "efd83d67474d5fb5",
+   "log": "_agent/runs/2026-12-11-供料补齐/50_handoff.log",
+   "ts": "2026-12-11T02:29:29+08:00",
+   "note": "归属覆盖率：359 行入账全部有明确角色归属（C 数据章补 REAL-BB/DA4/DA5/FKD-MANIFEST/ASSET/DATA/DA2；D 交付章补 COLD-START/HANDOFF/HANDOFF-READY/QA/B13-BATCH/RETR）。与上一快照 0.9424 不可直比：分母从 295 长到 359"
+  },
+  {
+   "exp": "HANDOFF",
+   "arm": "printed",
+   "dataset": "ledger_rows",
+   "metric": "handoff_printed_rows",
+   "metric_variant": "ownership_all_roles",
+   "value": 165.0,
+   "n": 359,
+   "n_kind": "rows",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "efd83d67474d5fb5",
+   "log": "_agent/runs/2026-12-11-供料补齐/50_handoff.log",
+   "ts": "2026-12-11T02:29:29+08:00",
+   "note": "供料骨架三页实际打印的行数（受每组 CAP=30 与 PER_EXP_MIN 限制，REAL-BB 整组 20 行可见）；其余行在台账快照.md 全量可查"
+  },
+  {
+   "exp": "DOC",
+   "arm": "instrument_index",
+   "dataset": "docs",
+   "metric": "instruments_listed",
+   "metric_variant": "index_derived_from_registry",
+   "value": 45.0,
+   "n": 45,
+   "n_kind": "instruments",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "ddd01f92574a001d",
+   "log": "_agent/runs/2026-12-11-仪器索引/60_index.log",
+   "ts": "2026-12-11T08:07:26+08:00",
+   "note": "docs/instrument-index.md 由 selfcheck.py 的 INSTRUMENTS 派生：45 件，表格行数=件数；手写版 instrument-log.md 停在 I26"
+  },
+  {
+   "exp": "B13-BATCH",
+   "arm": "kit_check",
+   "dataset": "b13_kits",
+   "metric": "checks_passed",
+   "metric_variant": "three_batches_32_items",
+   "value": 32.0,
+   "n": 32,
+   "n_kind": "checks",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "699be41a1ae9c2ce",
+   "log": "_agent/runs/2026-12-11-B13包体检/70_kits.log",
+   "ts": "2026-12-11T08:48:02+08:00",
+   "note": "三批 20 图/20 行/kit_hash 内嵌/导出名/localStorage 共 32 项全过；三包并集=batch_map 60 行；fake 30 / real 30"
+  },
+  {
+   "exp": "B13-BATCH",
+   "arm": "open_items",
+   "dataset": "review_disposition",
+   "metric": "checks_passed",
+   "metric_variant": "b1_to_b13_50_items",
+   "value": 50.0,
+   "n": 50,
+   "n_kind": "checks",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "96fe560974057c99",
+   "log": "_agent/runs/2026-12-11-不留空/80_items.log",
+   "ts": "2026-12-11T09:08:21+08:00",
+   "note": "复核处置表 50 项全过：B1..B13 齐、状态标准或带括注、有人认领、卡点命令脚本在盘、已处置证据文件可核"
+  },
+  {
+   "exp": "G2",
+   "arm": "signoff_sheet",
+   "dataset": "sign_pages",
+   "metric": "confirm_items",
+   "metric_variant": "one_page_12_items",
+   "value": 12.0,
+   "n": 4,
+   "n_kind": "pages",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "89c5ec769b9deb47",
+   "log": "_agent/runs/2026-12-11-会签清单/90_sheet.log",
+   "ts": "2026-12-11T09:47:45+08:00",
+   "note": "四份分页各 3 条确认项汇总到 07_交付/G2会签一页清单.md；已签 0/4 由 render_g2_signoff signstatus 现算，不自己数"
+  },
+  {
+   "exp": "DA5",
+   "arm": "both",
+   "dataset": "fcot",
+   "metric": "chains_built",
+   "metric_variant": "evidence_grounded_template_v2",
+   "value": 800.0,
+   "n": 800,
+   "n_kind": "chains",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "8ba1e45f1613c2ac",
+   "log": "_agent/runs/2026-12-11-链正文/100_chains.log",
+   "ts": "2026-12-11T10:13:33+08:00",
+   "note": "两臂各 800 条证据接地链：主臂 T3=20%（320/320/160，4000 处引用逐字接地，780.9 字符/条）；修复臂 T3=40%（238/242/320，788.4 字符/条）；cot_source=evidence-grounded-template-v2"
+  },
+  {
+   "exp": "QA",
+   "arm": "defense_script",
+   "dataset": "paper",
+   "metric": "n_numbers_traced",
+   "metric_variant": "script_v1_90s",
+   "value": 32.0,
+   "n": 32,
+   "n_kind": "numbers",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "1a12d881c276e4cb",
+   "log": "_agent/runs/2026-12-11-口播稿/110_script.log",
+   "ts": "2026-12-11T10:27:40+08:00",
+   "note": "答辩口播稿-数据侧.md 内 32 处数字全部来自现算集合（台账/仪器/断言/trace/冻结）；手插 999 或 0.0123 拒出稿"
+  },
+  {
+   "exp": "DOC",
+   "arm": "limits_claims",
+   "dataset": "paper",
+   "metric": "claims_checked",
+   "metric_variant": "six_limits_12",
+   "value": 12.0,
+   "n": 12,
+   "n_kind": "claims",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "162532415e5efa6e",
+   "log": "_agent/runs/2026-12-11-局限核对/120_limits.log",
+   "ts": "2026-12-11T10:48:23+08:00",
+   "note": "§六 局限段 12 条可核声称全部对上盘上读数（覆盖率1.0000/接地率1.0000/一图/165帧/16751×1024/480行/交集0/real8376）"
+  },
+  {
+   "exp": "DOC",
+   "arm": "selftest_traps",
+   "dataset": "instruments",
+   "metric": "files_scanned",
+   "metric_variant": "traps_zero",
+   "value": 79.0,
+   "n": 79,
+   "n_kind": "files",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "453ea5c4d5986b34",
+   "log": "_agent/runs/2026-12-11-假绿扫描/130_traps.log",
+   "ts": "2026-12-11T11:10:07+08:00",
+   "note": "79 个脚本扫 A 自证断言/B 空负对照；初扫 11 处命中，统一改 SystemExit 兜底后 0 处"
+  },
+  {
+   "exp": "DOC",
+   "arm": "hd4_supply",
+   "dataset": "handoff",
+   "metric": "arms_mapped",
+   "metric_variant": "live_measured",
+   "value": 2.0,
+   "n": 2,
+   "n_kind": "arms",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "39661eb5e23e4a2b",
+   "log": "_agent/runs/2026-12-11-供料单现算/140_supply.log",
+   "ts": "2026-12-11T11:30:09+08:00",
+   "note": "供料单臂映射现算：0.2→fcot_v1_cot.jsonl(带链800/800)、0.4→fcot_v1_t3_40_fix_cot.jsonl(带链800/800)；全空链臂拒绝出单"
+  },
+  {
+   "exp": "DOC",
+   "arm": "chain_claims",
+   "dataset": "docs",
+   "metric": "docs_scanned",
+   "metric_variant": "stale_zero",
+   "value": 3.0,
+   "n": 3,
+   "n_kind": "docs",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "4981955cd3e390aa",
+   "log": "_agent/runs/2026-12-11-链状态核对/150_claims.log",
+   "ts": "2026-12-11T11:49:50+08:00",
+   "note": "三份文档状态过期已改口（da5-fcot/da4-handoff/paper §2）：链与标注都说成未完成，实际 800/800 带链与标注"
+  },
+  {
+   "exp": "DOC",
+   "arm": "doc_decimals",
+   "dataset": "report",
+   "metric": "decimals_traced",
+   "metric_variant": "pdf_eq_md",
+   "value": 152.0,
+   "n": 152,
+   "n_kind": "decimals",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "4a666c4a090d56a8",
+   "log": "_agent/runs/2026-12-11-答辩物料数/160_materials.log",
+   "ts": "2026-12-11T12:06:59+08:00",
+   "note": "正文/整本 pdf 不同小数 152 个，审计 152 可溯源（audit_delivery_numbers 现算）；答辩问答里引用的就是这个数"
+  },
+  {
+   "exp": "QA",
+   "arm": "defense_materials",
+   "dataset": "07_交付",
+   "metric": "untraced_numbers",
+   "metric_variant": "after_fix",
+   "value": 0.0,
+   "n": 4,
+   "n_kind": "materials",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "b1a721e592a1a1dc",
+   "log": "_agent/runs/2026-12-11-答辩物料数/161_final.log",
+   "ts": "2026-12-11T12:07:21+08:00",
+   "note": "答辩四物料（问答/口播稿/一页签/pptx）野数字 4 份 → 0；口播稿断言数与 trace 行数过期已重打；正文小数 152 已入账"
+  },
+  {
+   "exp": "DOC",
+   "arm": "trace_number",
+   "dataset": "results.json",
+   "metric": "lookup_selftest",
+   "metric_variant": "selftest_5cases",
+   "value": 1.0,
+   "n": 5,
+   "n_kind": "controls",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "5ce2411eef158fcb",
+   "log": "_agent/runs/2026-12-11-数字溯源/170_trace.log",
+   "ts": "2026-12-11T12:26:10+08:00",
+   "note": "给一个数 30 秒内定位台账行+日志+正文出处；未命中给最近候选；5 项自检全过"
+  },
+  {
+   "exp": "PKG",
+   "arm": "runnable",
+   "dataset": "源码包.zip",
+   "metric": "smoke_pass",
+   "metric_variant": "unpacked_dir",
+   "value": 1.0,
+   "n": 85,
+   "n_kind": "py_files",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "1fdf24f4fa861d91",
+   "log": "_agent/runs/2026-12-11-包可跑性/180_pkg.log",
+   "ts": "2026-12-11T12:49:10+08:00",
+   "note": "解压到空目录后编译 85/85 通过、冒烟脚本全过；顺带发现包内混入 396 个 _agent 一次性补丁脚本（1 个语法错），已改打包规则排除"
+  }
+ ],
+ "frozen": [
+  {
+   "path": "05_代码与实验\\data\\splits\\split_v1_ffpp.json",
+   "sha256_16": "782e9d1bde339f9d",
+   "bytes": 8914,
+   "note": "FF++ 官方视频级划分（含内嵌自证哈希）"
+  },
+  {
+   "path": "05_代码与实验\\data\\splits\\split_v1_sowaiba.json",
+   "sha256_16": "7cd28d7b61b7b90b",
+   "bytes": 7700,
+   "note": "Sowaiba 配对集划分"
+  },
+  {
+   "path": "05_代码与实验\\data\\splits\\split_v1_video_level.json",
+   "sha256_16": "278443fb3d2bdf29",
+   "bytes": 604,
+   "note": "H-D2 视频级对照"
+  },
+  {
+   "path": "05_代码与实验\\data\\splits\\split_v1_frame_level.json",
+   "sha256_16": "eca8ad9d63022dc9",
+   "bytes": 590,
+   "note": "H-D2 帧级对照"
+  },
+  {
+   "path": "05_代码与实验\\data\\splits\\split_v1_identity.json",
+   "sha256_16": "28ba5ca36f179273",
+   "bytes": 2583,
+   "note": "配对集 identity 级划分"
+  },
+  {
+   "path": "05_代码与实验\\data\\splits\\split_v1_celebdf.json",
+   "sha256_16": "d8055437c75233dd",
+   "bytes": 1323,
+   "note": "DA7 跨库子集划分"
+  },
+  {
+   "path": "05_代码与实验\\data\\fkd\\fkd_v1_sowaiba_400pairs.jsonl",
+   "sha256_16": "61f04ccc9f6c7f7a",
+   "bytes": 182000,
+   "note": "FKD 取证知识库骨架（800 条 1:1）"
+  },
+  {
+   "path": "05_代码与实验\\data\\fcot\\fcot_v1.jsonl",
+   "sha256_16": "89af97655fc74a14",
+   "bytes": 443360,
+   "note": "F-CoT 主臂（T3=20%）"
+  },
+  {
+   "path": "05_代码与实验\\data\\fcot\\fcot_v1_t3_40.jsonl",
+   "sha256_16": "2ae1b1a9f58fb801",
+   "bytes": 478080,
+   "note": "F-CoT 对照臂（T3=40%）"
+  },
+  {
+   "path": "05_代码与实验\\data\\splits\\celebdf_subset_v1.csv",
+   "sha256_16": "d33f9cc83369b65a",
+   "bytes": 1169261,
+   "note": "DA7 跨库子集索引（行级自证）"
+  },
+  {
+   "path": "05_代码与实验\\data\\feats\\proxy_v2.json",
+   "sha256_16": "ac3dd64f18f573c0",
+   "bytes": 9475203,
+   "note": "代理骨干特征（3 域 3530 条 × 321 维）"
+  },
+  {
+   "path": "05_代码与实验\\data\\feats\\h_d3_proxy_v2.json",
+   "sha256_16": "fdf7ad18464f2339",
+   "bytes": 2415,
+   "note": "H-D3 四臂测量结果"
+  },
+  {
+   "path": "05_代码与实验\\data\\fkd\\visual_audit_raw_12.jsonl",
+   "sha256_16": "5f99e9cbc78355f7",
+   "bytes": 3021,
+   "note": "B13 目视抽检原始回答（视觉模型逐条记录，含 vision_model）"
+  },
+  {
+   "path": "05_代码与实验\\data\\fkd\\fkd_visual_audit_summary.json",
+   "sha256_16": "d76b378d4b76ff66",
+   "bytes": 1379,
+   "note": "B13 目视抽检聚合（一致率/假阳/Fisher/逐类判决）"
+  },
+  {
+   "path": "05_代码与实验\\data\\fkd\\fkd_v1_sowaiba_400pairs_annotated_v2.jsonl",
+   "sha256_16": "7d7b0a547326115a",
+   "bytes": 469620,
+   "note": "FKD 标注版 v2（2 条抬为 visual-confirmed-partial）"
+  },
+  {
+   "path": "05_代码与实验\\data\\fkd\\fkd_v1_sowaiba_400pairs_annotated.jsonl",
+   "sha256_16": "b8c2175e07f10b70",
+   "bytes": 469600,
+   "note": "FKD 800 条先验标注版（region/artifact_desc 已填，含 annotation_source）"
+  },
+  {
+   "path": "05_代码与实验\\data\\fcot\\fcot_v1_t3_40_fix.jsonl",
+   "sha256_16": "051b195c56000bc6",
+   "bytes": 480796,
+   "note": "H-D4 修复臂（提示词按 cot_type 重建，改写 160 条）"
+  },
+  {
+   "path": "05_代码与实验\\data\\fcot\\fcot_v1_t3_40_fix_cot.jsonl",
+   "sha256_16": "d0df43180865580d",
+   "bytes": 2645097,
+   "note": "F-CoT 证据接地链（800 条，4000 处引用逐字接地，cot_source=evidence-grounded-template-v2）"
+  },
+  {
+   "path": "05_代码与实验\\data\\fcot\\fcot_v1_cot.jsonl",
+   "sha256_16": "5fd2e11c44ce69be",
+   "bytes": 2582104,
+   "note": "F-CoT 主臂证据接地链（T3=20%，800 条，320/320/160，4000 处引用逐字接地）"
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "backbone": "openai/clip-vit-base-patch32",
+ "dim": 512,
+ "k": 5,
+ "kb": {
+  "n": 800,
+  "n_real": 400,
+  "n_fake": 400
+ },
+ "arms": {
+  "in_domain_sowaiba_fake": {
+   "n": 400,
+   "top1": 0.7575,
+   "top5": 0.9875,
+   "empty_query": 0,
+   "null": {
+    "n_perm": 20,
+    "mean": 0.4927499999999999,
+    "sd": 0.03417692935300068,
+    "min": 0.39,
+    "max": 0.54,
+    "p_ge_obs": 0.0
+   },
+   "above_null": true
+  },
+  "cross_celebdf_mirror_test_fake": {
+   "n": 1695,
+   "top1": 0.9244837758112094,
+   "top5": 1.0,
+   "empty_query": 0,
+   "null": {
+    "n_perm": 20,
+    "mean": 0.4938348082595869,
+    "sd": 0.14100930300050302,
+    "min": 0.25014749262536873,
+    "max": 0.7640117994100295,
+    "p_ge_obs": 0.0
+   },
+   "above_null": true
+  },
+  "cross_celebdf_mirror_test_real": {
+   "n": 35,
+   "top1": 0.14285714285714285,
+   "top5": 0.6,
+   "empty_query": 0,
+   "null": {
+    "n_perm": 20,
+    "mean": 0.48285714285714293,
+    "sd": 0.1569869356321846,
+    "min": 0.2857142857142857,
+    "max": 0.8,
+    "p_ge_obs": 1.0
+   },
+   "above_null": false
+  },
+  "cross_dfd_deepfakedetection_fake": {
+   "n": 1000,
+   "top1": 0.991,
+   "top5": 1.0,
+   "empty_query": 0,
+   "null": {
+    "n_perm": 20,
+    "mean": 0.44770000000000004,
+    "sd": 0.24305639263347922,
+    "min": 0.139,
+    "max": 0.812,
+    "p_ge_obs": 0.0
+   },
+   "above_null": true
+  }
+ },
+ "h_d3": {
+  "top1_in": 0.7575,
+  "top1_cross": 0.991,
+  "drop_pt": -23.350000000000005,
+  "threshold_pt": 10.0,
+  "top5_in": 0.9875,
+  "top5_cross": 1.0,
+  "top5_saturated": false,
+  "null_in_max": 0.54,
+  "null_cross_max": 0.812,
+  "both_above_null": true,
+  "verdict": "不成立：跨域退化 < 门槛",
+  "confounds": [
+   "方法变了（inswapper_128 → 目标域方法）",
+   "数据源/压缩变了（静态配对图 → 视频抽帧/不同后处理）",
+   "骨干是 classical-proxy，非 CLIP-LoRA/Effort"
+  ],
+  "per_arm": {
+   "cross_celebdf_mirror_test_fake": {
+    "top1": 0.9244837758112094,
+    "above_null": true,
+    "null_max": 0.7640117994100295,
+    "drop_pt_vs_in_domain": -16.698377581120948
+   },
+   "cross_dfd_deepfakedetection_fake": {
+    "top1": 0.991,
+    "above_null": true,
+    "null_max": 0.812,
+    "drop_pt_vs_in_domain": -23.350000000000005
+   }
+  }
+ }
+}

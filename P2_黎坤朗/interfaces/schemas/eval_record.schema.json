@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evaluation Record",
+  "type": "object",
+  "required": ["id", "query_image", "label", "verdict", "y_label", "y_pred", "model_output"],
+  "properties": {
+    "id": {"type": ["string", "integer"]},
+    "query_image": {
+      "oneOf": [
+        {"type": "string"},
+        {"type": "array", "items": {"type": "string"}}
+      ]
+    },
+    "label": {"type": "string", "enum": ["FAKE", "REAL"]},
+    "verdict": {"type": "string", "enum": ["FAKE", "REAL", "PARSE_ERROR", "LOOP", "ERROR", "N/A"]},
+    "y_label": {"type": "integer", "enum": [-1, 0, 1]},
+    "y_pred": {"type": "number"},
+    "model_output": {"type": "string"},
+    "reference": {"type": "array", "items": {"type": "object"}},
+    "rag_correct": {"type": ["boolean", "string", "null"]},
+    "score_type": {"type": "string", "enum": ["continuous", "hard"]}
+  },
+  "additionalProperties": true
+}

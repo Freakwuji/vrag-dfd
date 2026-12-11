@@ -1,0 +1,36 @@
+﻿== build_report_full_docx 自检 ==
+  [PASS] 正对照：md 295 个小数 → docx 295 个，无增无删（转换不改数）
+  [PASS] 正对照：表 [1, 2, 3, 4, 5, 6, 7] 连续且全部被正文引用；图 [1] 被引用
+  [PASS] 反向对照：docx 少了一批数字（表少行）→ 拒绝交付
+  [PASS] 反向对照：渲染时改写了一个小数 → 当场点名
+  [PASS] 反向对照：未闭合代码块 → 拒绝渲染（不把半段代码当正文）
+  自检全部通过
+exit=0
+
+== 整本报告已生成 ==
+  小数 md 295 / docx 295，转换不改数一致率 1.0000
+  表 [1, 2, 3, 4, 5, 6, 7]（连续、全部被引用）｜图 [1]（被引用）｜段落 317
+  → D:\My World\Study\项目\内容安全实验\课题\07_交付\报告_全本.docx
+exit=0
+
+OK 图：共 1 个，编号 1~1
+OK 表：共 7 个，编号 1~7
+WARN 表 1 没有在正文被引用
+—— FAIL=0 WARN=1 ——
+exit=0
+
+. : File C:\Users\wujij\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1 cannot be loaded because running s
+cripts is disabled on this system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink
+/?LinkID=135170.
+At line:1 char:3
++ . 'C:\Users\wujij\Documents\WindowsPowerShell\Microsoft.PowerShell_pr ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+File C:\Users\wujij\.dsh\skills\lab-report-writing\scripts\docx_pages.ps1 cannot be loaded because running scripts is d
+isabled on this system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=13
+5170.
+    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+exit=1
+

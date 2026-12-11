@@ -1,0 +1,60 @@
+exit=0
+# build run=0 ｜ build selftest=0 ｜ ingest selftest=0
+批1：批1 ｜伪造 13/20 ｜kit_hash 9da5df35ab3b
+批2：批2 ｜伪造 7/20 ｜kit_hash dcb3f0c92e4c
+批3：批3 ｜伪造 10/20 ｜kit_hash f8128d1eb98b
+→ D:\My World\Study\项目\内容安全实验\课题\07_交付\B13复核\分批说明.md
+
+== build_b13_batches 自检 ==
+  [PASS] 正对照：生成 3 批（每批 20 张，伪造数 [13, 7, 10]）
+  [PASS] 正对照：三批 kit_hash 互不相同（串批才可发现）
+  [PASS] 负对照：把批 1/批 2 的图换掉 → kit_hash 必变
+  [PASS] 正对照：每批页面 20 张卡片、images/ 20 个文件、无本机绝对路径
+  [PASS] 正对照：batch_map 覆盖全局 1..60 且不重不漏
+  自检全部通过
+
+张已判（看不出 0）；人工判对率 0.0000；伪造检出 0.0000；真图误报 1.0000；判错的图分布在 54 支视频上（>3 支就要怀疑是全脸替换类难例，不是随手判错）
+  [PASS] 全反 → accuracy 0.0: acc=0.0 det=0.0 fa=1.0
+  [PASS] 只有 59 行: 拒绝 → 只收到 59/60 行判定；不许用部分判定冒充整体
+  [PASS] 取值 2: 拒绝 → #60 取值非法：'2'，只接受 1/0/-1
+  [PASS] 旧版页面的 csv（kit_hash 对不上）: 拒绝 → 这份 csv 是**另一版页面**导出的（kit_hash 000000000000 ≠ 当前 434f1fa071bd）：那一版的 index 与现在的图不是同一批，不许并。请用当前的 b13_review_60.html 重导
+  [PASS] 没有 kit_hash 列的 csv（默认不收）: 拒绝 → 这份 csv 没有 kit_hash 列，无法确认它出自当前这版页面；确认是手填/旧工具产出、且序号确实对应当前 key.csv 再加 --allow-no-hash
+{
+  "n_total": 60,
+  "n_judged": 60,
+  "n_unsure": 0,
+  "accuracy": 1.0,
+  "detect_rate": 1.0,
+  "false_alarm": 0.0,
+  "wrong_videos": 0
+}
+读法：60/60 张已判（看不出 0）；人工判对率 1.0000；伪造检出 1.0000；真图误报 0.0000；判错的图分布在 0 支视频上
+  [PASS] 没有 kit_hash 但显式放行 → 照常算: acc=1.0 det=1.0 fa=0.0
+分批合并用例：
+{
+  "n_total": 60,
+  "n_judged": 60,
+  "n_unsure": 0,
+  "accuracy": 1.0,
+  "detect_rate": 1.0,
+  "false_alarm": 0.0,
+  "wrong_videos": 0
+}
+批次：批1、批2、批3
+  [PASS] 三批齐 → accuracy 1.0000
+  [PASS] 同一批交两份 → 拒 → 批1 与已读入的批次在全局序号上冲突：[1, 2, 3, 4, 5]
+  [PASS] 只交两批 → 拒 → 只收到 40/60 行（批次 [1, 2]）；缺的批次：[3, 4, 5]。要么补齐，要么加 --partial 只看已
+  [PASS] kit_hash 不属于任何一批 → 拒 → bad_kit.csv 的 kit_hash 'ffffffffffff' 不属于任何一批：要么是旧版页面导出，要么文件
+{
+  "n_total": 60,
+  "n_judged": 40,
+  "n_unsure": 0,
+  "partial": true,
+  "accuracy_judged": 1.0,
+  "detect_rate_judged": 1.0,
+  "false_alarm_judged": 0.0,
+  "note": "部分判定：以上都只是已判格子上的读数，不得当作 60 张的结论"
+}
+批次：批1、批2｜已判 40/60
+  [PASS] 两批 + --partial → 已判 40/60（标注 partial）
+自检 12/12 通过（摆法指纹 434f1fa071bd）

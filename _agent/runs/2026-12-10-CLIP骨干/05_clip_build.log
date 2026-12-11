@@ -1,0 +1,25 @@
+﻿样本 3530 条（来源清单 D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\feats\proxy_v2.json）
+  权重：D:\My World\Study\项目\内容安全实验\模型\clip-vit-base-patch32\pytorch_model.bin（605247071 字节，checkpoint 标记已核对为 done==total）
+python : 
+所在位置 行:5 字符: 1
++ python clip_baseline.py build --mode clip --out feats/clip_v1.json 2> ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 42765.03it/s]
+    32 / 3530
+    352 / 3530
+    672 / 3530
+    992 / 3530
+    1312 / 3530
+    1632 / 3530
+    1952 / 3530
+    2272 / 3530
+    2592 / 3530
+    2912 / 3530
+    3232 / 3530
+    3530 / 3530
+  已写 feats/clip_v1.json（3530 × 512，缺图 0）
+exit=0

@@ -1,0 +1,24 @@
+exit=0
+# 第 71 轮：答辩物料数字溯源
+## build_defense_script.py run  exit=0
+→ D:\My World\Study\项目\内容安全实验\课题\07_交付\答辩口播稿-数据侧.md（1076 字符，数字全部现算可追）
+## audit_defense_materials.py selftest  exit=1
+== audit_defense_materials 自检 ==
+  [PASS] 正对照：允许集来自口播稿 facts + 台账数值（2981 个键）
+码与实验\data\audit_defense_materials.py", line 146, in <module>
+    raise SystemExit(selftest() if a == "selftest" else run())
+                     ^^^^^^^^^^
+  File "D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\audit_defense_materials.py", line 119, in selftest
+    assert not live, "盘上物料被判有野数字（先看是不是真野数字）：%s" % live
+           ^^^^^^^^
+AssertionError: 盘上物料被判有野数字（先看是不是真野数字）：[('答辩问答-数据侧.md', ['152'])]
+## audit_defense_materials.py run  exit=1
+== 答辩物料数字溯源（3 份 md + 1 份 pptx）==
+  [FAIL] 答辩问答-数据侧.md：['152']
+  —— 有野数字的物料 1 份
+_代码与实验\data\audit_defense_materials.py", line 146, in <module>
+    raise SystemExit(selftest() if a == "selftest" else run())
+                                                        ^^^^^
+  File "D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\audit_defense_materials.py", line 109, in run
+    raise AssertionError("答辩物料里存在台账溯不到的数字：%s" % rows)
+AssertionError: 答辩物料里存在台账溯不到的数字：[('答辩问答-数据侧.md', ['152'])]

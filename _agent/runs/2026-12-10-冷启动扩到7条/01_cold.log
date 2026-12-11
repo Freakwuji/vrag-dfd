@@ -1,0 +1,18 @@
+exit=0
+1 # 冷启动复验扩到 7 条命令 + 「冷跑不许写回作者真机」
+
+【怎么发现的】在解压出来的临时副本里跑 `redeliver.py render`，第 9 步打印的路径是
+  `D:\My World\Study\项目\内容安全实验\课题\07_交付\阻塞清单.md` —— 冷跑把文件写回了作者真机。
+  原因是 `_blockers.py` 与 `_inventory.py` 把课题根**写死在代码里**。
+  本机跑得绿毫无意义：交出去的人在别人机器上跑，产物会飞到一个不存在的路径，或者覆盖他自己的文件。
+  修：两处改成从脚本位置往上找课题根，并断言 `paper/main.md` 在盘（找不到当场报错，不静默）。
+
+【冷启动读数】解压 606 件到临时目录后：
+  selfcheck / make_trace --verify / ledger_add verify / paper_numbers run / run_gate --strict /
+  render_review_disposition run / build_evidence_index run —— **7/7 exit=0**（后两条是本轮新增脚本，以前从没在冷目录跑过）。
+  `redeliver.py render` 14 步全 exit=0，整体 exit=2（= 只差宿主 office_convert 转 pdf，属已知且明说的那一步）。
+  越界写盘路径 **0 条**；冷跑期间真机两页（阻塞清单、交付物清单）**哈希相同，未被写**。
+
+【检测器自己的负对照】第一版越界检测器按 `[A-Za-z]:\\[^\s]*` 抓路径，遇到含空格的真机路径只抓到 `D:\My`，
+  长度过滤再把它滤掉 → 「抓不到已知越界」，检测器本身是坏的。改成「从盘符抓到行尾再修剪」后
+  负对照通过（已知越界被抓到）。**又一次：先怀疑测量**。

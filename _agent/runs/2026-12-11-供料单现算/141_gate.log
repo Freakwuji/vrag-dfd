@@ -1,0 +1,7 @@
+exit=0
+# 第 69 轮收尾实测
+供料单臂映射现算：0.2→fcot_v1_cot.jsonl(带链800/800)｜0.4→fcot_v1_t3_40_fix_cot.jsonl(带链800/800)
+check_handoff_ready：P3 11/11、A 侧 10/10、README 5/5
+gate 失败步数 0；selfcheck 失败仪器 0（53 件）
+一致性 20 处计数声明 1.0000；哈希 137 处不符 0
+redeliver verify 全绿；包内清单承诺 847 逐字节 847 完整性 1.0000｜.py 81｜台账 370｜冻结 19

@@ -1,0 +1,38 @@
+{
+ "protocol_id": "data-protocol-v1.1",
+ "artifact": "split-skeleton",
+ "status": "skeleton-no-data",
+ "created": "2026-12-09T20:30:00+08:00",
+ "note": "这是划分【骨架】，不含任何真实 video_id。数据到位后由 `python data_tools.py split -c config.json --out data/splits/split_v1.json` 覆盖生成，并冻结。当前文件只用于锁定字段结构、让 contract_lint 可先跑起来。",
+ "video_id_regex": "\\d{3}_\\d{3}",
+ "seed": 0,
+ "test": {
+  "source": "holdout sources (FF++ 20 sources / 480 frames)",
+  "frames": 480,
+  "videos": [],
+  "listed_in": ["data/splits/test_480.txt"]
+ },
+ "train": {
+  "videos": [],
+  "n_videos": 0,
+  "dirs": ["D:/path/to/ffpp_frames/train"]
+ },
+ "val": {
+  "videos": [],
+  "n_videos": 0,
+  "val_ratio": 0.1
+ },
+ "asserts": {
+  "test_train_disjoint": true,
+  "train_val_disjoint": true,
+  "checked_by": "data_tools.py split（生成时自动断言）+ contract_lint.py split（复核）"
+ },
+ "leak_audit": {
+  "tool": "leak_check.py",
+  "verdict": "pending",
+  "leak_videos": null,
+  "leak_frame_rate": null,
+  "report": "docs/leak-report.json"
+ },
+ "sha256_16": {}
+}

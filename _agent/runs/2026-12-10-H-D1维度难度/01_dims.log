@@ -1,0 +1,8 @@
+﻿  inswapper  n=400/400  AUC 0.5170  95%CI[0.4657, 0.5716]  零假设 max 0.5616  p=0.233  超上界=False
+  wavtolip   n=1115/35  AUC 0.6729  95%CI[0.6054, 0.7390]  零假设 max 0.6121  p=0.000  超上界=True
+  faceswap   n=200/35  AUC 0.5877  95%CI[0.5631, 0.6272]  零假设 max 0.5672  p=0.000  超上界=True
+  差 inswapper_minus_wavtolip -0.1559  95%CI[-0.1724, -0.1390]  排除 0=True
+  差 inswapper_minus_faceswap -0.0707  95%CI[-0.0823, -0.0590]  排除 0=True
+  差 wavtolip_minus_faceswap  +0.0852  95%CI[+0.0715, +0.0984]  排除 0=True
+  已写 feats/h_d1_dims.json
+exit=0

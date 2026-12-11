@@ -1,0 +1,9 @@
+$ cross_domain_retrieval.py selftest
+exit=0
+
+cross_domain_retrieval 自测通过：
+  1. 两簇合成场景：同域 top-1 = 1.0，跨域 top-1 = 0.0，Δ = 100 pt
+  2. 排除同 pair 生效（同 pair 的近乎相同向量不被排第一）
+  3. KB 只有同 pair 一条 → 排除后查询为空并被计数
+  4. top-k 命中率 ≥ top-1（单调）
+  5. 端到端读 feats.json 跑通，h_d3 判决字段齐全

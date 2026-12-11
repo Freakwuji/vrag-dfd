@@ -1,0 +1,38 @@
+exit=0
+# DA5 链正文生成 + 冻版（两臂各 800 条）
+## build_cot_chains.py selftest  exit=0
+== build_cot_chains 自检 ==
+  [PASS] 正对照：三类链生成并通过全量校验（引用 6 处、干扰证据 1 处）
+  [PASS] Type-2 的初始错判写的是**相反**标签（不会把正确答案当错判）
+  [PASS] 引用先验证据的链自陈「先验」（不伪装成目视）
+  [PASS] 反向对照：把引用换成别的证据的原话 → 接地断言抛异常
+  [PASS] 反向对照：Type-3 干扰 id 写成同侧证据 → 抛异常
+  [PASS] 反向对照：删掉「【证据等级】」自陈句 → 抛异常（只查「先验」二字会被证据原文糊过去）
+  [PASS] 反向对照：verify 认 --fcot 指向的文件（不再静默验默认 OUT）
+  [PASS] 确定性：同输入两次生成的链逐字节相同
+  自检 7 条断言全部通过
+## build_cot_chains.py verify --fcot fcot/fcot_v1_cot.jsonl  exit=0
+== 复核 fcot/fcot_v1_cot.jsonl ==
+  n_rows = 800
+  n_evidence_cited = 4000
+  n_quotes_checked = 4000
+  n_type3_conflict = 160
+  type_mix = {'1': 320, '2': 320, '3': 160}
+  chars_mean = 780.85
+## build_cot_chains.py verify --fcot fcot/fcot_v1_t3_40_fix_cot.jsonl  exit=0
+== 复核 fcot/fcot_v1_t3_40_fix_cot.jsonl ==
+  n_rows = 800
+  n_evidence_cited = 4000
+  n_quotes_checked = 4000
+  n_type3_conflict = 320
+  type_mix = {'1': 238, '2': 242, '3': 320}
+  chars_mean = 788.445
+## freeze_artifact.py selftest  exit=0
+== freeze_artifact 自检 ==
+  [PASS] 正对照：新冻一个文件 → sha/bytes 由盘上实测填（b6a98d9ce9a2d914）
+  [PASS] 正对照：同路径同 sha → 幂等（不重复入账）
+  [PASS] 反向对照：内容变了却不带 --replace → 拒写
+  [PASS] 正对照：带 --replace 才能改冻，并留下新 note
+  [PASS] 反向对照：项目根外的路径 → 拒绝
+  [PASS] 反向对照：note 为空 → 拒绝（冻版必须写清这是什么）
+  自检全部通过

@@ -1,0 +1,21 @@
+﻿{
+  "protocol_id": "data-protocol-v1",
+  "created": "2026-12-09T20:00:00+08:00",
+  "video_id_regex": "\\d{3}_\\d{3}",
+  "datasets": {
+    "ffpp_frames": {"root": "D:/path/to/ffpp_frames", "exts": [".png", ".jpg", ".jpeg"]},
+    "fkd":         {"root": "D:/path/to/fkd",          "exts": [".jsonl"]},
+    "cdfv2":       {"root": "D:/path/to/cdfv2",        "exts": [".mp4"]}
+  },
+  "jsonl": {
+    "fkd":  "D:/path/to/fkd/fkd_v1.jsonl",
+    "fcot": "D:/path/to/fcot/fcot_v1.jsonl"
+  },
+  "split": {
+    "test_lists":  ["D:/path/to/splits/test_480.txt"],
+    "test_frames": 480,
+    "train_dirs":  ["D:/path/to/ffpp_frames/train"],
+    "train_exts":  [".png", ".jpg"],
+    "val_ratio":   0.1
+  }
+}

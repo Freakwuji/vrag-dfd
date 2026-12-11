@@ -1,0 +1,29 @@
+﻿== visual_audit_fkd 自检 ==
+  [PASS] 正对照：目视与标签完全一致时，仪器判『可见』且 p<0.05
+  [PASS] 负对照：目视全 0 时判『不可验证』，不会因为先验写了就硬说看见
+  [PASS] 反向对照：标签打乱后 p 变大（指标确实在读标签结构，不是常数）
+  [PASS] 格式门：缺伪影键 / 值非 0-1 的记录直接拒收
+  [PASS] 诚实性门：缺 vision_model（＝我替模型回答）必须抛
+  [PASS] 升级断言：只有伪造条目被抬为 visual-confirmed-partial，真实条目不动
+  自检 6 条断言全部通过
+exit=0
+
+== B13 目视抽检聚合（12 条：fake 6 / real 6）==
+  fake 侧任一伪影检出率 0.3333（95% CI 0.0968–0.7000）
+  real 侧假阳率 0.0000（95% CI 0.0000–0.3903）
+  Fisher 单侧 p = 0.2273 ｜ 显著性 = False
+  伪影 A：fake 侧 2/6、real 侧 0/6 ｜ 先验声称但未见比例 0.6667 ｜ 目视可见（低灵敏）
+  伪影 B：fake 侧 2/6、real 侧 0/6 ｜ 先验声称但未见比例 0.6667 ｜ 目视可见（低灵敏）
+  伪影 C：fake 侧 0/6、real 侧 0/6 ｜ 先验声称但未见比例 1.0000 ｜ 不可验证（目视通道在本数据上从未观察到，含真实侧）
+  可抬升为 visual-confirmed-partial 的条目：2 条 ['fkd_be60c266', 'fkd_71dd9cb8']
+  提示词 sha256_16 = d141f43d2ece8fba（文本存于本仪器 PROMPT 常量）
+  → 方向正确但**不显著**（Fisher 单侧 p=0.2273 ≥ 0.05）：假阳率 0.0000（0.0000–0.3903），fake 侧任一伪影检出率 0.3333（95% Wilson CI 0.0968–0.7000，n=6）。按硬约束 #4，这不写成『目视验证通过』，也不写成『先验被推翻』——而是：目视通道在本数据上有方向、灵敏度低、样本不足。
+exit=0
+
+== status 回填 ==
+  n_rows = 800
+  n_upgraded = 2
+  status_before = {'annotated-prior': 798, 'visual-confirmed-partial': 2}
+  status_after = {'annotated-prior': 798, 'visual-confirmed-partial': 2}
+exit=0
+

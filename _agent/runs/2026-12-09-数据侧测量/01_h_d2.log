@@ -1,0 +1,24 @@
+$ python frame_vs_video_split.py --index D:\My World\Study\项目\内容安全实验\数据集\sujay_dfd\image_dataset_metadata.csv --ffpp D:\My World\Study\项目\内容安全实验\数据集\ffpp_c23\splits --outdir D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\splits --seed 0 --created 2026-12-09 --no-emit
+exit=0
+
+== 帧级 vs 视频级划分：泄漏量化（H-D2）==
+  帧 223919 | 唯一 video_id 3000 | 身份组 2000 | 未匹配原图 0
+  被官方清单覆盖 192000 帧，未覆盖（命名体系不同）31919 帧 = 14.3%
+  [按类别分账]
+    DeepFakeDetection        31919 帧  已映射       0  ← 未被官方覆盖
+    Deepfakes                32000 帧  已映射   32000
+    Face2Face                32000 帧  已映射   32000
+    FaceShifter              32000 帧  已映射   32000
+    FaceSwap                 32000 帧  已映射   32000
+    NeuralTextures           32000 帧  已映射   32000
+    original                 32000 帧  已映射   32000
+  划分规模：
+    video_level  train=138240 val= 26880 test= 26880
+    frame_level  train=161223 val= 31348 test= 31348
+  泄漏（身份键相同，只换划分方式）：
+    视频级  测试帧  26880，其中源视频见过      0 =   0.00%  （涉及 0/140 个测试视频）
+    帧级    测试帧  31348，其中源视频见过  31348 = 100.00%  （涉及 1992/1992 个测试视频）
+            例：original/000_frame0000.jpg
+  Δ（帧级 − 视频级）= +100.00 pt
+  判决：帧级划分泄漏显著高于视频级：Δ=100.0 pt，H-D2 的机制成立
+  口径：只统计被官方清单覆盖的帧；未被覆盖的类别（如 DeepFakeDetection，video_id 为 DFD 命名 01_02__xxx__YVGY8LOK）不参与本对比。Δ 是**泄漏量**差，不是 AUC 差——AUC 抬升需模型，与泄漏量分开报（D2 纪律）。

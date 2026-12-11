@@ -1,0 +1,30 @@
+{
+ "01_h_d2": {
+  "exit": 0,
+  "log": "_agent\\runs\\2026-12-09-数据侧测量\\01_h_d2.log"
+ },
+ "02_fkd": {
+  "exit": 0,
+  "log": "_agent\\runs\\2026-12-09-数据侧测量\\02_fkd.log"
+ },
+ "03_fcot_main": {
+  "exit": 0,
+  "log": "_agent\\runs\\2026-12-09-数据侧测量\\03_fcot_main.log"
+ },
+ "04_fcot_t3_40": {
+  "exit": 0,
+  "log": "_agent\\runs\\2026-12-09-数据侧测量\\04_fcot_t3_40.log"
+ },
+ "05_identity_split": {
+  "exit": 0,
+  "log": "_agent\\runs\\2026-12-09-数据侧测量\\05_identity_split.log"
+ },
+ "06_ffpp_split": {
+  "exit": 0,
+  "log": "_agent\\runs\\2026-12-09-数据侧测量\\06_ffpp_split.log"
+ },
+ "07_selfcheck": {
+  "exit": 0,
+  "log": "_agent\\runs\\2026-12-09-数据侧测量\\07_selfcheck.log"
+ }
+}

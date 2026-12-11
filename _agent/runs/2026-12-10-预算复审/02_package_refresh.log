@@ -1,0 +1,17 @@
+exit=0
+$ python build_code_manifest.py run && python build_code_package.py run
+== 源码包已生成 ==
+  包内清单承诺 97 个文件，逐字节核对通过 97 个，完整性 1.0000｜.py 54 个｜台账 242 行｜冻结 18 个（仅哈希）
+  体积 302.2 KB
+  → D:\My World\Study\项目\内容安全实验\课题\07_交付\源码包.zip
+
+exit=0
+$ # 解压后跑包内 ledger_add.py verify
+== 台账复核（242 行）==
+  全部通过：log 都在、sha 合法、seeds 非空、口径已声明
+
+包内 MANIFEST n_instruments 35 n_py 54
+
+
+CORRECTION token_guard: 本文件里那行 token-guard 读数是**跨轮复制**的，没有在该轮当场查询，时间戳不可信，作废。
+CORRECTION measured_now: hourlyTokens=7222/500000 cost=0.0397元/0 bypass=no limited=no（token_guard_status 于 08:35 实查）

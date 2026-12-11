@@ -1,0 +1,485 @@
+﻿== 源码包已生成 ==
+  包内清单承诺 93 个文件，逐字节核对通过 93 个，完整性 1.0000｜.py 53 个｜台账 237 行｜冻结 18 个（仅哈希）
+  体积 291.3 KB
+  → D:\My World\Study\项目\内容安全实验\课题\07_交付\源码包.zip
+
+=== 收方视角（第二轮：日志随包发布后）===
+包内 ledger_add.py verify exit=237
+== 台账复核（237 行）==
+  [0] H-D2/video_level/leak_rate
+       FAIL log 文件不存在：_agent\runs\2026-12-09-数据侧测量\01_h_d2.log（数字无法追溯，拒绝入账）
+  [1] H-D2/frame_level/leak_rate
+       FAIL log 文件不存在：_agent\runs\2026-12-09-数据侧测量\01_h_d2.log（数字无法追溯，拒绝入账）
+  [2] H-D2/delta/leak_rate_delta
+       FAIL log 文件不存在：_agent\runs\2026-12-09-数据侧测量\01_h_d2.log（数字无法追溯，拒绝入账）
+  [3] DA4/fkd_skeleton/fkd_real_fake_ratio
+       FAIL log 文件不存在：_agent\runs\2026-12-09-数据侧测量\02_fkd.log（数字无法追溯，拒绝入账）
+  [4] DA5/main_t3_20/type3_share
+       FAIL log 文件不存在：_agent\runs\2026-12-09-数据侧测量\03_fcot_main.log（数字无法追溯，拒绝入账）
+  [5] DA5/control_t3_40/type3_share
+       FAIL log 文件不存在：_agent\runs\2026-12-09-数据侧测量\04_fcot_t3_40.log（数字无法追溯，拒绝入账）
+  [6] DA2/identity_split/source_leak_rate
+       FAIL log 文件不存在：_agent\runs\2026-12-09-数据侧测量\05_identity_split.log（数字无法追溯，拒绝入账）
+  [7] DA7/celebdf_mirror/frames
+       FAIL log 文件不存在：_agent\runs\2026-12-09-跨库与HD3\06_celebdf_build.log（数字无法追溯，拒绝入账）
+  [8] DA7/celebdf_mirror/videos
+       FAIL log 文件不存在：_agent\runs\2026-12-09-跨库与HD3\06_celebdf_build.log（数字无法追溯，拒绝入账）
+  [9] DA7/celebdf_mirror/class_balance
+       FAIL log 文件不存在：_agent\runs\2026-12-09-跨库与HD3\06_celebdf_build.log（数字无法追溯，拒绝入账）
+  [10] DA7/label_conflict/conflict_paths
+       FAIL log 文件不存在：_agent\runs\2026-12-09-跨库与HD3\06_celebdf_build.log（数字无法追溯，拒绝入账）
+  [11] H-D3/proxy_in_domain/retrieval_top1
+       FAIL log 文件不存在：_agent\runs\2026-12-09-跨库与HD3\04_h_d3_run.log（数字无法追溯，拒绝入账）
+  [12] H-D3/proxy_cross_celebdf_fake/retrieval_top1
+       FAIL log 文件不存在：_agent\runs\2026-12-09-跨库与HD3\04_h_d3_run.log（数字无法追溯，拒绝入账）
+  [13] H-D3/proxy_cross_celebdf_real/retrieval_top1
+       FAIL log 文件不存在：_agent\runs\2026-12-09-跨库与HD3\04_h_d3_run.log（数字无法追溯，拒绝入账）
+  [14] H-D3/proxy_cross_dfd_fake/retrieval_top1
+       FAIL log 文件不存在：_agent\runs\2026-12-09-跨库与HD3\04_h_d3_run.log（数字无法追溯，拒绝入账）
+  [15] AUDIT/instruments/count
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\01_audit_stats.log（数字无法追溯，拒绝入账）
+  [16] AUDIT/assertions/count
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\01_audit_stats.log（数字无法追溯，拒绝入账）
+  [17] AUDIT/trace_files/count
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\01_audit_stats.log（数字无法追溯，拒绝入账）
+  [18] AUDIT/frozen_artifacts/count
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\01_audit_stats.log（数字无法追溯，拒绝入账）
+  [19] H-D3/swing/top1_swing
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [20] H-D3/drop_pt_dfd/drop_pt
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [21] H-D3/in_domain_sowaiba_fake/retrieval_top5
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [22] H-D3/in_domain_sowaiba_fake/null_mean
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [23] H-D3/in_domain_sowaiba_fake/null_max
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [24] H-D3/in_domain_sowaiba_fake/p_ge_observed
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [25] H-D3/cross_celebdf_mirror_test_fake/retrieval_top5
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [26] H-D3/cross_celebdf_mirror_test_fake/null_mean
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [27] H-D3/cross_celebdf_mirror_test_fake/null_max
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [28] H-D3/cross_celebdf_mirror_test_fake/p_ge_observed
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [29] H-D3/cross_celebdf_mirror_test_real/retrieval_top5
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [30] H-D3/cross_celebdf_mirror_test_real/null_mean
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [31] H-D3/cross_celebdf_mirror_test_real/null_max
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [32] H-D3/cross_celebdf_mirror_test_real/p_ge_observed
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [33] H-D3/cross_dfd_deepfakedetection_fake/retrieval_top5
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [34] H-D3/cross_dfd_deepfakedetection_fake/null_mean
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [35] H-D3/cross_dfd_deepfakedetection_fake/null_max
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [36] H-D3/cross_dfd_deepfakedetection_fake/p_ge_observed
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\02_paper_numbers.log（数字无法追溯，拒绝入账）
+  [37] AUDIT/instruments/count
+       FAIL log 文件不存在：_agent\runs\2026-12-09-论文对账\03_audit_stats_v2.log（数字无法追溯，拒绝入账）
+  [38] H-D3-ABL/full/top1_in
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [39] H-D3-ABL/full/top1_in_null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [40] H-D3-ABL/full/top1_dfd
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [41] H-D3-ABL/full/top1_dfd_null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [42] H-D3-ABL/full/top1_real
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [43] H-D3-ABL/full/top1_real_null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [44] H-D3-ABL/lbp/top1_in
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [45] H-D3-ABL/lbp/top1_in_null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [46] H-D3-ABL/lbp/top1_dfd
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [47] H-D3-ABL/lbp/top1_dfd_null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [48] H-D3-ABL/lbp/top1_real
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [49] H-D3-ABL/lbp/top1_real_null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [50] H-D3-ABL/fft/top1_in
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [51] H-D3-ABL/fft/top1_in_null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [52] H-D3-ABL/fft/top1_dfd
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [53] H-D3-ABL/fft/top1_dfd_null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [54] H-D3-ABL/fft/top1_real
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [55] H-D3-ABL/fft/top1_real_null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [56] H-D3-ABL/sharp/top1_in
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [57] H-D3-ABL/sharp/top1_in_null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [58] H-D3-ABL/sharp/top1_dfd
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [59] H-D3-ABL/sharp/top1_dfd_null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [60] H-D3-ABL/sharp/top1_real
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [61] H-D3-ABL/sharp/top1_real_null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [62] H-D3-ABL/dim/feature_dim
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [63] H-D3-ABL/dim/feature_dim
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [64] H-D3-ABL/dim/feature_dim
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [65] H-D3-ABL/dim/feature_dim
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [66] AUDIT/instruments/count
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/02_selftest.log（数字无法追溯，拒绝入账）
+  [67] H-D3-ABL/no_chan/top1_in
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [68] H-D3-ABL/no_hsv/top1_in
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [69] H-D3-ABL/dim/feature_dim
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [70] H-D3-ABL/dim/feature_dim
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [71] H-D3-ABL/dim/feature_dim
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [72] H-D3-ABL/dim/feature_dim
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [73] H-D3/in_domain_sowaiba_fake/top1
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [74] H-D3/in_domain_sowaiba_fake/top5
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [75] H-D3/in_domain_sowaiba_fake/null_mean
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [76] H-D3/in_domain_sowaiba_fake/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [77] H-D3/in_domain_sowaiba_fake/p_ge_obs
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [78] H-D3/cross_celebdf_mirror_test_fake/top1
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [79] H-D3/cross_celebdf_mirror_test_fake/top5
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [80] H-D3/cross_celebdf_mirror_test_fake/null_mean
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [81] H-D3/cross_celebdf_mirror_test_fake/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [82] H-D3/cross_celebdf_mirror_test_fake/p_ge_obs
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [83] H-D3/cross_celebdf_mirror_test_real/top1
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [84] H-D3/cross_celebdf_mirror_test_real/top5
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [85] H-D3/cross_celebdf_mirror_test_real/null_mean
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [86] H-D3/cross_celebdf_mirror_test_real/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [87] H-D3/cross_celebdf_mirror_test_real/p_ge_obs
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [88] H-D3/cross_dfd_deepfakedetection_fake/top1
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [89] H-D3/cross_dfd_deepfakedetection_fake/top5
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [90] H-D3/cross_dfd_deepfakedetection_fake/null_mean
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [91] H-D3/cross_dfd_deepfakedetection_fake/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [92] H-D3/cross_dfd_deepfakedetection_fake/p_ge_obs
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [93] H-D3-ABL/energy/share
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [94] H-D3-ABL/energy/share
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [95] H-D3-ABL/energy/ratio
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [96] H-D3-ABL/swing/top1_swing
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [97] H-D3-ABL/drop_pt_dfd/drop_pt
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [98] H-D3-ABL/blocknorm_no_chan/top1_in
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [99] H-D3-ABL/no_chan/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [100] H-D3-ABL/no_chan/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [101] H-D3-ABL/no_chan/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [102] H-D3-ABL/no_chan/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [103] H-D3-ABL/no_chan/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [104] H-D3-ABL/no_chan/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [105] H-D3-ABL/blocknorm/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [106] H-D3-ABL/blocknorm/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [107] H-D3-ABL/blocknorm/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [108] H-D3-ABL/blocknorm/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [109] H-D3-ABL/blocknorm/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [110] H-D3-ABL/blocknorm/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [111] H-D3-ABL/dim/feature_dim
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [112] H-D3-ABL/blocknorm_no_chan/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [113] H-D3-ABL/blocknorm_no_chan/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [114] H-D3-ABL/blocknorm_no_chan/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [115] H-D3-ABL/blocknorm_no_chan/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [116] H-D3-ABL/blocknorm_no_chan/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [117] H-D3-ABL/blocknorm_no_chan/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [118] H-D3-ABL/dim/feature_dim
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [119] H-D3-ABL/in_domain_sowaiba_fake/z_vs_null
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [120] H-D3-ABL/in_domain_sowaiba_fake/null_sd
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [121] H-D3-ABL/cross_celebdf_mirror_test_fake/z_vs_null
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [122] H-D3-ABL/cross_celebdf_mirror_test_fake/null_sd
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [123] H-D3-ABL/cross_celebdf_mirror_test_real/z_vs_null
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [124] H-D3-ABL/cross_celebdf_mirror_test_real/null_sd
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [125] H-D3-ABL/cross_dfd_deepfakedetection_fake/z_vs_null
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [126] H-D3-ABL/cross_dfd_deepfakedetection_fake/null_sd
+       FAIL log 文件不存在：_agent/runs/2026-12-09-特征族消融/01_ablation.log（数字无法追溯，拒绝入账）
+  [127] DRY/in_domain_sowaiba_fake/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log（数字无法追溯，拒绝入账）
+  [128] DRY/in_domain_sowaiba_fake/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log（数字无法追溯，拒绝入账）
+  [129] DRY/in_domain_sowaiba_fake/z_vs_null
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log（数字无法追溯，拒绝入账）
+  [130] DRY/cross_celebdf_mirror_test_fake/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log（数字无法追溯，拒绝入账）
+  [131] DRY/cross_celebdf_mirror_test_fake/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log（数字无法追溯，拒绝入账）
+  [132] DRY/cross_celebdf_mirror_test_fake/z_vs_null
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log（数字无法追溯，拒绝入账）
+  [133] DRY/cross_celebdf_mirror_test_real/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log（数字无法追溯，拒绝入账）
+  [134] DRY/cross_celebdf_mirror_test_real/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log（数字无法追溯，拒绝入账）
+  [135] DRY/cross_celebdf_mirror_test_real/z_vs_null
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log（数字无法追溯，拒绝入账）
+  [136] DRY/cross_dfd_deepfakedetection_fake/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log（数字无法追溯，拒绝入账）
+  [137] DRY/cross_dfd_deepfakedetection_fake/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log（数字无法追溯，拒绝入账）
+  [138] DRY/cross_dfd_deepfakedetection_fake/z_vs_null
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/03_dry_negative_control.log（数字无法追溯，拒绝入账）
+  [139] AUDIT/instruments/count
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/04_i20_register.log（数字无法追溯，拒绝入账）
+  [140] H-D1/inswapper/margin_auc
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [141] H-D1/inswapper/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [142] H-D1/inswapper/p_ge_obs
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [143] H-D1/wavtolip/margin_auc
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [144] H-D1/wavtolip/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [145] H-D1/wavtolip/p_ge_obs
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [146] H-D1/faceswap/margin_auc
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [147] H-D1/faceswap/null_max
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [148] H-D1/faceswap/p_ge_obs
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [149] H-D1/inswapper_minus_wavtolip/auc_diff
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [150] H-D1/inswapper_minus_wavtolip/ci_lo
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [151] H-D1/inswapper_minus_wavtolip/ci_hi
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [152] H-D1/inswapper_minus_faceswap/auc_diff
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [153] H-D1/inswapper_minus_faceswap/ci_lo
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [154] H-D1/inswapper_minus_faceswap/ci_hi
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [155] H-D1/wavtolip_minus_faceswap/auc_diff
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [156] H-D1/wavtolip_minus_faceswap/ci_lo
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [157] H-D1/wavtolip_minus_faceswap/ci_hi
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/01_dims.log（数字无法追溯，拒绝入账）
+  [158] AUDIT/instruments/count
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D1维度难度/02_selfcheck21.log（数字无法追溯，拒绝入账）
+  [159] DA6/in_domain_sowaiba_fake/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [160] DA6/in_domain_sowaiba_fake/z_vs_null
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [161] DA6/in_domain_sowaiba_fake/null_sd
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [162] DA6/in_domain_sowaiba_fake/p_ge_obs
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [163] DA6/cross_celebdf_mirror_test_fake/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [164] DA6/cross_celebdf_mirror_test_fake/z_vs_null
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [165] DA6/cross_celebdf_mirror_test_fake/null_sd
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [166] DA6/cross_celebdf_mirror_test_fake/p_ge_obs
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [167] DA6/cross_celebdf_mirror_test_real/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [168] DA6/cross_celebdf_mirror_test_real/z_vs_null
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [169] DA6/cross_celebdf_mirror_test_real/null_sd
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [170] DA6/cross_celebdf_mirror_test_real/p_ge_obs
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [171] DA6/cross_dfd_deepfakedetection_fake/retrieval_top1
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [172] DA6/cross_dfd_deepfakedetection_fake/z_vs_null
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [173] DA6/cross_dfd_deepfakedetection_fake/null_sd
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [174] DA6/cross_dfd_deepfakedetection_fake/p_ge_obs
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [175] DA6/cross_dfd_deepfakedetection_fake/drop_pt
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/06_clip_retrieval.log（数字无法追溯，拒绝入账）
+  [176] AUDIT/clip_vit_b32/n_samples
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/05_clip_build.log（数字无法追溯，拒绝入账）
+  [177] AUDIT/clip_vit_b32/dim
+       FAIL log 文件不存在：_agent/runs/2026-12-10-CLIP骨干/05_clip_build.log（数字无法追溯，拒绝入账）
+  [178] H-D4/t3_20/conflict_mean
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log（数字无法追溯，拒绝入账）
+  [179] H-D4/t3_40/conflict_mean
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log（数字无法追溯，拒绝入账）
+  [180] H-D4/type3/conflict_mean
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log（数字无法追溯，拒绝入账）
+  [181] H-D4/type12/conflict_mean
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log（数字无法追溯，拒绝入账）
+  [182] H-D4/null/random_conflict_mean
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log（数字无法追溯，拒绝入账）
+  [183] H-D4/pool/n_referenced
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log（数字无法追溯，拒绝入账）
+  [184] H-D4/pool/share_fake
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log（数字无法追溯，拒绝入账）
+  [185] H-D4/arms/jaccard
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log（数字无法追溯，拒绝入账）
+  [186] H-D4/t3_40/template_mismatch
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log（数字无法追溯，拒绝入账）
+  [187] H-D4/t3_20/template_mismatch
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log（数字无法追溯，拒绝入账）
+  [188] AUDIT/instruments/selfcheck_registered
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/01_h_d4_premise.log（数字无法追溯，拒绝入账）
+  [189] H-D4/t3_40_fix/template_mismatch
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/02_fix_t3_40_arm.log（数字无法追溯，拒绝入账）
+  [190] H-D4/t3_40_fix/prompt_rewritten
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/02_fix_t3_40_arm.log（数字无法追溯，拒绝入账）
+  [191] AUDIT/instruments/selfcheck_registered
+       FAIL log 文件不存在：_agent/runs/2026-12-10-H-D4配比前提/02_fix_t3_40_arm.log（数字无法追溯，拒绝入账）
+  [192] DA4/prior/n_entries
+       FAIL log 文件不存在：_agent/runs/2026-12-10-DA4先验标注/01_annotate_fkd.log（数字无法追溯，拒绝入账）
+  [193] DA4/prior/region_artifact_coverage
+       FAIL log 文件不存在：_agent/runs/2026-12-10-DA4先验标注/01_annotate_fkd.log（数字无法追溯，拒绝入账）
+  [194] DA4/prior/human_verified_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-DA4先验标注/01_annotate_fkd.log（数字无法追溯，拒绝入账）
+  [195] DA4/prior/missing_image_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-DA4先验标注/01_annotate_fkd.log（数字无法追溯，拒绝入账）
+  [196] AUDIT/instruments/selfcheck_registered
+       FAIL log 文件不存在：_agent/runs/2026-12-10-DA4先验标注/01_annotate_fkd.log（数字无法追溯，拒绝入账）
+  [197] DA5/t3_40_fix_cot/n_instances
+       FAIL log 文件不存在：_agent/runs/2026-12-10-DA5推理链/01_cot_chains.log（数字无法追溯，拒绝入账）
+  [198] DA5/t3_40_fix_cot/n_evidence_cited
+       FAIL log 文件不存在：_agent/runs/2026-12-10-DA5推理链/01_cot_chains.log（数字无法追溯，拒绝入账）
+  [199] DA5/t3_40_fix_cot/grounded_quote_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-DA5推理链/01_cot_chains.log（数字无法追溯，拒绝入账）
+  [200] DA5/t3_40_fix_cot/n_type3_conflict_id
+       FAIL log 文件不存在：_agent/runs/2026-12-10-DA5推理链/01_cot_chains.log（数字无法追溯，拒绝入账）
+  [201] DA5/t3_40_fix_cot/cot_chars_mean
+       FAIL log 文件不存在：_agent/runs/2026-12-10-DA5推理链/01_cot_chains.log（数字无法追溯，拒绝入账）
+  [202] AUDIT/instruments/selfcheck_registered
+       FAIL log 文件不存在：_agent/runs/2026-12-10-DA5推理链/01_cot_chains.log（数字无法追溯，拒绝入账）
+  [203] B13/vision/n_audited
+       FAIL log 文件不存在：_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log（数字无法追溯，拒绝入账）
+  [204] B13/vision/fake_any_artifact_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log（数字无法追溯，拒绝入账）
+  [205] B13/vision/real_false_alarm_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log（数字无法追溯，拒绝入账）
+  [206] B13/vision/fisher_one_sided_p
+       FAIL log 文件不存在：_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log（数字无法追溯，拒绝入账）
+  [207] B13/vision/C_prior_unseen_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log（数字无法追溯，拒绝入账）
+  [208] B13/vision/AB_prior_unseen_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log（数字无法追溯，拒绝入账）
+  [209] B13/vision/status_upgraded_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log（数字无法追溯，拒绝入账）
+  [210] B13/vision/n_visual_confirmed
+       FAIL log 文件不存在：_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log（数字无法追溯，拒绝入账）
+  [211] B13/instruments/selfcheck_registered
+       FAIL log 文件不存在：_agent/runs/2026-12-10-FKD目视抽检/02_visual_audit.log（数字无法追溯，拒绝入账）
+  [212] AUDIT/instruments/selfcheck_registered
+       FAIL log 文件不存在：_agent/runs/2026-12-10-G2会签页/01_g2_signoff.log（数字无法追溯，拒绝入账）
+  [213] AUDIT/ledger/locatable_field_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-阻塞项分诊/00_locatable_measure.log（数字无法追溯，拒绝入账）
+  [214] B13/vision/n_confirmed_rows
+       FAIL log 文件不存在：_agent/runs/2026-12-10-阻塞项分诊/00_locatable_measure.log（数字无法追溯，拒绝入账）
+  [215] B8/demo_fixture/citation_resolvable_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-demo输入包/01_demo_fixture.log（数字无法追溯，拒绝入账）
+  [216] B8/demo_fixture/prior_declaration_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-demo输入包/01_demo_fixture.log（数字无法追溯，拒绝入账）
+  [217] B8/demo_fixture/type3_rejection_criteria_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-demo输入包/01_demo_fixture.log（数字无法追溯，拒绝入账）
+  [218] AUDIT/instruments/selfcheck_registered
+       FAIL log 文件不存在：_agent/runs/2026-12-10-demo输入包/01_demo_fixture.log（数字无法追溯，拒绝入账）
+  [219] DELIV/code_manifest/script_identified_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-源码包清单/01_code_manifest.log（数字无法追溯，拒绝入账）
+  [220] DELIV/code_manifest/orphan_script_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-源码包清单/01_code_manifest.log（数字无法追溯，拒绝入账）
+  [221] AUDIT/instruments/selfcheck_registered
+       FAIL log 文件不存在：_agent/runs/2026-12-10-源码包清单/01_code_manifest.log（数字无法追溯，拒绝入账）
+  [222] AUDIT/docs/claim_consistency_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-文档一致性审计/02_doc_audit_after_fix.log（数字无法追溯，拒绝入账）
+  [223] AUDIT/docs/stale_negation_count
+       FAIL log 文件不存在：_agent/runs/2026-12-10-文档一致性审计/02_doc_audit_after_fix.log（数字无法追溯，拒绝入账）
+  [224] AUDIT/instruments/selfcheck_registered
+       FAIL log 文件不存在：_agent/runs/2026-12-10-文档一致性审计/02_doc_audit_after_fix.log（数字无法追溯，拒绝入账）
+  [225] AUDIT/docs/claim_consistency_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-文档一致性审计/03_doc_audit_recheck.log（数字无法追溯，拒绝入账）
+  [226] AUDIT/docs/claim_consistency_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-文档一致性审计/04_doc_audit_final.log（数字无法追溯，拒绝入账）
+  [227] DELIV/code_manifest/syntax_ok_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-语法门与报告供料/01_syntax_gate.log（数字无法追溯，拒绝入账）
+  [228] DELIV/report_docx/number_traceable_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-报告docx/01_report_docx.log（数字无法追溯，拒绝入账）
+  [229] AUDIT/instruments/selfcheck_registered
+       FAIL log 文件不存在：_agent/runs/2026-12-10-报告docx/01_report_docx.log（数字无法追溯，拒绝入账）
+  [230] DELIV/deck_data/number_traceable_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-答辩数据侧页/02_deck_final.log（数字无法追溯，拒绝入账）
+  [231] AUDIT/instruments/selfcheck_registered
+       FAIL log 文件不存在：_agent/runs/2026-12-10-答辩数据侧页/02_deck_final.log（数字无法追溯，拒绝入账）
+  [232] AUDIT/p15/p15_citation_compliance_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-p15引用门/01_p15_gate.log（数字无法追溯，拒绝入账）
+  [233] AUDIT/p15/p15_citation_compliance_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-p15引用门/01_p15_gate.log（数字无法追溯，拒绝入账）
+  [234] DELIV/handoff/handoff_coverage_rate
+       FAIL log 文件不存在：_agent/runs/2026-12-10-交接骨架/01_handoff.log（数字无法追溯，拒绝入账）
+  [235] DELIV/report_full/conversion_parity
+       FAIL log 文件不存在：_agent/runs/2026-12-10-整本报告/03_full_docx_recheck.log（数字无法追溯，拒绝入账）
+  [236] DELIV/report_full/conversion_parity
+       FAIL log 文件不存在：_agent/runs/2026-12-10-整本报告/03_full_docx_recheck.log（数字无法追溯，拒绝入账）
+  坏行数 = 237
+包内 selfcheck exit=9（失败件数 9，原因均为仓库资产不随包发布）
+

@@ -1,0 +1,8 @@
+$ python contract_lint.py fkd D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\fkd\fkd_v1_sowaiba_400pairs.jsonl
+exit=0
+
+== 契约校验：fkd ==
+  FKD 条目 800，唯一 id 800，标签分布 {'0': 400, '1': 400}，待标 800
+  WARN FKD 有 800 条待人工标注（region/artifact_desc 为空，例 fkd_3c475c41, fkd_2d4f04be）—— 标注规程见 docs/annotation-guide.md；这些条目现在不能进 Stage-2
+  WARN FKD 条数 800 < 17,000（P1 验收线）
+—— FAIL=0 WARN=2 ——

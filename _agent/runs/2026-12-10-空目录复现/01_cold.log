@@ -1,0 +1,18 @@
+exit=0
+1 # 空目录复现：只把源码包解压到空目录，照报告 §七 跑五条命令
+起点（第 1 次实测）：selfcheck exit=9、make_trace exit=1、ledger exit=0、paper_numbers exit=1、run_gate exit=3
+  9 件仪器失败的原因不是脚本坏了，而是**包里只有脚本、没有脚本要读的输入**：
+  splits/*.csv（冻结划分 12 个）、results/*.png 与 paper_numbers.md、fcot/*.jsonl、fkd/*.jsonl、docs/ 全部、03_计划/ 全部，
+  以及 _agent/runs/** 的日志（trace.md 登记的 101 条出处）。
+修的过程（每一次都是「补一个洞」而不是找共性，共补了四轮）：
+  ① 把 data/ 整目录进包 → 9 件仪器失败降到 1 件
+  ② 发现 `wanted` 的消费循环写在所有 `wanted +=` **之前**，后面追加的 docs/review.md、trace.md 根本没人读；
+     挪到末尾后才真正进包。**打包脚本一直报「完整性 1.0000」，因为它核的是 pl 与清单是否一致，不是「该在的都在」。**
+  ③ docs/ 全带、03_计划/ 补上 → 包内 selfcheck 首次 0 失败
+  ④ _agent/ 只带 .log/.csv/.json 时又漏了 code_sha.txt → 改成「除缓存外全带」
+另有两处仪器自身的口径问题（不是包的问题）：
+  · trace.md 登记的 9 个 `../数据集/…` 外部指针随数据集走、不进包 → verify 在包里把它们当「文件消失」，已改成单独提示、不计错；
+  · 把包解到别处时，这些指针的相对路径会变成带盘符的 `../../../../D:/…` → scan() 现在跳过含盘符的条目（本 checkout 无从校验）。
+终点（第 N 次实测，全新空目录）：selfcheck exit=0（失败仪器 0）｜make_trace --verify exit=0（一致 196/196）｜ledger verify exit=0｜paper_numbers exit=0｜run_gate exit=0 —— **5/5 全绿**
+包：556 个文件 / 22,615.7 KB，逐字节核对 556/556。
+教训：**「我这边是绿的」和「交出去还能跑」是两件事**；而「完整性 1.0000」只说明「我列的都在」，不说明「该在的都在」。

@@ -1,0 +1,19 @@
+① 能量占比（现算，n=3530 样本、321 维）
+   hsv    0.000019（0.0019%）
+   lbp    0.000001（0.0001%）
+   fft    0.003359（0.3359%）
+   sharp  0.001744（0.1744%）
+   chan   0.994877（99.4877%）
+
+② 回读 CLIP 检索日志（20 次置换）
+   in_domain_sowaiba_fake           mean 0.4927 sd 0.0342 ｜日志含此串 True
+   cross_celebdf_mirror_test_real   mean 0.4829 sd 0.1570 ｜日志含此串 True
+
+④ 回读论文对账日志
+   token 0.5525   在日志里 True
+   token 0.300    在日志里 True
+   token 0.5350   在日志里 True
+
+⑤ 回读 H-D2 合成场景日志：含 100.00 → True
+
+exit=0

@@ -1,0 +1,26 @@
+exit=0
+# 第 73 轮：源码包可跑性（仪器 #57）
+## check_package_runnable.py selftest exit=1
+== check_package_runnable 自检 ==
+  [PASS] 正对照：包内 85 个 .py 全部编译通过
+Traceback (most recent call last):
+  File "D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\check_package_runnable.py", line 141, in <module>
+    raise SystemExit(selftest() if a == "selftest" else run())
+                     ^^^^^^^^^^
+  File "D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\check_package_runnable.py", line 113, in selftest
+    assert sm and all(ok for _, ok, _ in sm), "冒烟未全过：%s" % sm
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 冒烟未全过：[('trace_number.py selftest', True, '  自检全部通过'), ('audit_defense_materials.py selftest', False, "AssertionError: 盘上物料被判有野数字（先看是不是真野数字）：[('答辩口播稿-数据侧.md', ['577'])]")]
+## check_package_runnable.py run exit=1
+== 源码包可跑性（解压到 _agent\runs\2026-12-11-包可跑性\unpack）==
+  1) 编译：85 个 .py，失败 0
+  2) OK   trace_number.py selftest｜  自检全部通过
+  2) FAIL audit_defense_materials.py selftest｜AssertionError: 盘上物料被判有野数字（先看是不是真野数字）：[('答辩口播稿-数据侧.md', ['577'])]
+  3) 代码里写死本机路径的文件：13 个（文档里给命令时写绝对路径是有意的，不算失败）
+Traceback (most recent call last):
+  File "D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\check_package_runnable.py", line 141, in <module>
+    raise SystemExit(selftest() if a == "selftest" else run())
+                                                        ^^^^^
+  File "D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\check_package_runnable.py", line 100, in run
+    raise AssertionError("源码包在陌生目录里跑不起来：编译失败 %d、冒烟失败 %d"
+AssertionError: 源码包在陌生目录里跑不起来：编译失败 0、冒烟失败 1

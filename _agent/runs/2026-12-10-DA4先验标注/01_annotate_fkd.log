@@ -1,0 +1,15 @@
+﻿== annotate_fkd 自检 ==
+  [PASS] 正对照：2/2 条填上 region+artifact_desc，且描述自己写明是「先验」
+  [PASS] 先验标注不会自称人工复核（human-verified = 0）
+  [PASS] 反向对照：偷改 label 会被不变量断言拦下
+  [PASS] 反向对照：先验来源冒充 human-verified 会抛异常
+  [PASS] 未知 method 直接拒绝填充（不现编伪影描述）
+  自检 5 条断言全部通过
+exit=0
+
+== DA4 FKD 先验标注 ==
+  输入 fkd/fkd_v1_sowaiba_400pairs.jsonl（800 条）→ fkd/fkd_v1_sowaiba_400pairs_annotated.jsonl
+  region/artifact_desc 覆盖率 1.0 ｜ 声明先验来源 1.0 ｜ 描述自带「先验」字样 1.0
+  自认 human-verified 0 条 ｜ 仍需视觉/人工复核 800 条 ｜ 磁盘上找不到图 0 条
+exit=0
+

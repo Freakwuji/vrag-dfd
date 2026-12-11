@@ -1,0 +1,35 @@
+﻿== render_g2_signoff 自检 ==
+  [PASS] 正对照：台账 18 条与盘上实测哈希逐条一致
+  [PASS] 反向对照：台账哈希与盘上不匹配时拒绝生成会签页
+  [PASS] 反向对照：字节数不符同样拒绝
+  [PASS] 渲染：表体 + 三角色分工 + 签字栏齐备
+  自检 4 条断言全部通过
+exit=0
+
+== G2 会签页已生成 ==
+  覆盖冻结文件 18 个（哈希均与盘上实测一致后才写盘）
+  → D:\My World\Study\项目\内容安全实验\课题\docs\g2-signoff.md（63 行）
+exit=0
+
+== 会签页核对：台账 18 条 == 盘上实测 ==
+  05_代码与实验\data\splits\split_v1_ffpp.json                    782e9d1bde339f9d OK
+  05_代码与实验\data\splits\split_v1_sowaiba.json                 7cd28d7b61b7b90b OK
+  05_代码与实验\data\splits\split_v1_video_level.json             278443fb3d2bdf29 OK
+  05_代码与实验\data\splits\split_v1_frame_level.json             eca8ad9d63022dc9 OK
+  05_代码与实验\data\splits\split_v1_identity.json                28ba5ca36f179273 OK
+  05_代码与实验\data\splits\split_v1_celebdf.json                 d8055437c75233dd OK
+  05_代码与实验\data\fkd\fkd_v1_sowaiba_400pairs.jsonl            61f04ccc9f6c7f7a OK
+  05_代码与实验\data\fcot\fcot_v1.jsonl                           89af97655fc74a14 OK
+  05_代码与实验\data\fcot\fcot_v1_t3_40.jsonl                     2ae1b1a9f58fb801 OK
+  05_代码与实验\data\splits\celebdf_subset_v1.csv                 d33f9cc83369b65a OK
+  05_代码与实验\data\feats\proxy_v2.json                          ac3dd64f18f573c0 OK
+  05_代码与实验\data\feats\h_d3_proxy_v2.json                     fdf7ad18464f2339 OK
+  05_代码与实验\data\fkd\visual_audit_raw_12.jsonl                5f99e9cbc78355f7 OK
+  05_代码与实验\data\fkd\fkd_visual_audit_summary.json            d76b378d4b76ff66 OK
+  码与实验\data\fkd\fkd_v1_sowaiba_400pairs_annotated_v2.jsonl   7d7b0a547326115a OK
+  5_代码与实验\data\fkd\fkd_v1_sowaiba_400pairs_annotated.jsonl   b8c2175e07f10b70 OK
+  05_代码与实验\data\fcot\fcot_v1_t3_40_fix.jsonl                 051b195c56000bc6 OK
+  05_代码与实验\data\fcot\fcot_v1_t3_40_fix_cot.jsonl             d0df43180865580d OK
+  全部一致：18/18
+exit=0
+

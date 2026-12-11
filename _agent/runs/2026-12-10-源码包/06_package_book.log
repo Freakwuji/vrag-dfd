@@ -1,0 +1,24 @@
+exit=0
+$ python build_code_package.py selftest
+== build_code_package 自检 ==
+  [PASS] 正对照：包内清单承诺 94 个文件，逐字节核对通过 94 个，完整性 1.0000（清单承诺 53 个 .py）
+  [PASS] 正对照：包内有运行说明，且版本号是现测的（不是模板占位）
+  [PASS] 反向对照：包里少一个脚本 → 点名 ['05_代码与实验/data/selfcheck.py']
+  [PASS] 反向对照：包内字节被改 → 判定不一致 ['05_代码与实验/data/ledger_add.py：与盘上字节不一致']
+  [PASS] 反向对照：没有清单就拒绝打包（不凭记忆列文件）
+  自检全部通过
+
+exit=0
+$ python build_code_package.py run
+== 源码包已生成 ==
+  包内清单承诺 94 个文件，逐字节核对通过 94 个，完整性 1.0000｜.py 53 个｜台账 238 行｜冻结 18 个（仅哈希）
+  体积 294.5 KB
+  → D:\My World\Study\项目\内容安全实验\课题\07_交付\源码包.zip
+
+exit=0
+$ # 收方视角：解压 源码包.zip 到干净目录后，跑包内那份 ledger_add.py verify
+$ python ledger_add.py verify   # cwd = 解压根/05_代码与实验/data
+== 台账复核（238 行）==
+  全部通过：log 都在、sha 合法、seeds 非空、口径已声明
+
+说明：三条 exit= 各对应上面紧随其后的命令；第三条是交付可用性的唯一实证。

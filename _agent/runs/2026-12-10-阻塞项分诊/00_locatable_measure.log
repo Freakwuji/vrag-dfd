@@ -1,0 +1,10 @@
+$ python measure_locatable_fields.py   # 台账可定位字段填充率实测
+evidence_id       0/ 213 = 0.0000
+fkd_entry_id      0/ 213 = 0.0000
+prompt_hash       0/ 213 = 0.0000
+log             213/ 213 = 1.0000
+code_sha        213/ 213 = 1.0000
+seeds           213/ 213 = 1.0000
+rows = 213 ｜ frozen = 18
+结论：三个条目级可定位字段填充率 0.0000；现有行全为聚合量（一行代表 800 条），条目级定位实际由 fcot 链文件的 cot_quotes 逐字引用承担
+exit=0

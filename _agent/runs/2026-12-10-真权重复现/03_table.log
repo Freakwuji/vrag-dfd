@@ -1,0 +1,17 @@
+exit=0
+# run exit=0 ｜ selftest exit=0（负对照：标签打乱 200 次）
+== 真骨干 × 真库 四格 ==
+   effort   → ffpp_effort top1 0.7375 ｜AUC 0.8131 ｜假召回 0.7708 ｜真召回 0.7042 ｜同源 True
+   effort   → ffpp_clip   top1 0.6354 ｜AUC 0.8008 ｜假召回 0.8792 ｜真召回 0.3917 ｜同源 False
+   clip_l14 → ffpp_effort top1 0.5979 ｜AUC 0.6251 ｜假召回 0.4125 ｜真召回 0.7833 ｜同源 False
+   clip_l14 → ffpp_clip   top1 0.5625 ｜AUC 0.6206 ｜假召回 0.6417 ｜真召回 0.4833 ｜同源 True
+→ D:\My World\Study\项目\内容安全实验\课题\05_代码与实验\data\results\real_backbone_retrieval.json
+== 真骨干四格 自检 ==
+   effort   → ffpp_effort top1 0.7375 ｜AUC 0.8131 ｜假召回 0.7708 ｜真召回 0.7042 ｜同源 True
+   effort   → ffpp_clip   top1 0.6354 ｜AUC 0.8008 ｜假召回 0.8792 ｜真召回 0.3917 ｜同源 False
+   clip_l14 → ffpp_effort top1 0.5979 ｜AUC 0.6251 ｜假召回 0.4125 ｜真召回 0.7833 ｜同源 False
+   clip_l14 → ffpp_clip   top1 0.5625 ｜AUC 0.6206 ｜假召回 0.6417 ｜真召回 0.4833 ｜同源 True
+  [PASS] 四格读数都在 [0,1]，测试集 240 真 / 240 假
+  [对照] 打乱标签 200 次：均值 0.5022 ｜95% 区间 [0.4583, 0.5459]
+  [PASS] 负对照回到 0.5 附近：预测侧没有偷看真值
+  自检全部通过

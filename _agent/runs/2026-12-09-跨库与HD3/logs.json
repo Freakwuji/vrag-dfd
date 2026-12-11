@@ -1,0 +1,37 @@
+{
+ "code_sha": "b3515ebd66903fed",
+ "logs": {
+  "01_feats": {
+   "exit": 0,
+   "path": "_agent\\runs\\2026-12-09-跨库与HD3\\01_feats.log"
+  },
+  "02_feats_build": {
+   "exit": 0,
+   "path": "_agent\\runs\\2026-12-09-跨库与HD3\\02_feats_build.log"
+  },
+  "03_h_d3": {
+   "exit": 0,
+   "path": "_agent\\runs\\2026-12-09-跨库与HD3\\03_h_d3.log"
+  },
+  "04_h_d3_run": {
+   "exit": 0,
+   "path": "_agent\\runs\\2026-12-09-跨库与HD3\\04_h_d3_run.log"
+  },
+  "05_celebdf": {
+   "exit": 0,
+   "path": "_agent\\runs\\2026-12-09-跨库与HD3\\05_celebdf.log"
+  },
+  "06_celebdf_build": {
+   "exit": 0,
+   "path": "_agent\\runs\\2026-12-09-跨库与HD3\\06_celebdf_build.log"
+  },
+  "07_celebdf_verify": {
+   "exit": 0,
+   "path": "_agent\\runs\\2026-12-09-跨库与HD3\\07_celebdf_verify.log"
+  },
+  "08_selfcheck": {
+   "exit": 0,
+   "path": "_agent\\runs\\2026-12-09-跨库与HD3\\08_selfcheck.log"
+  }
+ }
+}

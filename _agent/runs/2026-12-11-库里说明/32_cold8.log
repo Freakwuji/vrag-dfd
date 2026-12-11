@@ -1,0 +1,12 @@
+exit=0
+# 冷目录复验（README 组加入后）
+selfcheck.py exit=0 / 其余 7 条 exit=0 / redeliver.py render exit=2（只差转 pdf，属预期）
+越界写盘路径 0 条｜真机未被写
+== 冷启动 8/8 命令 exit=0 ｜越界 0 ｜真机未被写 ｜ exit=2 属预期 → 通过 ==
+
+# 第 58 轮现跑（引用于台账）
+  exit=2（2 = 只差宿主转 pdf，属预期）｜越界写盘路径 0 条
+  越界检测器负对照：能抓到已知越界
+== 冷启动 8/8 命令 exit=0 ｜越界 0 ｜真机未被写 ｜ exit=2 属预期 → 通过 ==
+D:\My World\Study\项目\内容安全实验\课题\_agent\runs\2026-12-10-冷启动扩到7条\_cold34f.py:5: SyntaxWarning: invalid escape sequence '\M'
+D:\My World\Study\项目\内容安全实验\课题\_agent\runs\2026-12-10-冷启动扩到7条\_cold34f.py:28: SyntaxWarning: invalid escape sequence '\s'

@@ -1,0 +1,28 @@
+﻿== build_cot_chains 自检 ==
+  [PASS] 正对照：三类链生成并通过全量校验（引用 6 处、干扰证据 1 处）
+  [PASS] Type-2 的初始错判写的是**相反**标签（不会把正确答案当错判）
+  [PASS] 引用先验证据的链自陈「先验」（不伪装成目视）
+  [PASS] 反向对照：把引用换成别的证据的原话 → 接地断言抛异常
+  [PASS] 反向对照：Type-3 干扰 id 写成同侧证据 → 抛异常
+  [PASS] 反向对照：删掉「【证据等级】」自陈句 → 抛异常（只查「先验」二字会被证据原文糊过去）
+  [PASS] 确定性：同输入两次生成的链逐字节相同
+  自检 7 条断言全部通过
+exit=0
+
+== DA5 推理链生成 ==
+  输入 fcot/fcot_v1_t3_40_fix.jsonl（800 条）+ fkd/fkd_v1_sowaiba_400pairs_annotated.jsonl（800 条）→ fcot/fcot_v1_t3_40_fix_cot.jsonl
+  类型分布 {'1': 238, '2': 242, '3': 320}
+  证据引用 4000 处、逐字接地校验通过 4000 处、Type-3 干扰标注 320 处
+  链平均长度 788.4 字符 ｜ cot_source=evidence-grounded-template-v2
+  sha256_16 = d0df43180865580d
+exit=0
+
+== 复核 fcot/fcot_v1_t3_40_fix_cot.jsonl ==
+  n_rows = 800
+  n_evidence_cited = 4000
+  n_quotes_checked = 4000
+  n_type3_conflict = 320
+  type_mix = {'1': 238, '2': 242, '3': 320}
+  chars_mean = 788.445
+exit=0
+

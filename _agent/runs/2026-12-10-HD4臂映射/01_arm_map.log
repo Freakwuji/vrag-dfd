@@ -1,0 +1,7 @@
+exit=0
+$ # 量四个臂文件的 cot_type 分布（供料单要写「哪个文件是 0.2 臂」）
+fcot_v1.jsonl            Type-3 160/800 = 0.2000
+fcot_v1_t3_40.jsonl      Type-3 320/800 = 0.4000
+fcot_v1_t3_40_fix.jsonl  Type-3 320/800 = 0.4000
+fcot_v1_t3_40_fix_cot.jsonl Type-3 320/800 = 0.4000
+结论：fcot_t3_02 → fcot_v1.jsonl；fcot_t3_04 → fcot_v1_t3_40_fix_cot.jsonl（其余两个 0.4 臂只留档解释差异）

@@ -1,0 +1,29 @@
+$ build_celebdf_subset.py selftest
+exit=0
+
+== celeb-df 子集建成（来源未确认，不是 CDF-v2）==
+  parquet 原始行 11
+  清洗：缺字节或路径                 1
+  清洗：跨标签冲突路径被剔除             1
+  清洗：冲突连带剔除行                2
+  清洗：同标签重复行去重               1
+  保留 7 条 ｜ 唯一 video_id 3
+  标签（1=fake/0=real）fake 3 / real 4
+  方法分布： {'unknown': 4, 'wavtolip': 3}
+  划分（video 级不重叠）： {'train': (1, 1, '1/0'), 'val': (1, 2, '1/1'), 'test': (1, 4, '2/2')}
+  索引 C:\Users\wujij\AppData\Local\Temp\cdf_qlckqq5d\idx.csv
+  划分 C:\Users\wujij\AppData\Local\Temp\cdf_qlckqq5d\sp.json  sha256_16=1c6976a4de8239f4
+  ⚠ 目标要求「200 视频」，实测只有 3 个 video_id —— 按实报，不凑数
+== celebdf 子集校验：7 条，问题 0 ==
+  HASH 变 00001_1.jpg（登记 bd913ff68243d41b → 现盘 a66d55ed2aeb8af1）
+== celebdf 子集校验：7 条，问题 1 ==
+== celebdf 子集校验：7 条，问题 0 ==
+build_celebdf_subset 自测通过：
+  1. 标签映射方向正确（卡上 0=Fake → 本仓库 1；1=Real → 0）
+  2. 映射若写反，断言会炸（反向对照）
+  3. video_of / method_of 解析正确
+  4. 三种脏数据各按规则处理：跨标签冲突整组剔除 / 同标签重复去重 / 缺字节剔除
+  5. raw 0 → label 1、raw 1 → label 0 逐行落地正确
+  6. 划分视频不重叠
+  7. 划分覆盖全部视频
+  8. verify 对干净产物通过；改一字节失败；还原后恢复

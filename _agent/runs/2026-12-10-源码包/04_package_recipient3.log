@@ -1,0 +1,12 @@
+﻿== 源码包已生成 ==
+  包内清单承诺 93 个文件，逐字节核对通过 93 个，完整性 1.0000｜.py 53 个｜台账 237 行｜冻结 18 个（仅哈希）
+  体积 293.4 KB
+  → D:\My World\Study\项目\内容安全实验\课题\07_交付\源码包.zip
+
+=== 收方视角（第三轮：镜像仓库布局）===
+包内 ledger_add.py verify exit=0
+== 台账复核（237 行）==
+  全部通过：log 都在、sha 合法、seeds 非空、口径已声明
+包内 selfcheck exit=9 失败件数=9
+失败清单: paper_numbers, feature_ablation, clip_baseline, render_g2_signoff, build_demo_fixture, build_code_manifest, audit_doc_consistency, audit_p15_citation, build_report_full_docx
+

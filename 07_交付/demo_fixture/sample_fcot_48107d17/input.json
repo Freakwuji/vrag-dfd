@@ -1,0 +1,16 @@
+{
+ "sample_id": "fcot_48107d17",
+ "cot_type": 3,
+ "gold_label": 1,
+ "image_rel": "fake/fake_00156.jpg",
+ "image_abs_win": "D:\\My World\\Study\\项目\\内容安全实验\\数据集\\sowaiba\\fake\\fake_00156.jpg",
+ "fkd": {
+  "fkd_id": "fkd_89c278e7",
+  "method": "inswapper_128",
+  "region": "面部区域（含发际/下颌/颈部的贴回边界）",
+  "artifact_desc": "方法先验（非目视）：inswapper_128 为全脸替换，生成分辨率 128×128 后贴回原帧，预期伪影为面部高频细节丢失、贴回边界羽化与几何错位、与原始头部的色温/光照衔接不一致；时序闪烁类伪影在单帧输入下按规程标为不可判",
+  "annotation_source": "method-prior-v1",
+  "status": "annotated-prior",
+  "needs_visual_check": true
+ }
+}
