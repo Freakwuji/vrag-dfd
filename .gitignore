@@ -60,6 +60,8 @@ project_snapshot/
 _agent/runs/**/*.py
 _agent/**/unpack/
 _agent/**/tmp/
+_agent/**/assets/
+_agent/**/*.zip
 
 # ================= 七、Python 与编辑器 =================
 __pycache__/
