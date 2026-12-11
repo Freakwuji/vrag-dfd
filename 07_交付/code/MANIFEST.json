@@ -194,8 +194,8 @@
   },
   {
    "file": "build_fkd_manifest.py",
-   "sha256_16": "8ea22010b689f582",
-   "bytes": 11022,
+   "sha256_16": "e1801144e0a7c748",
+   "bytes": 11236,
    "kind": "instrument",
    "name": "build_fkd_manifest",
    "cmd": "selftest",
@@ -293,8 +293,8 @@
   },
   {
    "file": "check_handoff_ready.py",
-   "sha256_16": "7b9d9603be041aab",
-   "bytes": 19978,
+   "sha256_16": "1873a436fe834d06",
+   "bytes": 20336,
    "kind": "instrument",
    "name": "check_handoff_ready",
    "cmd": "selftest",
@@ -593,16 +593,16 @@
   },
   {
    "file": "build_gaps.py",
-   "sha256_16": "a10a91c6fda98893",
-   "bytes": 9396,
+   "sha256_16": "83807719350b7b71",
+   "bytes": 9561,
    "kind": "helper",
    "desc": "文献缺口表渲染：『清单里没有 X』必须真的是没有（现算计数）",
    "cmd": "（辅助件，无 selftest）"
   },
   {
    "file": "build_literature.py",
-   "sha256_16": "0000e5e8908ffcf6",
-   "bytes": 21748,
+   "sha256_16": "424c884d7041950b",
+   "bytes": 22243,
    "kind": "helper",
    "desc": "文献库构建与 id 解析率现算（Crossref 主 + arXiv 补）",
    "cmd": "（辅助件，无 selftest）"

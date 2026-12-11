@@ -1,7 +1,7 @@
 # 数据底座全貌对账（trace.md）
 
 > 生成：`python 05_代码与实验/data/make_trace.py`，共 **319** 个文件。
-> 生成时间：2026-12-11 20:32:05+0800 ｜ 校验：`python make_trace.py --verify`（不一致即非 0 退出）
+> 生成时间：2026-12-11 21:28:56+0800 ｜ 校验：`python make_trace.py --verify`（不一致即非 0 退出）
 
 **这份文件是检查点，不是说明文档。** 拿到它 + 仓库，任何人都能判断
 「某个数字背后的文件有没有被改过」。改任何一个登记文件而不同步本表 → `--verify` 报错。
@@ -20,8 +20,8 @@
 | I 检索特征与 H-D3 | 15 | 62842.8 KB | 代理骨干特征矩阵与 H-D3 测量结果（不是 CLIP/Effort） |
 | E 台账 | 1 | 203.8 KB | 每个进论文的数字的落账文件（I7 闸门写入） |
 | F 运行日志 | 180 | 277.9 KB | 台账每行的 log 指向这里；日志头部带 exit= 标记 |
-| G 仪器代码 | 89 | 952.7 KB | 仪器 + 编排/渲染脚本；台账的 code_sha 由这批文件算出 |
-| J 文献与缺口（G1） | 5 | 69.8 KB | 课程 95 条 + 清单外补充 8 篇的可解析 id，以及由之生成的缺口分析 |
+| G 仪器代码 | 89 | 953.9 KB | 仪器 + 编排/渲染脚本；台账的 code_sha 由这批文件算出 |
+| J 文献与缺口（G1） | 5 | 70.8 KB | 课程 95 条 + 清单外补充 8 篇的可解析 id，以及由之生成的缺口分析 |
 | H 数据来源清单 | 9 | 172.0 KB | 第三方镜像的 provenance（原始像素不入本表，见 docs/data-availability.md） |
 
 ## A 划分产物
@@ -53,7 +53,7 @@
 | `05_代码与实验/data/fcot/fcot_v1.jsonl` | `89af97655fc74a14` | 443360 | 2026-12-09 21:26 |
 | `05_代码与实验/data/fcot/fcot_v1_cot.jsonl` | `5fd2e11c44ce69be` | 2582104 | 2026-12-11 10:08 |
 | `05_代码与实验/data/fcot/fcot_v1_t3_40.jsonl` | `2ae1b1a9f58fb801` | 478080 | 2026-12-09 21:26 |
-| `05_代码与实验/data/fcot/fcot_v1_t3_40_fix.jsonl` | `051b195c56000bc6` | 480796 | 2026-12-11 20:12 |
+| `05_代码与实验/data/fcot/fcot_v1_t3_40_fix.jsonl` | `051b195c56000bc6` | 480796 | 2026-12-11 20:32 |
 | `05_代码与实验/data/fcot/fcot_v1_t3_40_fix_cot.jsonl` | `d0df43180865580d` | 2645097 | 2026-12-11 10:08 |
 
 ## D 清单与索引
@@ -306,10 +306,10 @@
 | `05_代码与实验/data/build_evidence_index.py` | `5935b7c0b317e88b` | 5169 | 2026-12-10 17:47 |
 | `05_代码与实验/data/build_fcot.py` | `b66135518f604a33` | 14333 | 2026-12-09 21:24 |
 | `05_代码与实验/data/build_fkd.py` | `785a1a0ca168c927` | 9075 | 2026-12-09 20:58 |
-| `05_代码与实验/data/build_fkd_manifest.py` | `8ea22010b689f582` | 11022 | 2026-12-11 20:31 |
-| `05_代码与实验/data/build_gaps.py` | `a10a91c6fda98893` | 9396 | 2026-12-11 20:31 |
+| `05_代码与实验/data/build_fkd_manifest.py` | `e1801144e0a7c748` | 11236 | 2026-12-11 20:34 |
+| `05_代码与实验/data/build_gaps.py` | `83807719350b7b71` | 9561 | 2026-12-11 20:34 |
 | `05_代码与实验/data/build_hd4_supply.py` | `cb6b408010a76d5f` | 13722 | 2026-12-11 19:32 |
-| `05_代码与实验/data/build_literature.py` | `0000e5e8908ffcf6` | 21748 | 2026-12-11 20:31 |
+| `05_代码与实验/data/build_literature.py` | `424c884d7041950b` | 22243 | 2026-12-11 20:34 |
 | `05_代码与实验/data/build_progress_card.py` | `ddc68f1829f138dc` | 3684 | 2026-12-11 19:32 |
 | `05_代码与实验/data/build_report_docx.py` | `a137b30c8ba2d0c3` | 13238 | 2026-12-11 11:05 |
 | `05_代码与实验/data/build_report_full_docx.py` | `2de7b0ef5678ca30` | 13759 | 2026-12-11 11:05 |
@@ -319,7 +319,7 @@
 | `05_代码与实验/data/build_split_identity.py` | `bfc146b801488ad3` | 14258 | 2026-12-09 21:13 |
 | `05_代码与实验/data/build_status_views.py` | `7f6945ea4c7b4ca0` | 12962 | 2026-12-11 19:32 |
 | `05_代码与实验/data/check_b13_kits.py` | `699be41a1ae9c2ce` | 9455 | 2026-12-11 08:30 |
-| `05_代码与实验/data/check_handoff_ready.py` | `7b9d9603be041aab` | 19978 | 2026-12-11 20:31 |
+| `05_代码与实验/data/check_handoff_ready.py` | `1873a436fe834d06` | 20336 | 2026-12-11 20:34 |
 | `05_代码与实验/data/check_limits_claims.py` | `162532415e5efa6e` | 10199 | 2026-12-11 10:47 |
 | `05_代码与实验/data/check_open_items.py` | `96fe560974057c99` | 7401 | 2026-12-11 09:06 |
 | `05_代码与实验/data/check_package_runnable.py` | `5499bcafdc7dedf5` | 6569 | 2026-12-11 19:32 |
@@ -375,9 +375,9 @@
 |---|---|---|---|
 | `03_计划/03-experiments-proto-v2.md` | `b5a9dfa7328ed3f7` | 9286 | 2026-12-09 22:28 |
 | `docs/data-handoff-checklist.md` | `0deae58a1d69170a` | 2696 | 2026-12-09 23:20 |
-| `docs/gaps.md` | `39115cf7116deaeb` | 22052 | 2026-12-11 20:31 |
+| `docs/gaps.md` | `bc71ba9b1af6e0aa` | 22220 | 2026-12-11 20:34 |
 | `docs/h-d3-ablation.md` | `c40e00f892bf3a10` | 6475 | 2026-12-10 00:33 |
-| `docs/literature.json` | `aa4cc98c11f789ed` | 30950 | 2026-12-11 20:31 |
+| `docs/literature.json` | `4b8ccd0b4dd59257` | 31819 | 2026-12-11 20:34 |
 
 ## H 数据来源清单
 
