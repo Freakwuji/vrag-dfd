@@ -48,14 +48,14 @@ python render_g2_signoff.py verify # 冻结产物哈希 vs 盘上
 | 仪器 | `build_fkd.py` | `785a1a0ca168c927` | `selftest` | 索引+像素 → FKD 骨架（真实存在性/1:1/id 唯一/契约兼容） |
 | 仪器 | `build_fkd_manifest.py` | `e1801144e0a7c748` | `selftest` | FKD 交接清单：条目/标签/源/注解/路径风格/索引哈希全部从盘上现算，幂等 + 与盘上清单逐字段比对 + 翻一比特哈希必变 + 与测试集重叠必须为 0 |
 | 仪器 | `build_hd4_supply.py` | `cb6b408010a76d5f` | `selftest` | H-D4 供料单现算：0.2/0.4 臂按实测 Type-3 占比+整臂带链选文件；全空链的臂拒绝出单 |
-| 仪器 | `build_progress_card.py` | `ddc68f1829f138dc` | `selftest` | 每日进度卡：一行字贴群，六个字段全部现算；改实测值卡片必须跟着变 |
+| 仪器 | `build_progress_card.py` | `f1f23264c47e7a34` | `selftest` | 每日进度卡：一行字贴群，六个字段全部现算；改实测值卡片必须跟着变 |
 | 仪器 | `build_report_docx.py` | `a137b30c8ba2d0c3` | `selftest` | 报告数据侧章节 docx：数字只能按 variant 从台账取 / 正文每个小数反核台账 / 手打数字必拒 / 缺失 variant 必拒 |
 | 仪器 | `build_report_full_docx.py` | `2de7b0ef5678ca30` | `selftest` | 整本报告渲染：markdown 唯一正文源 / 转换不改数（小数集合双向比对）/ 表图编号连续且被正文引用 / 空集不许算通过 |
 | 仪器 | `build_role_tasks.py` | `96e038a98aa10ff5` | `selftest` | 给其他角色的任务清单：md+docx 同一数据源；「还差多少」全部现算，签字状态复用 render_g2_signoff |
 | 仪器 | `build_signoff_sheet.py` | `f2b3cbd77b67a790` | `selftest` | G2 会签一页清单：四份分页 12 条确认项 + 冻结件数 + 已签 N/4（问既有仪器，不自己数）；缺页/少条必须拒出 |
 | 仪器 | `build_split_ffpp.py` | `65e28ad14bfee4e0` | `selftest` | FF++ 官方划分：视频级 + 源级双通道泄漏 |
 | 仪器 | `build_split_identity.py` | `bfc146b801488ad3` | `selftest` | 配对集 identity 划分 + source 通道量化 |
-| 仪器 | `build_status_views.py` | `7f6945ea4c7b4ca0` | `selftest` | 三张表生成器：从四份 roles/*/STATUS.md + 台账现算 TASKS/STATUS/BLOCKERS/ISSUES；非法状态与缺角色都抛 |
+| 仪器 | `build_status_views.py` | `3e1706d3dd7c3f5d` | `selftest` | 三张表生成器：从四份 roles/*/STATUS.md + 台账现算 TASKS/STATUS/BLOCKERS/ISSUES；非法状态与缺角色都抛 |
 | 仪器 | `check_b13_kits.py` | `699be41a1ae9c2ce` | `selftest` | B13 复核包能不能真拿去做：三批 20 图/20 行/kit_hash 内嵌/导出名/localStorage，三包并集=batch_map 60 行；负对照四类改坏必须报 |
 | 仪器 | `check_handoff_ready.py` | `1873a436fe834d06` | `selftest` | 交接就绪：P3 侧按 manifest 解析库（条目/元数据/单位向量/提取器字节与哈希）、A 侧冻结件 sha16 与台账逐条一致且供料单参数名在源码里真有；负对照三连：改坏条目数/dim/塞假参数都必须报出来 |
 | 仪器 | `check_limits_claims.py` | `162532415e5efa6e` | `selftest` | §六 局限段 12 条声称 vs 盘上：覆盖率/接地率/图数/库规模/交集；改坏数值、删段、模式漂移都必须响 |

@@ -1,0 +1,9 @@
+{
+  "n_total": 60,
+  "n_judged": 55,
+  "n_unsure": 5,
+  "accuracy": 0.6364,
+  "detect_rate": 0.5667,
+  "false_alarm": 0.3667,
+  "wrong_videos": 20
+}

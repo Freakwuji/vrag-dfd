@@ -4,6 +4,12 @@
 
 | 角色 | 卡在哪 | 需要谁 | 需要什么 | 提出日期 | 卡了几天 |
 |---|---|---|---|---|---|
-| B | B1 的 blocknorm 臂 | 自己 | 跑 `_agent/runs/2026-12-11-角色B复核/b_recheck_blocknorm.py`（约 15 秒） | 2026-12-11 | 0 |
-| C | 相关工作出处需要更正 | P2 | VRAG-DFD 应为 CVPR 2026 Findings；TruthLens 会议归属待核（见 `docs/领域现状-2026-12.md`） | 2026-12-11 | 0 |
-| D | 投毒实验缺攻击面定义 | P2 | 建议引用 RAGPart/RAGMask、ShieldRAG 作为 baseline（见 `docs/领域现状-2026-12.md` §四） | 2026-12-11 | 0 |
+| B | B1 的 blocknorm 臂 | 自己 | 跑 `_agent/runs/2026-12-11-角色B复核/b_recheck_blocknorm.py`（约 15 秒） | 2026-12-11 | 11 |
+| C | 相关工作出处需要更正 | P2 | VRAG-DFD 应为 CVPR 2026 Findings；TruthLens 会议归属待核（见 `docs/领域现状-2026-12.md`） | 2026-12-11 | 11 |
+| D | 投毒实验缺攻击面定义 | P2 | 建议引用 RAGPart/RAGMask、ShieldRAG 作为 baseline（见 `docs/领域现状-2026-12.md` §四） | 2026-12-11 | 11 |
+
+## 超过 3 天没动的（该升级了）
+
+- **B**：B1 的 blocknorm 臂（卡在 自己，已 11 天）→ 建议在群里点名或改派
+- **C**：相关工作出处需要更正（卡在 P2，已 11 天）→ 建议在群里点名或改派
+- **D**：投毒实验缺攻击面定义（卡在 P2，已 11 天）→ 建议在群里点名或改派

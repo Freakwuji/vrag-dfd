@@ -1,7 +1,7 @@
-# DA4 交接单：FKD 先验标注已落盘（800/800），目视复核待人工
+# DA4 交接单：FKD 先验标注已落盘（800/800），目视复核 60 张已做（2026-12-22）
 
 > 状态：**方法先验标注已完成**（`fkd_v1_sowaiba_400pairs_annotated.jsonl`，`region`/`artifact_desc` 覆盖 800/800，
-> `annotation_source: method-prior-v1`、`needs_visual_check: true`）；**目视复核 0/60 待人工**。
+> `annotation_source: method-prior-v1`、`needs_visual_check: true`）；**目视复核 60/60 已做**（2026-12-22，三批盲判并账；detect 0.5667 / false_alarm 0.3667 / 看不出 5，按预注册判「该样本量下目视证据不足」）。
 > 这一步是 `02` 角色的活，我只负责「让标注可执行、可核对、可判分」。
 > 生成：2026-12-09 21:15。冻版哈希见 `docs/trace-data-fkd.md`。
 

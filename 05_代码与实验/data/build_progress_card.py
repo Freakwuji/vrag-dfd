@@ -24,7 +24,8 @@ import build_role_tasks as BRT      # 复用实测数字（台账/仪器/冻结/
 import build_status_views as BSV    # 复用角色状态解析
 
 
-def card(today=dt.date(2026, 12, 11)):
+def card(today=None):
+    today = today or dt.date.today()   # 第 77 轮：原来写死 12-11，跑在 12-22 还印着旧日期
     m = BRT.measure()
     state = BSV.collect()
     done = sum(sum(1 for v in state[l][0].values() if v[0] == "已完成") for l in BSV.ROLE_LETTERS)

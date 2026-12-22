@@ -212,8 +212,8 @@
   },
   {
    "file": "build_progress_card.py",
-   "sha256_16": "ddc68f1829f138dc",
-   "bytes": 3684,
+   "sha256_16": "f1f23264c47e7a34",
+   "bytes": 3774,
    "kind": "instrument",
    "name": "build_progress_card",
    "cmd": "selftest",
@@ -275,8 +275,8 @@
   },
   {
    "file": "build_status_views.py",
-   "sha256_16": "7f6945ea4c7b4ca0",
-   "bytes": 12962,
+   "sha256_16": "3e1706d3dd7c3f5d",
+   "bytes": 13052,
    "kind": "instrument",
    "name": "build_status_views",
    "cmd": "selftest",

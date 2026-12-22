@@ -1,0 +1,12 @@
+exit=0
+$ python ingest_b13_judgments.py merge 交回/b13_batch1.csv 交回/b13_batch2.csv 交回/b13_batch3.csv
+{
+  "n_total": 60,
+  "n_judged": 55,
+  "n_unsure": 5,
+  "accuracy": 0.6364,
+  "detect_rate": 0.5667,
+  "false_alarm": 0.3667,
+  "wrong_videos": 20
+}
+批次：批1、批2、批3

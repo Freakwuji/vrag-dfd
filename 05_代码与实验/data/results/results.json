@@ -6376,6 +6376,108 @@
    "log": "_agent/runs/2026-12-11-包可跑性/180_pkg.log",
    "ts": "2026-12-11T12:49:10+08:00",
    "note": "解压到空目录后编译 85/85 通过、冒烟脚本全过；顺带发现包内混入 396 个 _agent 一次性补丁脚本（1 个语法错），已改打包规则排除"
+  },
+  {
+   "exp": "B13",
+   "arm": "human_blind60",
+   "dataset": "fkd_audit60",
+   "metric": "n_judged",
+   "metric_variant": "b13_blind60",
+   "value": 55.0,
+   "n": 60,
+   "n_kind": "frames",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "bd348525f877e399",
+   "log": "_agent/runs/2026-12-22-B13三批回收/merge.log",
+   "ts": "2026-12-22T21:23:39+08:00",
+   "note": "已判张数（「看不出」不计入分子分母）"
+  },
+  {
+   "exp": "B13",
+   "arm": "human_blind60",
+   "dataset": "fkd_audit60",
+   "metric": "n_unsure",
+   "metric_variant": "b13_blind60",
+   "value": 5.0,
+   "n": 60,
+   "n_kind": "frames",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "bd348525f877e399",
+   "log": "_agent/runs/2026-12-22-B13三批回收/merge.log",
+   "ts": "2026-12-22T21:23:39+08:00",
+   "note": "「看不出」张数；预注册上限 6/60"
+  },
+  {
+   "exp": "B13",
+   "arm": "human_blind60",
+   "dataset": "fkd_audit60",
+   "metric": "accuracy",
+   "metric_variant": "b13_blind60",
+   "value": 0.6364,
+   "n": 55,
+   "n_kind": "judged",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "bd348525f877e399",
+   "log": "_agent/runs/2026-12-22-B13三批回收/merge.log",
+   "ts": "2026-12-22T21:23:39+08:00",
+   "note": "判对/已判（B13 盲判，60 张里的 55 已判）"
+  },
+  {
+   "exp": "B13",
+   "arm": "human_blind60",
+   "dataset": "fkd_audit60",
+   "metric": "detect_rate",
+   "metric_variant": "b13_blind60",
+   "value": 0.5667,
+   "n": 30,
+   "n_kind": "fake_frames",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "bd348525f877e399",
+   "log": "_agent/runs/2026-12-22-B13三批回收/merge.log",
+   "ts": "2026-12-22T21:23:39+08:00",
+   "note": "伪造图里被判伪造的比例；预注册门槛 ≥0.60，未达"
+  },
+  {
+   "exp": "B13",
+   "arm": "human_blind60",
+   "dataset": "fkd_audit60",
+   "metric": "false_alarm",
+   "metric_variant": "b13_blind60",
+   "value": 0.3667,
+   "n": 30,
+   "n_kind": "real_frames",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "bd348525f877e399",
+   "log": "_agent/runs/2026-12-22-B13三批回收/merge.log",
+   "ts": "2026-12-22T21:23:39+08:00",
+   "note": "真图里被判伪造的比例；预注册门槛 ≤0.20，未达"
+  },
+  {
+   "exp": "DOC",
+   "arm": "doc_decimals",
+   "dataset": "report",
+   "metric": "decimals_traced",
+   "metric_variant": "pdf_eq_md_20261222",
+   "value": 157.0,
+   "n": 157,
+   "n_kind": "decimals",
+   "seeds": [
+    "none"
+   ],
+   "code_sha": "a574680061542455",
+   "log": "_agent/runs/2026-12-22-B13三批回收/docnums.log",
+   "ts": "2026-12-22T21:30:57+08:00",
+   "note": "B13 回填后正文不同小数 152→157（audit_body_numbers 现算）；旧行 152 留作历史"
   }
  ],
  "frozen": [

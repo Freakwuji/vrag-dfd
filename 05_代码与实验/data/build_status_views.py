@@ -22,7 +22,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 ROLES_DIR = os.path.join(ROOT, "roles")
-TODAY = dt.date(2026, 12, 11)          # 与台账/文档同一时间基准，避免机器时钟造成"卡了 -3 天"
+TODAY = dt.date.today()               # 第 77 轮：原来写死 12-11，阻塞天数会算成负数
 
 sys.path.insert(0, HERE)
 import build_role_tasks as BRT        # 复用 14 条任务与实测数字
@@ -207,10 +207,11 @@ def selftest():
                 "# x\n\n## 我负责的任务\n\n| 编号 | 任务 | 状态 | 更新日期 | 进展 |\n|---|---|---|---|---|\n"
                 "| %s1 | 甲 | 进行中 | 2026-12-11 | 在跑 |\n\n## 我的阻塞\n\n| 卡在哪 | 需要谁 | 需要什么 | 提出日期 |\n|---|---|---|---|\n"
                 "| 缺 GPU | A | 2 张卡 | 2026-12-05 |\n" % letter)
-        st = collect(tmp, TODAY)
+        T0 = dt.date(2026, 12, 11)   # 自检用固定基准日：夹具里的 2026-12-05 相对它才是 6 天
+        st = collect(tmp, T0)
         assert st["A"][0]["A1"][0] == "进行中", st["A"]
         print("  [PASS] 正对照：机器人状态与阻塞都解析出来（A1=进行中，阻塞 1 条）")
-        text = build_blockers(st, TODAY)
+        text = build_blockers(st, T0)
         assert "| 6 |" in text and "超过 3 天" in text, "阻塞天数没算出来：%s" % text[:300]
         print("  [PASS] 正对照：阻塞「2026-12-05」到今天算 6 天，且进了「超过 3 天」段")
         # 负对照①：非法状态必须抛，不许静默当未开始
