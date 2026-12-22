@@ -4,7 +4,7 @@
 > 也就是 `python selfcheck.py` 真正逐件跑的那张表。**件数以本页行数为准**：
 > 手写编号会停在某一轮（`docs/instrument-log.md` 停在 I26 就是这么来的）。
 
-共 **60** 件。每件都必须能回答两个问题：它测什么、它凭什么算「测到了」（负对照）。
+共 **61** 件。每件都必须能回答两个问题：它测什么、它凭什么算「测到了」（负对照）。
 
 | # | 仪器 | 命令 | 测什么 |
 |---|---|---|---|
@@ -61,13 +61,14 @@
 | I51 | `check_package_runnable` | `python check_package_runnable.py selftest` | 源码包可跑性：解压到空目录跑 compileall + 冒烟脚本；负对照塞一个语法错必须被抓 |
 | I52 | `build_role_tasks` | `python build_role_tasks.py selftest` | 给其他角色的任务清单：md+docx 同一数据源；「还差多少」全部现算，签字状态复用 render_g2_signoff |
 | I53 | `build_progress_card` | `python build_progress_card.py selftest` | 每日进度卡：一行字贴群，六个字段全部现算；改实测值卡片必须跟着变 |
-| I54 | `build_status_views` | `python build_status_views.py selftest` | 三张表生成器：从四份 roles/*/STATUS.md + 台账现算 TASKS/STATUS/BLOCKERS/ISSUES；非法状态与缺角色都抛 |
-| I55 | `build_report_docx` | `python build_report_docx.py selftest` | 报告数据侧章节 docx：数字只能按 variant 从台账取 / 正文每个小数反核台账 / 手打数字必拒 / 缺失 variant 必拒 |
-| I56 | `build_deck_data_pages` | `python build_deck_data_pages.py selftest` | 答辩数据侧页：与报告共用同一套取值口径 / 小数反核台账 / 无检验禁写显著 / 排版溢出体检 |
-| I57 | `audit_p15_citation` | `python audit_p15_citation.py selftest` | p15 引用门：原论文报告值被引用时同处必须标「未复现」/ 清单与人脸文档同源 / 数字边界防误命中 |
-| I58 | `build_report_full_docx` | `python build_report_full_docx.py selftest` | 整本报告渲染：markdown 唯一正文源 / 转换不改数（小数集合双向比对）/ 表图编号连续且被正文引用 / 空集不许算通过 |
-| I59 | `build_code_package` | `python build_code_package.py selftest` | 源码打包：清单承诺的必须都在 / 逐字节回开自证 / 台账引用的日志随包发布 / 镜像仓库布局 |
-| I60 | `audit_doc_commands` | `python audit_doc_commands.py selftest` | 文档命令可执行性审计：文档里写的每条命令必须能被解析（脚本存在 + 参数名在源码里），只读白名单命令再真跑一遍；白名单外绝不执行，避免审计改写被审计的文件 |
+| I54 | `close_round` | `python close_round.py selftest` | 收尾顺序一键化：make_trace 必须比重打口播稿先跑（口播稿引用 trace 行数）；顺序判据有负对照 |
+| I55 | `build_status_views` | `python build_status_views.py selftest` | 三张表生成器：从四份 roles/*/STATUS.md + 台账现算 TASKS/STATUS/BLOCKERS/ISSUES；非法状态与缺角色都抛 |
+| I56 | `build_report_docx` | `python build_report_docx.py selftest` | 报告数据侧章节 docx：数字只能按 variant 从台账取 / 正文每个小数反核台账 / 手打数字必拒 / 缺失 variant 必拒 |
+| I57 | `build_deck_data_pages` | `python build_deck_data_pages.py selftest` | 答辩数据侧页：与报告共用同一套取值口径 / 小数反核台账 / 无检验禁写显著 / 排版溢出体检 |
+| I58 | `audit_p15_citation` | `python audit_p15_citation.py selftest` | p15 引用门：原论文报告值被引用时同处必须标「未复现」/ 清单与人脸文档同源 / 数字边界防误命中 |
+| I59 | `build_report_full_docx` | `python build_report_full_docx.py selftest` | 整本报告渲染：markdown 唯一正文源 / 转换不改数（小数集合双向比对）/ 表图编号连续且被正文引用 / 空集不许算通过 |
+| I60 | `build_code_package` | `python build_code_package.py selftest` | 源码打包：清单承诺的必须都在 / 逐字节回开自证 / 台账引用的日志随包发布 / 镜像仓库布局 |
+| I61 | `audit_doc_commands` | `python audit_doc_commands.py selftest` | 文档命令可执行性审计：文档里写的每条命令必须能被解析（脚本存在 + 参数名在源码里），只读白名单命令再真跑一遍；白名单外绝不执行，避免审计改写被审计的文件 |
 
 ## 怎么用这一页
 

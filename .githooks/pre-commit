@@ -1,0 +1,49 @@
+#!/bin/sh
+# VRAG-DFD pre-commit 闸门（2026-12-22 复盘第 3 条）
+# 起因：第一次 `git add -A` 误把 1.67 GB 的模型权重放进了暂存区（model.safetensors 一个文件就 1631 MB）。
+#       .gitignore 只能挡「已知的路径」，挡不住「新出现的未知大文件」；这道钩子按大小与后缀兜底。
+#
+# 启用（每个 clone 做一次）：  git config core.hooksPath .githooks
+# 绕过（确有需要时）：        git commit --no-verify
+#
+# 规则：
+#   1) 暂存文件 > 5 MB  → 拒
+#   2) 后缀属于模型/压缩包/检查点（.safetensors .pth .ckpt .pt .onnx .bin .zip）→ 拒
+# 处置：资产放仓库外（../模型、../数据集）或网盘；成品（docx/pdf/zip）走 GitHub Release 附件。
+#
+# ⚠ 2026-12-22 实测教训：第一版用 `git diff --cached --name-only` 直接循环，中文路径被 git 加引号
+#   并转成 \345\244 八进制 → `[ -f "$f" ]` 判否 → **静默跳过**，6 MB 文件照样提交成功。
+#   修法：加 `-c core.quotepath=false` 取原始路径；失败标志写临时文件（管道里的 while 是子 shell，
+#   变量带不出来）。
+
+LIMIT=5242880
+TOP=$(git rev-parse --show-toplevel) || exit 0
+cd "$TOP" || exit 0
+FAILFILE="${TMPDIR:-/tmp}/vrag_precommit_$$.flag"
+rm -f "$FAILFILE"
+
+git -c core.quotepath=false diff --cached --name-only --diff-filter=ACM | while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    [ -f "$f" ] || continue
+    size=$(wc -c < "$f" | tr -d ' ')
+    if [ "$size" -gt "$LIMIT" ]; then
+        echo "[pre-commit] 文件过大：$f（$size B > 5 MB）"
+        echo 1 >> "$FAILFILE"
+    fi
+    case "$f" in
+        *.safetensors|*.pth|*.ckpt|*.pt|*.onnx|*.bin|*.zip)
+            echo "[pre-commit] 模型/压缩包不进 Git：$f"
+            echo 1 >> "$FAILFILE"
+            ;;
+    esac
+done
+
+if [ -s "$FAILFILE" ]; then
+    rm -f "$FAILFILE"
+    echo ""
+    echo "[pre-commit] 已拒绝提交。资产走外置、成品走 Release（见 .gitignore 与 README.md「数据与授权」）。"
+    echo "[pre-commit] 若确属文本资产被误判，请移出仓库或改名；不要用 --no-verify 绕过。"
+    exit 1
+fi
+rm -f "$FAILFILE"
+exit 0

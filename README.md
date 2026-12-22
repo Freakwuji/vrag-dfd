@@ -59,6 +59,18 @@ python selfcheck.py          # 应看到「失败仪器 0」；资产缺失时�
 - 资产用「清单 + 哈希」核对，不传文件：见 `资产清单.sha256`（生成方式见 `docs/`）。
 - 公开仓库前先确认课程要求（查重系统会抓 GitHub）。
 
+## 协作前先启用两道本地闸门（每个 clone 做一次）
+
+```powershell
+git config core.hooksPath .githooks     # ① pre-commit：暂存里出现 >5 MB 文件或模型/压缩包 → 拒绝提交
+```
+
+- **pre-commit**（`.githooks/pre-commit`）：防的是「`git add -A` 把大件带进历史」——第一次建库时曾误暂存
+  1.67 GB 的模型权重。`.gitignore` 只管已知路径，这道钩子按文件大小与后缀兜底。确有需要时 `--no-verify`，但不要拿来绕过大件。
+- **收尾一键链**（`05_代码与实验/data/close_round.py`）：改完脚本或数字后跑 `python close_round.py`，
+  它按固定顺序重登记 `docs/trace.md` → 重打口播稿 → 重算清单 → 重打包 → 机械门 → 仪器自检。
+  **顺序不能反**：口播稿引用 trace 行数，trace 没先重登记，稿子就会过期。
+
 ## 两条纪律
 
 1. **`main` 上永远标 WIP**，结论性内容只在 Release 发布。

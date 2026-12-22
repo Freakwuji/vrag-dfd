@@ -63,6 +63,7 @@ INSTRUMENTS = [
 ("check_package_runnable", ["check_package_runnable.py", "selftest"], "源码包可跑性：解压到空目录跑 compileall + 冒烟脚本；负对照塞一个语法错必须被抓"),
 ("build_role_tasks", ["build_role_tasks.py", "selftest"], "给其他角色的任务清单：md+docx 同一数据源；「还差多少」全部现算，签字状态复用 render_g2_signoff"),
 ("build_progress_card", ["build_progress_card.py", "selftest"], "每日进度卡：一行字贴群，六个字段全部现算；改实测值卡片必须跟着变"),
+("close_round", ["close_round.py", "selftest"], "收尾顺序一键化：make_trace 必须比重打口播稿先跑（口播稿引用 trace 行数）；顺序判据有负对照"),
 ("build_status_views", ["build_status_views.py", "selftest"], "三张表生成器：从四份 roles/*/STATUS.md + 台账现算 TASKS/STATUS/BLOCKERS/ISSUES；非法状态与缺角色都抛"),
 ("build_report_docx", ["build_report_docx.py", "selftest"], "报告数据侧章节 docx：数字只能按 variant 从台账取 / 正文每个小数反核台账 / 手打数字必拒 / 缺失 variant 必拒"),
 ("build_deck_data_pages", ["build_deck_data_pages.py", "selftest"], "答辩数据侧页：与报告共用同一套取值口径 / 小数反核台账 / 无检验禁写显著 / 排版溢出体检"),

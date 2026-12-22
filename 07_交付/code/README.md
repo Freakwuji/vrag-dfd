@@ -7,7 +7,7 @@
 ```powershell
 cd 05_代码与实验/data
 $env:PYTHONIOENCODING="utf-8"
-python selfcheck.py                # 仪器自检（60 件，退出码 = 失败仪器数）
+python selfcheck.py                # 仪器自检（61 件，退出码 = 失败仪器数）
 python run_gate.py --strict        # 机械门：FAIL=0 WARN=0 且失败步数 0
 python render_g2_signoff.py verify # 冻结产物哈希 vs 盘上
 ```
@@ -19,7 +19,7 @@ python render_g2_signoff.py verify # 冻结产物哈希 vs 盘上
 - 官方源不可达时走 `hf_fetch.py`（hf-mirror 续传，幂等 skip）
 - 数据集不在包内：图像根目录见 `07_交付/demo_fixture/*/input.json` 的绝对路径字段
 
-## 清单：data/ 下 89 个脚本，全部有身份
+## 清单：data/ 下 90 个脚本，全部有身份
 
 规则：要么进仪器登记表（有 selftest、能被打红），要么在 `code_helpers.json` 写清用途。**黑户脚本会让构建直接失败**——这条规则专治『写了个脚本用完忘登记，半年后没人知道它是干什么的』。
 
@@ -62,6 +62,7 @@ python render_g2_signoff.py verify # 冻结产物哈希 vs 盘上
 | 仪器 | `check_open_items.py` | `96fe560974057c99` | `selftest` | 复核处置表不留空：B1..B13 齐 / 状态标准或带括注 / 有人认领 / 卡点命令的脚本真在盘 / 已处置的证据文件可核；四类改坏必须报 |
 | 仪器 | `check_package_runnable.py` | `5499bcafdc7dedf5` | `selftest` | 源码包可跑性：解压到空目录跑 compileall + 冒烟脚本；负对照塞一个语法错必须被抓 |
 | 仪器 | `clip_baseline.py` | `c7a1171553878038` | `selftest` | DA6 CLIP 骨干：伪嵌入确定且随路径变 / 单位长 / 负对照与标签无关 / 权重缺失必报错 / dry 产物带禁止引用 |
+| 仪器 | `close_round.py` | `7007deee3a2f0d03` | `selftest` | 收尾顺序一键化：make_trace 必须比重打口播稿先跑（口播稿引用 trace 行数）；顺序判据有负对照 |
 | 仪器 | `contract_lint.py` | `6e2c3ad2dca0a899` | `--selftest` | split/fkd/fcot/manifest/results 契约与外键 |
 | 仪器 | `cross_domain_retrieval.py` | `2f0daa51a48042ad` | `selftest` | H-D3 跨域检索退化：同任务换查询域 + 置换零假设 + 同 pair 排除 |
 | 仪器 | `data_tools.py` | `f49931be2a41b1b7` | `selftest` | 清点 / 重叠 / 划分 / 抽检(双盲) / 合并 / 冻版 |
@@ -112,7 +113,7 @@ python render_g2_signoff.py verify # 冻结产物哈希 vs 盘上
 | 辅助 | `render_review_disposition.py` | `553a8b7d8e0471c4` | `（辅助件，无 selftest）` | 复核处置表渲染：把 docs/review.md 的 B1–B13 逐条换成「现在的证据（现算）+ 状态（已处置/部分/需他人）+ 谁 + 哪句命令」，不改 review.md 原文（发现归发现、处置归处置） |
 | 辅助 | `run_gate.py` | `7e8f3e5db79fbccc` | `（辅助件，无 selftest）` | 本地机械门包装：把 WARN 升级为 FAIL，并加台账日志闸门 / 表格一致性 / trace 自证三步 |
 | 辅助 | `sample_visual_audit.py` | `15e6dcf2c41b7a00` | `（辅助件，无 selftest）` | B13 目视抽检的分层抽样器（固定种子 + 按 source_video 轮转 + 预声明截断规则） |
-| 辅助 | `selfcheck.py` | `5e0771c8d1cff7c3` | `（辅助件，无 selftest）` | 仪器自检运行器本身（登记表的宿主；它自己不在表里，由 run_gate 的退出码守） |
+| 辅助 | `selfcheck.py` | `4e744b91b6f54fbf` | `（辅助件，无 selftest）` | 仪器自检运行器本身（登记表的宿主；它自己不在表里，由 run_gate 的退出码守） |
 | 辅助 | `watch_deliveries.py` | `2907311c00095e41` | `（辅助件，无 selftest）` | 只读到件探针：看 ②③④⑤ 四件（B13 判定 csv / 会签填写 / H-D4 的 A 侧行 / B、D 两节文件）到了没有，到了就打印下一步命令；无到件退出码 0，有到件 2。读数须与阻塞清单同口径 |
 
 ## 台账与追溯

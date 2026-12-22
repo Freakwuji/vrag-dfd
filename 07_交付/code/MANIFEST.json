@@ -1,6 +1,6 @@
 {
- "n_py": 89,
- "n_instruments": 60,
+ "n_py": 90,
+ "n_instruments": 61,
  "n_helpers": 29,
  "files": [
   {
@@ -335,6 +335,15 @@
    "name": "clip_baseline",
    "cmd": "selftest",
    "desc": "DA6 CLIP 骨干：伪嵌入确定且随路径变 / 单位长 / 负对照与标签无关 / 权重缺失必报错 / dry 产物带禁止引用"
+  },
+  {
+   "file": "close_round.py",
+   "sha256_16": "7007deee3a2f0d03",
+   "bytes": 6634,
+   "kind": "instrument",
+   "name": "close_round",
+   "cmd": "selftest",
+   "desc": "收尾顺序一键化：make_trace 必须比重打口播稿先跑（口播稿引用 trace 行数）；顺序判据有负对照"
   },
   {
    "file": "contract_lint.py",
@@ -761,8 +770,8 @@
   },
   {
    "file": "selfcheck.py",
-   "sha256_16": "5e0771c8d1cff7c3",
-   "bytes": 13482,
+   "sha256_16": "4e744b91b6f54fbf",
+   "bytes": 13661,
    "kind": "helper",
    "desc": "仪器自检运行器本身（登记表的宿主；它自己不在表里，由 run_gate 的退出码守）",
    "cmd": "（辅助件，无 selftest）"

@@ -75,9 +75,9 @@
   }
  },
  "audit": {
-  "instruments": 60,
-  "assertions": 598,
-  "trace_files": 321,
+  "instruments": 61,
+  "assertions": 605,
+  "trace_files": 322,
   "frozen_artifacts": 19
  }
 }

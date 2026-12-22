@@ -47,7 +47,7 @@ python ledger_add.py verify                    # 台账自证：log 存在、sha
 | **C 评测/分析/写作** | ① 口径表（分母、n 与 n−1、单/双侧检验）与论文 §5 使用的一致；② H-D1…H-D4 四条判决文字与表 5 一致，且没有无检验支撑的「显著」二字；③ B13 目视抽检的两条确认项（`fkd_be60c266` / `fkd_71dd9cb8`）——建议亲眼看这两张图再签 | `python audit_doc_consistency.py run` + `python ledger_add.py verify` | 报告里的结论无人担保；答辩被问「这句话谁确认过」时没有答案 |
 | **D 系统/交付** | ① `docs/trace.md` 能对全部文件 verify 通过（文件数见 `docs/trace.md` 末行）；② 在干净检出上 `run_gate.py --strict` 能跑通，不依赖本机遗留状态；③ `07_交付/源码包.zip` 与本表冻结文件一一对应（包内 `SHA256SUMS.txt` 逐条核） | `python ledger_add.py verify` + `python render_g2_signoff.py verify` | 交付物无法重现，「我们本地能跑」成为唯一证据——这是最容易被推翻的一条 |
 | **B 检索/重排** | ① 检索骨干固定为 CLIP ViT-B/32，重排只吃冻结特征 `feats/proxy_v2.json`——换骨干/换特征后本组的检索排名与你不具可比性；② 特征口径已钉死：6 维特征族 + Blocknorm 归一化（§5.2.1 那段「先修口径」）；不得退回未归一化版本，也不得与 z-score 版混着报；③ H-D3 的主判据是「同库 vs 跨库」的**差**；它与 H-D2 的视频级泄漏指标**不得混谈**——后者 0.00 说明划分干净，不说明检索好 | `python retrieval_features.py selftest` + `python render_g2_signoff.py verify` | H-D3 的跨库检索数字没有复核人；B/D 两节的检索段不能标注「经复核」，答辩时被问「跨库检索谁验的」只能沉默 |
-| **数据侧（本人，已签）** | 以上全部已自证；另担保：FKD 的 `region`/`artifact_desc` **只有 2 条经过目视确认**，其余是方法先验，不得写成人工标注 | `python selfcheck.py`（60 件仪器） | — |
+| **数据侧（本人，已签）** | 以上全部已自证；另担保：FKD 的 `region`/`artifact_desc` **只有 2 条经过目视确认**，其余是方法先验，不得写成人工标注 | `python selfcheck.py`（61 件仪器） | — |
 
 ## 3. 签字栏
 

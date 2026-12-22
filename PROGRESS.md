@@ -884,3 +884,22 @@ $ python trace_number.py 0.7375
 
 收尾：台账 381 行｜仪器 60 件失败 0｜机械门 0｜B13 60/60｜源码包 498 文件逐字节 498｜
 报告 pdf 31 页、小数 157=157（缺 0 多 0）。
+
+### 2026-12-22 22:00 第 78 轮：复盘三件事落地（规则 / 一键收尾 / 文件大小闸门）
+
+| # | 改了什么 | 放在哪 | 实测 |
+|---|---|---|---|
+| 1 | **多行 Python 一律存成脚本再跑**的规则写进全局约定 | `~/.dsh/AGENTS.md`「约束速记」 | 以后内联 heredoc 踩 PS 反引号、`%`-format 的坑有明文禁令 |
+| 2 | **`close_round.py`（仪器 61）**：一条命令按固定顺序收尾 | `05_代码与实验/data/close_round.py` | `--dry-run`、`--verify-only`、`selftest` 全过；首次实跑 **刷新 4 步全 OK + 机械门 + 自检 61 件失败 0 = 全绿** |
+| 3 | **pre-commit 大小闸门** | `.githooks/pre-commit` + `git config core.hooksPath .githooks` | 6 MB 中文路径文件 → 拒（exit 1）；小 `.zip` → 拒；普通 `.md` → 过 |
+
+**close_round 的顺序约束**（第 71 轮到过的坑）：`make_trace` 必须排在重打口播稿之前（口播稿引用 trace 行数）。
+自检里带负对照：口播稿比 `trace.md` 旧 1 秒必须判不通过；实跑后它还会比对两者 mtime 报「顺序正确」。
+
+**pre-commit 的第一版是坏的**：用 `git diff --cached --name-only` 直接循环，中文路径被 git 加引号转成
+`\345\244...` 八进制 → `[ -f "$f" ]` 判否 → **静默跳过**，6 MB 文件照样提交成功（测试还真的提交出了
+两条 `hook 测试（应被拒）` 的提交，已 `git reset --mixed` 撤掉）。改成 `-c core.quotepath=false` +
+失败标志写临时文件（管道里的 while 是子 shell，变量带不出来）后才真的拦住。
+
+**收尾**：仪器 60→61（三处声明跟随）；`close_round` 实跑全绿后再 `build_progress_card --write`；
+台账 381 行不变。
