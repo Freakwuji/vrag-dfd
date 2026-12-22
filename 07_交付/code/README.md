@@ -97,7 +97,7 @@ python render_g2_signoff.py verify # 冻结产物哈希 vs 盘上
 | 辅助 | `fig_h_d3.py` | `de6c05de535d17cf` | `（辅助件，无 selftest）` | 图 1 渲染：柱高/零假设上界全部从 feats JSON 现读，不手标 |
 | 辅助 | `freeze_ledger.py` | `1d51965dde856915` | `（辅助件，无 selftest）` | 冻结清单写入台账 frozen（项目根相对路径 + 现算 sha256_16） |
 | 辅助 | `h_d2_leak_auc.py` | `21ee657e296fe627` | `（辅助件，无 selftest）` | H-D2 效应侧：帧级 vs 视频级划分下的 AUC 差（机制之外的量） |
-| 辅助 | `ingest_b13_judgments.py` | `31969c493120f5f0` | `（辅助件，无 selftest）` | B13 复核包回收端：把复核人发回的 csv 并成六个可入账的数（已判/看不出/人工判对率/伪造检出/真图误报/错例分布）；拒绝少于 60 行、取值非法、编号重复或越界，不许部分判定冒充整体 |
+| 辅助 | `ingest_b13_judgments.py` | `bd348525f877e399` | `（辅助件，无 selftest）` | B13 复核包回收端：把复核人发回的 csv 并成六个可入账的数（已判/看不出/人工判对率/伪造检出/真图误报/错例分布）；拒绝少于 60 行、取值非法、编号重复或越界，不许部分判定冒充整体 |
 | 辅助 | `log_and_ledger.py` | `c095906ee15e8788` | `（辅助件，无 selftest）` | 第一批入账：把日志里的数字连同 log 指针与 code_sha 写进台账 |
 | 辅助 | `log_and_ledger_batch2.py` | `b082901516abcc02` | `（辅助件，无 selftest）` | 第二批入账（与第一批分开：前 7 行已入账且校验通过，不重复覆盖） |
 | 辅助 | `log_and_ledger_batch3.py` | `41f02f427f5ae589` | `（辅助件，无 selftest）` | 第三批入账（单列一批：新增臂与指标口径不同，混批会掩盖差异） |

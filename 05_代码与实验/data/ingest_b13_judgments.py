@@ -307,7 +307,7 @@ def selftest():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("run", "selftest"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("run", "selftest", "merge"):  # 第 77 轮：原来漏了 merge，导致文档写的三批并账入口直接退 2
         print(__doc__)
         raise SystemExit(2)
     if sys.argv[1] == "selftest":
